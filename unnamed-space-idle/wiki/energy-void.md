@@ -1,0 +1,9 @@
+---
+title: "Energy Void"
+source: "https://spaceidle.game-vault.net/wiki/Energy_Void"
+retrieved: "2026-07-27"
+---
+
+Redirect to:
+
+* [Gameplay#Energy Voids](/wiki/Gameplay#Energy_Voids "Gameplay")

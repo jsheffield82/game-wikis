@@ -1,0 +1,17 @@
+---
+title: "HCBC"
+source: "https://farmrpg.com/wiki.php?page=HCBC"
+retrieved: "2026-07-27"
+---
+
+[![Green Diary](/img/items/greenbook.png)](item.php?id=82)green diary [![Book of Skill](/img/items/7792.png)](item.php?id=209)book of skill [![Book of Knots](/img/items/5835.png)](item.php?id=181)book of knots [![Leather Diary](/img/items/5754.PNG)](item.php?id=118)leather diary [![Book of Schemas](/img/items/7922.png)](item.php?id=180)book of schemas [![Red Diary](/img/items/reddiary.png)](item.php?id=898)red diary [![Frozen Book](/img/items/frozen_book.png)](item.php?id=961)frozen book [![Book of Spells](/img/items/afk_9510.png)](item.php?id=1138)book of spells [![Book of Flora](/img/items/7587.png)](item.php?id=182)book of flora [![Book of Clues](/img/items/6979.png)](item.php?id=183)book of clues [![Forcepath's Book of Quest Requirements](/img/items/7581.png)](item.php?id=967)forcepaths book of quest requirements [![Schoolbook](/img/items/book_t_01.png?1)](item.php?id=617)schoolbook [![Book of Maps](/img/items/7583.png)](item.php?id=184)book of maps [![Purple Diary](/img/items/purplebook.png)](item.php?id=83)purple diary [![Book of Time](/img/items/7574.png)](item.php?id=208)book of time [![Blue Diary](/img/items/bluediary.png)](item.php?id=896)blue diary [![Book of Insects](/img/items/7578.png)](item.php?id=210)book of insects [![Book of Fish](/img/items/bookoffish.png)](item.php?id=552)book of fish [![Diary of O'Dynn](/img/items/pt_t_18.png)](item.php?id=513)diary of odynn [![Notebook](/img/items/pad_t_01.PNG)](item.php?id=618)notebook [![Captains Log](/img/items/4868.png)](item.php?id=247)captains log
+
+  
+**It stands for [Help Chat Best Chat](wiki.php?page=Help Chat Best Chat)**  
+  
+It also stands for [Help Chat Book Club](wiki.php?page=Help Chat Book Club).  
+  
+Help chat is clearly the best place to hang out.  
+  
+
+[![Green Diary](/img/items/greenbook.png)](item.php?id=82)green diary [![Book of Skill](/img/items/7792.png)](item.php?id=209)book of skill [![Book of Knots](/img/items/5835.png)](item.php?id=181)book of knots [![Leather Diary](/img/items/5754.PNG)](item.php?id=118)leather diary [![Book of Schemas](/img/items/7922.png)](item.php?id=180)book of schemas [![Red Diary](/img/items/reddiary.png)](item.php?id=898)red diary [![Frozen Book](/img/items/frozen_book.png)](item.php?id=961)frozen book [![Book of Spells](/img/items/afk_9510.png)](item.php?id=1138)book of spells [![Book of Flora](/img/items/7587.png)](item.php?id=182)book of flora [![Book of Clues](/img/items/6979.png)](item.php?id=183)book of clues [![Forcepath's Book of Quest Requirements](/img/items/7581.png)](item.php?id=967)forcepaths book of quest requirements [![Schoolbook](/img/items/book_t_01.png?1)](item.php?id=617)schoolbook [![Book of Maps](/img/items/7583.png)](item.php?id=184)book of maps [![Purple Diary](/img/items/purplebook.png)](item.php?id=83)purple diary [![Book of Time](/img/items/7574.png)](item.php?id=208)book of time [![Blue Diary](/img/items/bluediary.png)](item.php?id=896)blue diary [![Book of Insects](/img/items/7578.png)](item.php?id=210)book of insects [![Book of Fish](/img/items/bookoffish.png)](item.php?id=552)book of fish [![Diary of O'Dynn](/img/items/pt_t_18.png)](item.php?id=513)diary of odynn [![Notebook](/img/items/pad_t_01.PNG)](item.php?id=618)notebook [![Captains Log](/img/items/4868.png)](item.php?id=247)captains log

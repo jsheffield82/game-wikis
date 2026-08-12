@@ -1,0 +1,9 @@
+---
+title: "Changelog/1.70"
+source: "https://idleon.wiki/wiki/Changelog/1.70"
+retrieved: "2026-07-27"
+---
+
+| Changes in 1.70 |
+| --- |
+| * [Alchemy](/wiki/Changelog/1.70/Alchemy "Changelog/1.70/Alchemy") * [Artefacts](/wiki/Changelog/1.70/Artefacts "Changelog/1.70/Artefacts") * [Buildings](/wiki/Changelog/1.70/Buildings "Changelog/1.70/Buildings") * [Captain Bonuses](/wiki/Changelog/1.70/Captain_Bonuses "Changelog/1.70/Captain Bonuses") * [Divinity Styles](/wiki/Changelog/1.70/Divinity_Styles "Changelog/1.70/Divinity Styles") * [Droptables](/wiki/Changelog/1.70/Droptables "Changelog/1.70/Droptables") * [Enemies](/wiki/Changelog/1.70/Enemies "Changelog/1.70/Enemies") * [Gaming Box](/wiki/Changelog/1.70/Gaming_Box "Changelog/1.70/Gaming Box") * [Gaming Upgrade](/wiki/Changelog/1.70/Gaming_Upgrade "Changelog/1.70/Gaming Upgrade") * [Gem Shop](/wiki/Changelog/1.70/Gem_Shop "Changelog/1.70/Gem Shop") * [Gods](/wiki/Changelog/1.70/Gods "Changelog/1.70/Gods") * [Islands](/wiki/Changelog/1.70/Islands "Changelog/1.70/Islands") * [Items](/wiki/Changelog/1.70/Items "Changelog/1.70/Items") * [Jewels](/wiki/Changelog/1.70/Jewels "Changelog/1.70/Jewels") * [Meals](/wiki/Changelog/1.70/Meals "Changelog/1.70/Meals") * [NPCs](/wiki/Changelog/1.70/NPCs "Changelog/1.70/NPCs") * [PO Boxes](/wiki/Changelog/1.70/PO_Boxes "Changelog/1.70/PO Boxes") * [Recipes](/wiki/Changelog/1.70/Recipes "Changelog/1.70/Recipes") * [Talents](/wiki/Changelog/1.70/Talents "Changelog/1.70/Talents") * [Territory](/wiki/Changelog/1.70/Territory "Changelog/1.70/Territory") * [Vendors](/wiki/Changelog/1.70/Vendors "Changelog/1.70/Vendors") |

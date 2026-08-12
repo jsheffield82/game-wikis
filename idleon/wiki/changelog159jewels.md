@@ -1,0 +1,13 @@
+---
+title: "Changelog/1.59/Jewels"
+source: "https://idleon.wiki/wiki/Changelog/1.59/Jewels"
+retrieved: "2026-07-27"
+---
+
+## Changes
+
+| Black Diamond Rhinestone |
+| --- |
+| ➥ *Effect:* ~~*All meal bonuses, as shown in the Dinner Table Menu, actaully give 1.}x higher bonus than what is shown. So if a bonus says +100%, it is actually giving +1}%*~~ => All meal bonuses, as shown in the Dinner Table Menu, actaully give 1.}x higher bonus than what is shown. So if a bonus says +100%, it is actually giving +1}%. @ Doesn't apply to Line Width bonus. |
+
+## New

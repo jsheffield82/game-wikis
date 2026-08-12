@@ -1,0 +1,39 @@
+---
+title: "Smithing/Anvil Tab 7"
+source: "https://idleon.wiki/wiki/Smithing/Anvil_Tab_7"
+retrieved: "2026-07-27"
+---
+
+|  |  |  |  |  |  |  |  |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Select a Smithing Tab** | | | | | | | |
+|  |  |  |  |  |  |  |
+
+[![](/images/7/7b/Virtuoso_Tier.png)](/wiki/File:Virtuoso_Tier.png)
+
+| # | Item | Exp | LV | Resource 1 | Resource 2 | Resource 3 | Resource 4 | Recipe From |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 23 | [Demented Emperor Opal](/wiki/Demented_Emperor_Opal "Demented Emperor Opal") | 1 M | 86 | [The Emperor's Opal](/wiki/The_Emperor%27s_Opal "The Emperor's Opal") x1 | [Royal Headpiece](/wiki/Royal_Headpiece "Royal Headpiece") x10000000 |  |  | [Demented Spiritlord](/wiki/Demented_Spiritlord "Demented Spiritlord") |
+| 24 | [Bramble of the Emperor](/wiki/Bramble_of_the_Emperor "Bramble of the Emperor") | 1 M | 90 | [Persephones Bouquet](/wiki/Persephones_Bouquet "Persephones Bouquet") x1 | [Spiritlord Horn Chain](/wiki/Spiritlord_Horn_Chain "Spiritlord Horn Chain") x1 | [Royal Fabric](/wiki/Royal_Fabric "Royal Fabric") x10000000 | [Dark Lantern](/wiki/Dark_Lantern "Dark Lantern") x50 | [Task Unlocks Tab 6](/wiki/Tasks/Unlocks "Tasks/Unlocks") |
+| 1 | [Prehistoric Battlehair](/wiki/Prehistoric_Battlehair "Prehistoric Battlehair") | 1 M | 81 | [Emperor Kabuto](/wiki/Emperor_Kabuto "Emperor Kabuto") x1 | [Prehistrium Bar](/wiki/Prehistrium_Bar "Prehistrium Bar") x150000 |  |  | [Equinox Broadbass](/wiki/Equinox_Broadbass "Equinox Broadbass"), [Trench Fish](/wiki/Trench_Fish "Trench Fish"), [Boomy Mine](/wiki/Boomy_Mine "Boomy Mine"), [Pirate Underling](/wiki/Pirate_Underling "Pirate Underling"), [Eggroll](/wiki/Eggroll "Eggroll"), [Jellofish](/wiki/Jellofish "Jellofish"), [Kelpfish](/wiki/Kelpfish "Kelpfish"), [Mantaray](/wiki/Mantaray "Mantaray"), [Glowfish](/wiki/Glowfish "Glowfish"), [Ancientfish](/wiki/Ancientfish "Ancientfish"), [Magni Pufferfin](/wiki/Magni_Pufferfin "Magni Pufferfin"), [Pirate Deckhand](/wiki/Pirate_Deckhand "Pirate Deckhand"), [Dreadnaught Captain](/wiki/Dreadnaught_Captain "Dreadnaught Captain") |
+| 2 | [Prehistoric Parka](/wiki/Prehistoric_Parka "Prehistoric Parka") | 1 M | 82 | [Emperor Sokutai Ho](/wiki/Emperor_Sokutai_Ho "Emperor Sokutai Ho") x1 | [Litterbug](/wiki/Litterbug "Litterbug") x2000000 | [Prehistrium Bar](/wiki/Prehistrium_Bar "Prehistrium Bar") x100000 |  | [Litterfish](/wiki/Litterfish "Litterfish") |
+| 3 | [Prehistoric Pantaloons](/wiki/Prehistoric_Pantaloons "Prehistoric Pantaloons") | 1 M | 83 | [Emperor Zubon](/wiki/Emperor_Zubon "Emperor Zubon") x1 | [Seaweed Logs](/wiki/Seaweed_Logs "Seaweed Logs") x5000000 | [Prehistrium Bar](/wiki/Prehistrium_Bar "Prehistrium Bar") x100000 |  | [Balloonfish](/wiki/Balloonfish "Balloonfish") |
+| 4 | [Prehistoric Bracers](/wiki/Prehistoric_Bracers "Prehistoric Bracers") | 1 M | 84 | [Emperor Geta](/wiki/Emperor_Geta "Emperor Geta") x1 | [Chapter One 'The Fear Within'](/wiki/Chapter_One_%27The_Fear_Within%27 "Chapter One 'The Fear Within'") x100000 | [Prehistrium Bar](/wiki/Prehistrium_Bar "Prehistrium Bar") x100000 |  | [Coralcave Crab](/wiki/Coralcave_Crab "Coralcave Crab") |
+| 5 | [Talon of the Hawk](/wiki/Talon_of_the_Hawk "Talon of the Hawk") | 1 M | 86 | [Mittens of the Gods](/wiki/Mittens_of_the_Gods "Mittens of the Gods") x1 | [Guardian Mace](/wiki/Guardian_Mace "Guardian Mace") x500000000 |  |  | [Coralcave Guardian](/wiki/Coralcave_Guardian "Coralcave Guardian") |
+| 6 | [Sabertoothed Gorehacker](/wiki/Sabertoothed_Gorehacker "Sabertoothed Gorehacker") | 1 M | 83 | [Massive Godbreaker](/wiki/Massive_Godbreaker "Massive Godbreaker") x1 | [Deepsea Soul](/wiki/Deepsea_Soul "Deepsea Soul") x2000 | [Earl Tail](/wiki/Earl_Tail "Earl Tail") x100000 |  | [Doodlefish](/wiki/Doodlefish "Doodlefish") |
+| 7 | [Raptor Shardslinger](/wiki/Raptor_Shardslinger "Raptor Shardslinger") | 1 M | 83 | [Doublestring Godshooter](/wiki/Doublestring_Godshooter "Doublestring Godshooter") x1 | [Deepsea Soul](/wiki/Deepsea_Soul "Deepsea Soul") x2000 | [Cracked Shell](/wiki/Cracked_Shell "Cracked Shell") x100000 |  | [Eamsy Earl](/wiki/Eamsy_Earl "Eamsy Earl") |
+| 8 | [Beastly Orblauncher](/wiki/Beastly_Orblauncher "Beastly Orblauncher") | 1 M | 83 | [Magnifique Godcaster](/wiki/Magnifique_Godcaster "Magnifique Godcaster") x1 | [Deepsea Soul](/wiki/Deepsea_Soul "Deepsea Soul") x2000 | [Scaled Fragment](/wiki/Scaled_Fragment "Scaled Fragment") x100000 |  | [Shellslug](/wiki/Shellslug "Shellslug") |
+| 9 | [Prehistoric Pickaxe](/wiki/Prehistoric_Pickaxe "Prehistoric Pickaxe") | 1 M | 85 | [Destroyer of the Mollo Gomme](/wiki/Destroyer_of_the_Mollo_Gomme "Destroyer of the Mollo Gomme") x1 | [Prehistrium Bar](/wiki/Prehistrium_Bar "Prehistrium Bar") x50000 |  |  | Start |
+| 10 | [Enormous Mining Pouch](/wiki/Enormous_Mining_Pouch "Enormous Mining Pouch") | 1 M | 82 | [Prehistrium Ore](/wiki/Prehistrium_Ore "Prehistrium Ore") x50000000 |  |  |  | Start |
+| 11 | [Prehistoric Choppah](/wiki/Prehistoric_Choppah "Prehistoric Choppah") | 1 M | 85 | [Annihilator of the Yggdrasil](/wiki/Annihilator_of_the_Yggdrasil "Annihilator of the Yggdrasil") x1 | [Seaweed Logs](/wiki/Seaweed_Logs "Seaweed Logs") x3000000 |  |  | Start |
+| 12 | [Enormous Chopping Pouch](/wiki/Enormous_Chopping_Pouch "Enormous Chopping Pouch") | 1 M | 83 | [Seaweed Logs](/wiki/Seaweed_Logs "Seaweed Logs") x50000000 |  |  |  | Start |
+| 13 | [Prehistoric Rod](/wiki/Prehistoric_Rod "Prehistoric Rod") | 1 M | 86 | [Angler of the Iliunne](/wiki/Angler_of_the_Iliunne "Angler of the Iliunne") x1 | [Caulifish](/wiki/Caulifish "Caulifish") x100000000 |  |  | Start |
+| 14 | [Enormous Fish Pouch](/wiki/Enormous_Fish_Pouch "Enormous Fish Pouch") | 1 M | 83 | [Jumbo Shrimp](/wiki/Jumbo_Shrimp "Jumbo Shrimp") x50000000 |  |  |  | Start |
+| 15 | [Prehistoric Netting](/wiki/Prehistoric_Netting "Prehistoric Netting") | 1 M | 86 | [Wrangler of the Qoxzul](/wiki/Wrangler_of_the_Qoxzul "Wrangler of the Qoxzul") x1 | [Litterbug](/wiki/Litterbug "Litterbug") x20000000 |  |  | Start |
+| 16 | [Enormous Bug Pouch](/wiki/Enormous_Bug_Pouch "Enormous Bug Pouch") | 1 M | 83 | [Litterbug](/wiki/Litterbug "Litterbug") x50000000 |  |  |  | Start |
+| 17 | [Prehistoric Traps](/wiki/Prehistoric_Traps "Prehistoric Traps") | 1 M | 88 | [Containment of the Zrgyios](/wiki/Containment_of_the_Zrgyios "Containment of the Zrgyios") x1 | [Voodofish](/wiki/Voodofish "Voodofish") x1000 | [Purple Salt](/wiki/Purple_Salt "Purple Salt") x10000 |  | Start |
+| 18 | [Enormous Critta Pouch](/wiki/Enormous_Critta_Pouch "Enormous Critta Pouch") | 1 M | 84 | [Tuttle](/wiki/Tuttle "Tuttle") x1500000 | [Purple Salt](/wiki/Purple_Salt "Purple Salt") x10000 |  |  | Start |
+| 19 | [Prehistoric Skull](/wiki/Prehistoric_Skull "Prehistoric Skull") | 1 M | 88 | [Crystal Skull of Esquire Vnoze](/wiki/Crystal_Skull_of_Esquire_Vnoze "Crystal Skull of Esquire Vnoze") x1 | [Deepsea Soul](/wiki/Deepsea_Soul "Deepsea Soul") x50000 | [Nullo Salt](/wiki/Nullo_Salt "Nullo Salt") x5000 |  | Start |
+| 20 | [Enormous Soul Pouch](/wiki/Enormous_Soul_Pouch "Enormous Soul Pouch") | 1 M | 84 | [Deepsea Soul](/wiki/Deepsea_Soul "Deepsea Soul") x100000 | [Nullo Salt](/wiki/Nullo_Salt "Nullo Salt") x5000 |  |  | Start |
+| 21 | [Enormous Food Pouch](/wiki/Enormous_Food_Pouch "Enormous Food Pouch") | 1 M | 83 | [Sugar Cookie](/wiki/Sugar_Cookie "Sugar Cookie") x2000000 | [Golden Saltwater Taffy](/wiki/Golden_Saltwater_Taffy "Golden Saltwater Taffy") x5000 |  |  | Start |
+| 22 | [Enormous Matty Pouch](/wiki/Enormous_Matty_Pouch "Enormous Matty Pouch") | 1 M | 84 | [Crabclaw](/wiki/Crabclaw "Crabclaw") x1000000 | [Demonflesh](/wiki/Demonflesh "Demonflesh") x200000 | [Clammy Chunk](/wiki/Clammy_Chunk "Clammy Chunk") x1000 |  | Start |

@@ -1,0 +1,55 @@
+---
+title: "A Difficult Option Requires Bravery Sometimes XII"
+source: "https://buddy.farm/q/a-difficult-option-requires-bravery-sometimes-xii/"
+retrieved: "2026-07-27"
+---
+
+# A Difficult Option Requires Bravery Sometimes XII
+
+“you are the absolute best! if you bring me one more fuzzy chick, i will give you the most jaw-dropping, incredible fuzzy you’re likely to ever encounter, besides me of course.”
+
+![](https://farmrpg.com/img/items/tower.png)
+
+Tower Level
+
+10
+
+![](https://farmrpg.com/img/items/4887.png)
+
+Available From
+
+April 16, 2026
+
+![](https://farmrpg.com/img/items/4887.png)
+
+Available To
+
+April 30, 2026
+
+[![](https://farmrpg.com/img/items/npc_bunny1.png)
+
+Previous
+
+A Difficult Option Requires Bravery Sometimes XI](/q/a-difficult-option-requires-bravery-sometimes-xi/)
+
+[![](https://farmrpg.com/img/items/npc_bunny1.png)
+
+Next
+
+A Difficult Option Requires Bravery Sometimes XIII](/q/a-difficult-option-requires-bravery-sometimes-xiii/)
+
+### Request
+
+[![](https://farmrpg.com/img/items/Fuzzychick3blue.png)
+
+Fuzzy Chick 12
+
+1](/i/fuzzy-chick-12/)
+
+### Reward
+
+[![](https://farmrpg.com/img/items/Fuzzybunny.png)
+
+Fuzzy Bunny
+
+2](/i/fuzzy-bunny/)
