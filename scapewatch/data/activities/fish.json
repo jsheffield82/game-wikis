@@ -1,0 +1,203 @@
+{
+    "_comment": "Fish gathering activities. 11 tiers (T0-T10). Source: docs/03-skills-gathering.md",
+    "skill": "fish",
+    "type": "gathering",
+    "baseXP": 8.03,
+    "baseQuantity": 60,
+    "activities": [
+        {
+            "activityId": "raw_shrimp",
+            "name": "Raw Shrimp",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 8,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "raw_shrimp",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_perch",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_perch",
+            "name": "Raw Perch",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 11,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "raw_perch",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_crab",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_crab",
+            "name": "Raw Crab",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 16,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "raw_crab",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_lobster",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_lobster",
+            "name": "Raw Lobster",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 22,
+            "failXP": 2,
+            "lootTable": [
+                {
+                    "itemId": "raw_lobster",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_squid",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_squid",
+            "name": "Raw Squid",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 32,
+            "failXP": 3,
+            "lootTable": [
+                {
+                    "itemId": "raw_squid",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_octopus",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_octopus",
+            "name": "Raw Octopus",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 45,
+            "failXP": 4,
+            "lootTable": [
+                {
+                    "itemId": "raw_octopus",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_manta",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_manta",
+            "name": "Raw Manta",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 64,
+            "failXP": 6,
+            "lootTable": [
+                {
+                    "itemId": "raw_manta",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_stinger",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_stinger",
+            "name": "Raw Stinger",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 90,
+            "failXP": 9,
+            "lootTable": [
+                {
+                    "itemId": "raw_stinger",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_jelly",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_jelly",
+            "name": "Raw Jelly",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 128,
+            "failXP": 12,
+            "lootTable": [
+                {
+                    "itemId": "raw_jelly",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_shark",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_shark",
+            "name": "Raw Shark",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 181,
+            "failXP": 18,
+            "lootTable": [
+                {
+                    "itemId": "raw_shark",
+                    "weight": 99
+                },
+                {
+                    "itemId": "raw_whale",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "raw_whale",
+            "name": "Raw Whale",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 256,
+            "failXP": 25,
+            "lootTable": [
+                {
+                    "itemId": "raw_whale",
+                    "weight": 10
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,4550 @@
+# Scapewatch — Raw Reference Data
+
+Verbatim/near-verbatim capture of the structured JSON data behind the official
+player guide at [scapewatch.com/guide](https://scapewatch.com/guide/) (Item
+Glossary, Bestiary, World Map, Quest Browser, Skills & Activities). Scraped
+2026-08-01 directly from the game's own `/shared/data/*.json` endpoints (not
+OCR'd from rendered pages), so field names/values are exact. No strategy or
+commentary here — this is the lookup reference.
+
+Scapewatch is an OSRS-style browser idle/skilling game: 30 skills (10 combat,
+15 gathering/processing in 7 paired lines, 5 field/support), tiered gear and
+resources T0–T10ish, a slay-task system, treasure-scroll (Bard/Discover) loop,
+raid content (Delve = combat dungeons, Fortify = skilling fortress raids), and
+a 180-quest catalog.
+
+---
+
+## Contents
+
+- [Skills](#skills)
+- [XP Table](#xp-table)
+- [Gathering / Processing Activities](#gathering--processing-activities)
+- [Bestiary](#bestiary)
+- [Items](#items)
+- [Quests](#quests)
+- [World Map](#world-map)
+
+---
+
+## Skills
+
+30 skills total. `rollable` = eligible for slay-task/scroll rolls.
+
+### Combat
+
+| Skill | Rollable | Paired With | Role/Description |
+|---|---|---|---|
+| **Life** | False |  | Hitpoints (max HP = Life level) — Your hitpoints. Max HP equals Life level. |
+| **Spirit** | False |  | Buff resource pool (max points = Spirit level) — Combat resource that drains 2 per attack you make and 1 per damaging hit you take. While above 0 it boosts all combat stats by 20%. Kills restore +10% of max (min 3), more with Spirit Conduit alms unlocks. |
+| **Strike** | False |  | Melee accuracy — Melee accuracy. Higher Strike means more hits land. |
+| **Heft** | False |  | Melee strength — Melee strength. Higher Heft means harder hits. |
+| **Sight** | False |  | Range accuracy — Range accuracy. Higher Sight means more arrows land. |
+| **Draw** | False |  | Range strength — Range strength. Higher Draw means harder arrow hits. |
+| **Focus** | False |  | Magic accuracy — Magic accuracy. Higher Focus means more spells land. |
+| **Surge** | False |  | Magic strength — Magic strength. Higher Surge means harder spell hits. |
+| **Dodge** | False |  | Evasion — Evasion. Drives the defense score (D) which folds into hit chance. The higher your Dodge, the more often enemy attacks miss. No separate dodge roll. |
+| **Defend** | False |  | Damage reduction — Reduces damage taken when an enemy hit lands. |
+
+### Gathering
+
+| Skill | Rollable | Paired With | Role/Description |
+|---|---|---|---|
+| **Fish** | True | cook | Catch raw fish. Pairs with Cook. |
+| **Mine** | True | smith | Mine ore from rocks. Pairs with Smith. |
+| **Forage** | True | craft | Forage leather from the wilds. Pairs with Craft. |
+| **Invoke** | True | imbue | Invoke raw essence from crystals. Pairs with Imbue. |
+| **Farm** | True | brew | Farm herbs. Pairs with Brew. |
+| **Plunder** | True | barter | Steal gold, with risk of damage. Pairs with Barter. |
+| **Bard** | True | discover | Roll treasure scrolls. Pairs with Discover. |
+
+### Processing
+
+| Skill | Rollable | Paired With | Role/Description |
+|---|---|---|---|
+| **Cook** | True | fish | Cook raw fish into food that heals in combat. Pairs with Fish. |
+| **Smith** | True | mine | Smith ore into bars and melee equipment. Pairs with Mine. |
+| **Craft** | True | forage | Craft leather into strips and ranged equipment. Pairs with Forage. |
+| **Imbue** | True | invoke | Imbue essence into magic equipment. Pairs with Invoke. |
+| **Brew** | True | farm | Brew herbs into combat, movement, and spirit potions. Pairs with Farm. |
+| **Barter** | True | plunder | Spend gold at stalls and shops. Pairs with Plunder. |
+| **Discover** | True | bard | Follow scroll clues to chests. Pairs with Bard. |
+
+### Field
+
+| Skill | Rollable | Paired With | Role/Description |
+|---|---|---|---|
+| **Vigor** | True |  | Move speed on the map, faster skilling actions, and attack speed in combat. Earns small XP just from walking. |
+| **Slay** | False |  | Unlocks tougher monsters. Slay Masters hand out kill tasks. |
+| **Luck** | False |  | Each rolled task has a small chance to be Lucky. Lucky tasks: 2x XP, 2x speed, 2x rewards, no failed actions. XP from lucky-task actions mirrors into Luck XP. |
+| **Alms** | False |  | Levels by donating gold and completing quests. Each level unlocks a perk. |
+
+### Raid
+
+| Skill | Rollable | Paired With | Role/Description |
+|---|---|---|---|
+| **Delve** | False |  | Combat raiding (Dungeons) — Trained by dealing damage inside Dungeons (combat raids). Each raid hit grants Delve XP equal to half the damage dealt. No other combat skill trains in a raid. |
+| **Fortify** | False |  | Skilling raiding (Fortress) — Trained by performing skilling actions inside the Fortress (skilling raid). XP per action scales gently with the current wave, so surviving deeper pays more. |
+
+## XP Table
+
+_xpForLevel[level] = total XP needed to reach that level. Generated by scripts/generate-xp-table.js_
+
+| Level | Total XP | XP for this level |
+|---|---|---|
+| 1 | 0 | — |
+| 2 | 317 | 317 |
+| 3 | 667 | 350 |
+| 4 | 1054 | 387 |
+| 5 | 1481 | 427 |
+| 6 | 1953 | 472 |
+| 7 | 2474 | 521 |
+| 8 | 3049 | 575 |
+| 9 | 3684 | 635 |
+| 10 | 4385 | 701 |
+| 11 | 5159 | 774 |
+| 12 | 6014 | 855 |
+| 13 | 6958 | 944 |
+| 14 | 8000 | 1042 |
+| 15 | 9150 | 1150 |
+| 16 | 10420 | 1270 |
+| 17 | 11822 | 1402 |
+| 18 | 13371 | 1549 |
+| 19 | 15081 | 1710 |
+| 20 | 16969 | 1888 |
+| 21 | 19053 | 2084 |
+| 22 | 21354 | 2301 |
+| 23 | 23895 | 2541 |
+| 24 | 26700 | 2805 |
+| 25 | 29798 | 3098 |
+| 26 | 33218 | 3420 |
+| 27 | 36994 | 3776 |
+| 28 | 41163 | 4169 |
+| 29 | 45766 | 4603 |
+| 30 | 50848 | 5082 |
+| 31 | 56459 | 5611 |
+| 32 | 62655 | 6196 |
+| 33 | 69495 | 6840 |
+| 34 | 77048 | 7553 |
+| 35 | 85387 | 8339 |
+| 36 | 94594 | 9207 |
+| 37 | 104759 | 10165 |
+| 38 | 115982 | 11223 |
+| 39 | 128374 | 12392 |
+| 40 | 142055 | 13681 |
+| 41 | 157161 | 15106 |
+| 42 | 173839 | 16678 |
+| 43 | 192253 | 18414 |
+| 44 | 212584 | 20331 |
+| 45 | 235031 | 22447 |
+| 46 | 259815 | 24784 |
+| 47 | 287178 | 27363 |
+| 48 | 317390 | 30212 |
+| 49 | 350746 | 33356 |
+| 50 | 387574 | 36828 |
+| 51 | 428236 | 40662 |
+| 52 | 473130 | 44894 |
+| 53 | 522698 | 49568 |
+| 54 | 577426 | 54728 |
+| 55 | 637851 | 60425 |
+| 56 | 704565 | 66714 |
+| 57 | 778223 | 73658 |
+| 58 | 859548 | 81325 |
+| 59 | 949338 | 89790 |
+| 60 | 1048475 | 99137 |
+| 61 | 1157931 | 109456 |
+| 62 | 1278780 | 120849 |
+| 63 | 1412208 | 133428 |
+| 64 | 1559524 | 147316 |
+| 65 | 1722174 | 162650 |
+| 66 | 1901754 | 179580 |
+| 67 | 2100027 | 198273 |
+| 68 | 2318938 | 218911 |
+| 69 | 2560635 | 241697 |
+| 70 | 2827490 | 266855 |
+| 71 | 3122122 | 294632 |
+| 72 | 3447422 | 325300 |
+| 73 | 3806582 | 359160 |
+| 74 | 4203127 | 396545 |
+| 75 | 4640948 | 437821 |
+| 76 | 5124342 | 483394 |
+| 77 | 5658052 | 533710 |
+| 78 | 6247316 | 589264 |
+| 79 | 6897916 | 650600 |
+| 80 | 7616236 | 718320 |
+| 81 | 8409326 | 793090 |
+| 82 | 9284968 | 875642 |
+| 83 | 10251755 | 966787 |
+| 84 | 11319175 | 1067420 |
+| 85 | 12497702 | 1178527 |
+| 86 | 13798901 | 1301199 |
+| 87 | 15235541 | 1436640 |
+| 88 | 16821720 | 1586179 |
+| 89 | 18573004 | 1751284 |
+| 90 | 20506578 | 1933574 |
+| 91 | 22641417 | 2134839 |
+| 92 | 24998470 | 2357053 |
+| 93 | 27600867 | 2602397 |
+| 94 | 30474146 | 2873279 |
+| 95 | 33646504 | 3172358 |
+| 96 | 37149071 | 3502567 |
+| 97 | 41016218 | 3867147 |
+| 98 | 45285895 | 4269677 |
+| 99 | 50000000 | 4714105 |
+
+## Gathering / Processing Activities
+
+One table per skill. `Lvl` = level required. `XP` = success XP (fail XP in
+parens where nonzero). `Loot` = item names appearing in that tier's loot
+table (weights omitted for brevity — see `items.json`/`activities/*.json` for
+exact drop weights and quantities).
+
+### Fish
+
+_Fish gathering activities. 11 tiers (T0-T10). Source: docs/03-skills-gathering.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Raw Shrimp | 1 | 8 (1 fail) | loot: [T0] Raw Shrimp, [T1] Raw Perch |
+| T1 | Raw Perch | 10 | 11 (1 fail) | loot: [T1] Raw Perch, [T2] Raw Crab |
+| T2 | Raw Crab | 20 | 16 (1 fail) | loot: [T2] Raw Crab, [T3] Raw Lobster |
+| T3 | Raw Lobster | 30 | 22 (2 fail) | loot: [T3] Raw Lobster, [T4] Raw Squid |
+| T4 | Raw Squid | 40 | 32 (3 fail) | loot: [T4] Raw Squid, [T5] Raw Octopus |
+| T5 | Raw Octopus | 50 | 45 (4 fail) | loot: [T5] Raw Octopus, [T6] Raw Manta |
+| T6 | Raw Manta | 60 | 64 (6 fail) | loot: [T6] Raw Manta, [T7] Raw Stinger |
+| T7 | Raw Stinger | 70 | 90 (9 fail) | loot: [T7] Raw Stinger, [T8] Raw Jelly |
+| T8 | Raw Jelly | 80 | 128 (12 fail) | loot: [T8] Raw Jelly, [T9] Raw Shark |
+| T9 | Raw Shark | 90 | 181 (18 fail) | loot: [T9] Raw Shark, [T10] Raw Whale |
+| T10 | Raw Whale | 99 | 256 (25 fail) | loot: [T10] Raw Whale |
+
+### Cook
+
+_Cook processing activities. 11 tiers (T0-T10). Source: docs/04-skills-processing.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Shrimp | 1 | 8 (1 fail) | in: [T0] Raw Shrimp; out: [T0] Shrimp |
+| T1 | Perch | 10 | 12 (1 fail) | in: [T1] Raw Perch; out: [T1] Perch |
+| T2 | Crab | 20 | 17 (1 fail) | in: [T2] Raw Crab; out: [T2] Crab |
+| T3 | Lobster | 30 | 25 (2 fail) | in: [T3] Raw Lobster; out: [T3] Lobster |
+| T4 | Squid | 40 | 35 (3 fail) | in: [T4] Raw Squid; out: [T4] Squid |
+| T5 | Octopus | 50 | 50 (5 fail) | in: [T5] Raw Octopus; out: [T5] Octopus |
+| T6 | Manta | 60 | 71 (7 fail) | in: [T6] Raw Manta; out: [T6] Manta |
+| T7 | Stinger | 70 | 101 (10 fail) | in: [T7] Raw Stinger; out: [T7] Stinger |
+| T8 | Jelly | 80 | 143 (14 fail) | in: [T8] Raw Jelly; out: [T8] Jelly |
+| T9 | Shark | 90 | 202 (20 fail) | in: [T9] Raw Shark; out: [T9] Shark |
+| T10 | Whale | 99 | 286 (28 fail) | in: [T10] Raw Whale; out: [T10] Whale |
+
+### Mine
+
+_Mine gathering activities. 11 tiers (T0-T10). Source: docs/03-skills-gathering.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Copper Ore | 1 | 8 (1 fail) | loot: [T0] Copper Ore, [T1] Tin Ore |
+| T1 | Tin Ore | 10 | 11 (1 fail) | loot: [T1] Tin Ore, [T2] Iron Ore |
+| T2 | Iron Ore | 20 | 16 (1 fail) | loot: [T2] Iron Ore, [T3] Aluminum Ore |
+| T3 | Aluminum Ore | 30 | 22 (2 fail) | loot: [T3] Aluminum Ore, [T4] Mithril Ore |
+| T4 | Mithril Ore | 40 | 32 (3 fail) | loot: [T4] Mithril Ore, [T5] Titanium Ore |
+| T5 | Titanium Ore | 50 | 45 (4 fail) | loot: [T5] Titanium Ore, [T6] Platinum Ore |
+| T6 | Platinum Ore | 60 | 64 (6 fail) | loot: [T6] Platinum Ore, [T7] Iridium Ore |
+| T7 | Iridium Ore | 70 | 91 (9 fail) | loot: [T7] Iridium Ore, [T8] Tungsten Ore |
+| T8 | Tungsten Ore | 80 | 129 (12 fail) | loot: [T8] Tungsten Ore, [T9] Obsidian Ore |
+| T9 | Obsidian Ore | 90 | 183 (18 fail) | loot: [T9] Obsidian Ore, [T10] Starfallen Ore |
+| T10 | Starfallen Ore | 99 | 259 (25 fail) | loot: [T10] Starfallen Ore |
+
+### Smith
+
+_Smith processing activities. 11 tiers (T0-T10). Source: docs/04-skills-processing.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Copper Bar | 1 | 8 (1 fail) | in: [T0] Copper Ore; out: [T0] Copper Bar |
+| T1 | Tin Bar | 10 | 12 (1 fail) | in: [T1] Tin Ore; out: [T1] Tin Bar |
+| T2 | Iron Bar | 20 | 17 (1 fail) | in: [T2] Iron Ore; out: [T2] Iron Bar |
+| T3 | Aluminum Bar | 30 | 24 (2 fail) | in: [T3] Aluminum Ore; out: [T3] Aluminum Bar |
+| T4 | Mithril Bar | 40 | 34 (3 fail) | in: [T4] Mithril Ore; out: [T4] Mithril Bar |
+| T5 | Titanium Bar | 50 | 49 (4 fail) | in: [T5] Titanium Ore; out: [T5] Titanium Bar |
+| T6 | Platinum Bar | 60 | 69 (6 fail) | in: [T6] Platinum Ore; out: [T6] Platinum Bar |
+| T7 | Iridium Bar | 70 | 98 (9 fail) | in: [T7] Iridium Ore; out: [T7] Iridium Bar |
+| T8 | Tungsten Bar | 80 | 139 (13 fail) | in: [T8] Tungsten Ore; out: [T8] Tungsten Bar |
+| T9 | Obsidian Bar | 90 | 197 (19 fail) | in: [T9] Obsidian Ore; out: [T9] Obsidian Bar |
+| T10 | Starfallen Bar | 99 | 279 (27 fail) | in: [T10] Starfallen Ore; out: [T10] Starfallen Bar |
+
+### Forage
+
+_Forage gathering activities. 11 tiers (T0-T10). Source: docs/03-skills-gathering.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Leather | 1 | 8 (1 fail) | loot: [T0] Leather, [T1] Linen |
+| T1 | Linen | 10 | 12 (1 fail) | loot: [T1] Linen, [T2] Silk |
+| T2 | Silk | 20 | 17 (1 fail) | loot: [T2] Silk, [T3] Hide |
+| T3 | Hide | 30 | 24 (2 fail) | loot: [T3] Hide, [T4] Fur |
+| T4 | Fur | 40 | 35 (3 fail) | loot: [T4] Fur, [T5] Scales |
+| T5 | Scales | 50 | 49 (4 fail) | loot: [T5] Scales, [T6] Dragonhide |
+| T6 | Dragonhide | 60 | 70 (7 fail) | loot: [T6] Dragonhide, [T7] Chitin |
+| T7 | Chitin | 70 | 99 (9 fail) | loot: [T7] Chitin, [T8] Moonweave |
+| T8 | Moonweave | 80 | 140 (14 fail) | loot: [T8] Moonweave, [T9] Starspun |
+| T9 | Starspun | 90 | 198 (19 fail) | loot: [T9] Starspun, [T10] Voidcloth |
+| T10 | Voidcloth | 99 | 280 (28 fail) | loot: [T10] Voidcloth |
+
+### Craft
+
+_Craft processing activities. 11 tiers (T0-T10). Source: docs/04-skills-processing.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Leather Strips | 1 | 9 (1 fail) | in: [T0] Leather; out: [T0] Leather Strips |
+| T1 | Linen Thread | 10 | 12 (1 fail) | in: [T1] Linen; out: [T1] Linen Thread |
+| T2 | Silk Thread | 20 | 18 (1 fail) | in: [T2] Silk; out: [T2] Silk Thread |
+| T3 | Tanned Hide | 30 | 25 (2 fail) | in: [T3] Hide; out: [T3] Tanned Hide |
+| T4 | Cured Fur | 40 | 36 (3 fail) | in: [T4] Fur; out: [T4] Cured Fur |
+| T5 | Scaled Plates | 50 | 51 (5 fail) | in: [T5] Scales; out: [T5] Scaled Plates |
+| T6 | Dragonhide Plates | 60 | 73 (7 fail) | in: [T6] Dragonhide; out: [T6] Dragonhide Plates |
+| T7 | Chitin Plates | 70 | 103 (10 fail) | in: [T7] Chitin; out: [T7] Chitin Plates |
+| T8 | Moonweave Cloth | 80 | 146 (14 fail) | in: [T8] Moonweave; out: [T8] Moonweave Cloth |
+| T9 | Starspun Cloth | 90 | 207 (20 fail) | in: [T9] Starspun; out: [T9] Starspun Cloth |
+| T10 | Voidcloth Weave | 99 | 293 (29 fail) | in: [T10] Voidcloth; out: [T10] Voidcloth Weave |
+
+### Invoke
+
+_Invoke gathering activities. 11 tiers (T0-T10). Source: docs/03-skills-gathering.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Dim Essence | 1 | 8 (1 fail) | loot: [T0] Dim Essence, [T1] Faint Essence |
+| T1 | Faint Essence | 10 | 11 (1 fail) | loot: [T1] Faint Essence, [T2] Pale Essence |
+| T2 | Pale Essence | 20 | 16 (1 fail) | loot: [T2] Pale Essence, [T3] Bright Essence |
+| T3 | Bright Essence | 30 | 23 (2 fail) | loot: [T3] Bright Essence, [T4] Glowing Essence |
+| T4 | Glowing Essence | 40 | 33 (3 fail) | loot: [T4] Glowing Essence, [T5] Radiant Essence |
+| T5 | Radiant Essence | 50 | 46 (4 fail) | loot: [T5] Radiant Essence, [T6] Blazing Essence |
+| T6 | Blazing Essence | 60 | 66 (6 fail) | loot: [T6] Blazing Essence, [T7] Prismatic Essence |
+| T7 | Prismatic Essence | 70 | 93 (9 fail) | loot: [T7] Prismatic Essence, [T8] Astral Essence |
+| T8 | Astral Essence | 80 | 132 (13 fail) | loot: [T8] Astral Essence, [T9] Celestial Essence |
+| T9 | Celestial Essence | 90 | 187 (18 fail) | loot: [T9] Celestial Essence, [T10] Divine Essence |
+| T10 | Divine Essence | 99 | 265 (26 fail) | loot: [T10] Divine Essence |
+
+### Imbue
+
+_Imbue processing activities. 11 tiers (T0-T10). Source: docs/04-skills-processing.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Charged Dim Essence | 1 | 8 (1 fail) | in: [T0] Dim Essence; out: [T0] Charged Dim Essence |
+| T1 | Charged Faint Essence | 10 | 12 (1 fail) | in: [T1] Faint Essence; out: [T1] Charged Faint Essence |
+| T2 | Charged Pale Essence | 20 | 17 (1 fail) | in: [T2] Pale Essence; out: [T2] Charged Pale Essence |
+| T3 | Charged Bright Essence | 30 | 24 (2 fail) | in: [T3] Bright Essence; out: [T3] Charged Bright Essence |
+| T4 | Charged Glowing Essence | 40 | 34 (3 fail) | in: [T4] Glowing Essence; out: [T4] Charged Glowing Essence |
+| T5 | Charged Radiant Essence | 50 | 48 (4 fail) | in: [T5] Radiant Essence; out: [T5] Charged Radiant Essence |
+| T6 | Charged Blazing Essence | 60 | 68 (6 fail) | in: [T6] Blazing Essence; out: [T6] Charged Blazing Essence |
+| T7 | Charged Prismatic Essence | 70 | 96 (9 fail) | in: [T7] Prismatic Essence; out: [T7] Charged Prismatic Essence |
+| T8 | Charged Astral Essence | 80 | 136 (13 fail) | in: [T8] Astral Essence; out: [T8] Charged Astral Essence |
+| T9 | Charged Celestial Essence | 90 | 192 (19 fail) | in: [T9] Celestial Essence; out: [T9] Charged Celestial Essence |
+| T10 | Charged Divine Essence | 99 | 272 (27 fail) | in: [T10] Divine Essence; out: [T10] Charged Divine Essence |
+
+### Farm
+
+_Farm gathering activities. 18 activities across 6 potion styles with intentional tier gaps/duplicates. Source: docs/03-skills-gathering.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Skirmish Root | 1 | 9 (1 fail) | loot: [T0] Skirmish Root |
+| T0 | Hawk Seed | 1 | 9 (1 fail) | loot: [T0] Hawk Seed |
+| T0 | Mystic Bud | 1 | 9 (1 fail) | loot: [T0] Mystic Bud |
+| T0 | Shell Leaf | 1 | 9 (1 fail) | loot: [T0] Shell Leaf |
+| T2 | Calm Bloom | 20 | 19 (1 fail) | loot: [T2] Calm Bloom |
+| T3 | Swift Stem | 30 | 27 (2 fail) | loot: [T3] Swift Stem |
+| T4 | Battle Root | 40 | 38 (3 fail) | loot: [T4] Battle Root |
+| T4 | Eagle Seed | 40 | 38 (3 fail) | loot: [T4] Eagle Seed |
+| T4 | Arcane Bud | 40 | 38 (3 fail) | loot: [T4] Arcane Bud |
+| T4 | Barrier Leaf | 40 | 38 (3 fail) | loot: [T4] Barrier Leaf |
+| T5 | Serene Bloom | 50 | 54 (5 fail) | loot: [T5] Serene Bloom |
+| T6 | Fleet Stem | 60 | 77 (7 fail) | loot: [T6] Fleet Stem |
+| T8 | War Root | 80 | 154 (15 fail) | loot: [T8] War Root |
+| T8 | Condor Seed | 80 | 154 (15 fail) | loot: [T8] Condor Seed |
+| T8 | Cosmic Bud | 80 | 154 (15 fail) | loot: [T8] Cosmic Bud |
+| T8 | Fortress Leaf | 80 | 154 (15 fail) | loot: [T8] Fortress Leaf |
+| T8 | Tranquil Bloom | 80 | 154 (15 fail) | loot: [T8] Tranquil Bloom |
+| T9 | Haste Stem | 90 | 218 (21 fail) | loot: [T9] Haste Stem |
+
+### Brew
+
+_Brew processing activities. 18 activities matching Farm's 18 herbs. Intentional tier gaps/duplicates. Source: docs/04-skills-processing.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | (Unf) Skirmish Potion | 1 | 10 (1 fail) | in: [T0] Skirmish Root; out: (Unf) Skirmish Potion |
+| T0 | (Unf) Hawk Potion | 1 | 10 (1 fail) | in: [T0] Hawk Seed; out: (Unf) Hawk Potion |
+| T0 | (Unf) Mystic Potion | 1 | 10 (1 fail) | in: [T0] Mystic Bud; out: (Unf) Mystic Potion |
+| T0 | (Unf) Shell Potion | 1 | 10 (1 fail) | in: [T0] Shell Leaf; out: (Unf) Shell Potion |
+| T2 | Calm Potion | 20 | 20 (2 fail) | in: [T2] Calm Bloom; out: [T2] Calm Potion |
+| T3 | (Unf) Swift Potion | 30 | 28 (2 fail) | in: [T3] Swift Stem; out: (Unf) Swift Potion |
+| T4 | (Unf) Battle Potion | 40 | 40 (4 fail) | in: [T4] Battle Root; out: (Unf) Battle Potion |
+| T4 | (Unf) Eagle Potion | 40 | 40 (4 fail) | in: [T4] Eagle Seed; out: (Unf) Eagle Potion |
+| T4 | (Unf) Arcane Potion | 40 | 40 (4 fail) | in: [T4] Arcane Bud; out: (Unf) Arcane Potion |
+| T4 | (Unf) Barrier Potion | 40 | 40 (4 fail) | in: [T4] Barrier Leaf; out: (Unf) Barrier Potion |
+| T5 | Serene Potion | 50 | 56 (5 fail) | in: [T5] Serene Bloom; out: [T5] Serene Potion |
+| T6 | (Unf) Fleet Potion | 60 | 80 (8 fail) | in: [T6] Fleet Stem; out: (Unf) Fleet Potion |
+| T8 | (Unf) War Potion | 80 | 160 (16 fail) | in: [T8] War Root; out: (Unf) War Potion |
+| T8 | (Unf) Condor Potion | 80 | 160 (16 fail) | in: [T8] Condor Seed; out: (Unf) Condor Potion |
+| T8 | (Unf) Cosmic Potion | 80 | 160 (16 fail) | in: [T8] Cosmic Bud; out: (Unf) Cosmic Potion |
+| T8 | (Unf) Fortress Potion | 80 | 160 (16 fail) | in: [T8] Fortress Leaf; out: (Unf) Fortress Potion |
+| T8 | Tranquil Potion | 80 | 160 (16 fail) | in: [T8] Tranquil Bloom; out: [T8] Tranquil Potion |
+| T9 | (Unf) Haste Potion | 90 | 226 (22 fail) | in: [T9] Haste Stem; out: (Unf) Haste Potion |
+
+### Plunder
+
+_Plunder gathering activities. 11 tiers (T0-T10). failDamage = tier+1 (handled in Layer 10). Loot: gold + tier-matched materials + rare gold + Scrap Coins. Source: docs/03-skills-gathering.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Highwaymen | 1 | 9 (1 fail) | loot: Gold, [T0] Raw Shrimp, [T0] Copper Ore, [T0] Copper Bar, [T0] Leather, [T0] Leather Strips, [T0] Dim Essence, [T0] Charged Dim Essence, [T0] Skirmish Root, (Unf) Skirmish Potion, Scrap Coins, [T0] Life Soup |
+| T1 | Pickpockets | 10 | 13 (1 fail) | loot: Gold, [T1] Raw Perch, [T1] Tin Ore, [T1] Tin Bar, [T1] Linen, [T1] Linen Thread, [T1] Faint Essence, [T1] Charged Faint Essence, Scrap Coins, [T0] Life Soup |
+| T2 | Muggers | 20 | 18 (1 fail) | loot: Gold, [T2] Raw Crab, [T2] Iron Ore, [T2] Iron Bar, [T2] Silk, [T2] Silk Thread, [T2] Pale Essence, [T2] Charged Pale Essence, [T2] Calm Bloom, [T2] Calm Potion, Scrap Coins, [T1] Life Soup |
+| T3 | Bandits | 30 | 26 (2 fail) | loot: Gold, [T3] Raw Lobster, [T3] Aluminum Ore, [T3] Aluminum Bar, [T3] Hide, [T3] Tanned Hide, [T3] Bright Essence, [T3] Charged Bright Essence, [T3] Swift Stem, [T3] Swift Potion, Scrap Coins, [T1] Life Soup |
+| T4 | Smugglers | 40 | 37 (3 fail) | loot: Gold, [T4] Raw Squid, [T4] Mithril Ore, [T4] Mithril Bar, [T4] Fur, [T4] Cured Fur, [T4] Glowing Essence, [T4] Charged Glowing Essence, [T4] Battle Root, (Unf) Battle Potion, Scrap Coins, [T2] Life Soup |
+| T5 | Enforcers | 50 | 53 (5 fail) | loot: Gold, [T5] Raw Octopus, [T5] Titanium Ore, [T5] Titanium Bar, [T5] Scales, [T5] Scaled Plates, [T5] Radiant Essence, [T5] Charged Radiant Essence, [T5] Serene Bloom, [T5] Serene Potion, Scrap Coins, [T2] Life Soup |
+| T6 | Brokers | 60 | 75 (7 fail) | loot: Gold, [T6] Raw Manta, [T6] Platinum Ore, [T6] Platinum Bar, [T6] Dragonhide, [T6] Dragonhide Plates, [T6] Blazing Essence, [T6] Charged Blazing Essence, [T6] Fleet Stem, [T6] Fleet Potion, Scrap Coins, [T3] Life Soup |
+| T7 | Pirates | 70 | 106 (10 fail) | loot: Gold, [T7] Raw Stinger, [T7] Iridium Ore, [T7] Iridium Bar, [T7] Chitin, [T7] Chitin Plates, [T7] Prismatic Essence, [T7] Charged Prismatic Essence, Scrap Coins, [T3] Life Soup |
+| T8 | Barons | 80 | 150 (15 fail) | loot: Gold, [T8] Raw Jelly, [T8] Tungsten Ore, [T8] Tungsten Bar, [T8] Moonweave, [T8] Moonweave Cloth, [T8] Astral Essence, [T8] Charged Astral Essence, [T8] War Root, (Unf) War Potion, Scrap Coins, [T4] Life Soup |
+| T9 | Phantoms | 90 | 212 (21 fail) | loot: Gold, [T9] Raw Shark, [T9] Obsidian Ore, [T9] Obsidian Bar, [T9] Starspun, [T9] Starspun Cloth, [T9] Celestial Essence, [T9] Charged Celestial Essence, [T9] Haste Stem, [T9] Haste Potion, Scrap Coins, [T4] Life Soup |
+| T10 | Syndicate Bosses | 99 | 301 (30 fail) | loot: Gold, [T10] Raw Whale, [T10] Starfallen Ore, [T10] Starfallen Bar, [T10] Voidcloth, [T10] Voidcloth Weave, [T10] Divine Essence, [T10] Charged Divine Essence, Scrap Coins, [T5] Life Soup |
+
+### Barter
+
+_Barter processing activities. 13 activities (stalls + shops + Grand Market). Gold consumption and themed item pools are Layer 10 mechanics. Uses scrap_coins as fallback. Source: docs/04-skills-processing.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Fish Stall | 1 | 9 (1 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Fish/Cook item T0-T1 |
+| T1 | Forage Stall | 10 | 13 (1 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Forage/Craft item T0-T2 |
+| T2 | Ore Stall | 20 | 19 (1 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Mine/Smith item T0-T3 |
+| T3 | Invoke Stall | 30 | 27 (2 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Invoke/Imbue item T0-T4 |
+| T4 | General Stall | 40 | 39 (3 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random item from ALL pairs T0-T6 |
+| T4 | Farm Stall | 40 | 39 (3 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Farm/Brew item T0-T5 |
+| T5 | Fish Shop | 50 | 55 (5 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Fish/Cook item T0-T6 |
+| T6 | Forage Shop | 60 | 78 (7 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Forage/Craft item T0-T7 |
+| T7 | Ore Shop | 70 | 110 (11 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Mine/Smith item T0-T8 |
+| T8 | Invoke Shop | 80 | 156 (15 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Invoke/Imbue item T0-T9 |
+| T9 | General Shop | 90 | 221 (22 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random item from ALL pairs T0-T10 |
+| T9 | Farm Shop | 90 | 221 (22 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random Farm/Brew item T0-T10 |
+| T10 | Grand Market | 99 | 313 (31 fail) | in: Gold; out: Scrap Coins; L10: gold from bank -> random item from ALL pairs T6-T10 |
+
+### Bard
+
+_Bard gathering activities. 11 tiers (T0-T10). Loot: Gold(195) + Misc sub-table(30) + Nothing(12) + scroll drops(1 each). Source: docs/03-skills-gathering.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Conversations | 1 | 9 (1 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T1 | Stories | 10 | 13 (1 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T2 | Jokes | 20 | 18 (1 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T3 | Performances | 30 | 26 (2 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T4 | Recitals | 40 | 37 (3 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T5 | Debates | 50 | 52 (5 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T6 | Orations | 60 | 74 (7 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T7 | Sagas | 70 | 105 (10 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T8 | Ballads | 80 | 149 (14 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T9 | Anthems | 90 | 210 (21 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+| T10 | Legends | 99 | 298 (29 fail) | loot: Gold, misc_subtable, Nothing, scroll_drop |
+
+### Discover
+
+_Discover processing activities. 11 tiers (T0-T10). No materials consumed - XP only. Loot: Jar of Dirt (weight tier+1) or Nothing (weight 19-tier), total weight 20, so (tier+1)/20 per action - matches the Vigor skill's Jar of Sweat rate. Step-completion chance is now per Discover SKILL LEVEL (2% at L1 linearly to 10% at L99, see Constants.scrollStepChance) and eligibility is activityTier + 1 (so T2 Discover can progress T0-T3 scrolls; see ScrollSystem.attemptDiscoverCompletion). Per-activity scrollChance, eligibleScrolls, and _note fields below are stale documentation, kept for reference only. Input/output fields are also unused dead data. Source: docs/04-skills-processing.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Rocks | 1 | 9 (1 fail) | in: Scrap Loot; out: Scrap Loot; L10: (tier+1)/200 = 1/200 chance to complete a scroll step; loot: [T0] Jar of Dirt, Nothing |
+| T1 | Trails | 10 | 13 (1 fail) | in: Scrap Loot; out: Scrap Loot; L10: 2/200 chance; loot: [T0] Jar of Dirt, Nothing |
+| T2 | Burrows | 20 | 18 (1 fail) | in: Scrap Loot; out: Scrap Loot; L10: 3/200 chance; loot: [T0] Jar of Dirt, Nothing |
+| T3 | Passages | 30 | 26 (2 fail) | in: Scrap Loot; out: Scrap Loot; L10: 4/200 chance; loot: [T0] Jar of Dirt, Nothing |
+| T4 | Fossils | 40 | 37 (3 fail) | in: Scrap Loot; out: Scrap Loot; L10: 5/200 chance; loot: [T0] Jar of Dirt, Nothing |
+| T5 | Springs | 50 | 52 (5 fail) | in: Scrap Loot; out: Scrap Loot; L10: 6/200 chance; loot: [T0] Jar of Dirt, Nothing |
+| T6 | Caverns | 60 | 74 (7 fail) | in: Scrap Loot; out: Scrap Loot; L10: 7/200 chance; loot: [T0] Jar of Dirt, Nothing |
+| T7 | Ruins | 70 | 104 (10 fail) | in: Scrap Loot; out: Scrap Loot; L10: 8/200 chance; loot: [T0] Jar of Dirt, Nothing |
+| T8 | Geysers | 80 | 148 (14 fail) | in: Scrap Loot; out: Scrap Loot; L10: 9/200 chance; loot: [T0] Jar of Dirt, Nothing |
+| T9 | Rifts | 90 | 209 (20 fail) | in: Scrap Loot; out: Scrap Loot; L10: 10/200 chance; loot: [T0] Jar of Dirt, Nothing |
+| T10 | Relics | 99 | 296 (29 fail) | in: Scrap Loot; out: Scrap Loot; L10: 11/200 chance; loot: [T0] Jar of Dirt, Nothing |
+
+### Vigor
+
+_Vigor gathering activities. 11 tiers (T0-T10). Loot: Jar of Sweat (weight tier+1) or Nothing (weight 19-tier). Total weight always 20. Source: docs/03-skills-gathering.md_
+
+| Tier | Activity | Lvl | XP | Loot / Notes |
+|---|---|---|---|---|
+| T0 | Jumping Jacks | 1 | 8 (1 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T1 | Squats | 10 | 11 (1 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T2 | Sit-ups | 20 | 16 (1 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T3 | Pushups | 30 | 22 (2 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T4 | Lunges | 40 | 32 (3 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T5 | Burpees | 50 | 45 (4 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T6 | Pullups | 60 | 64 (6 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T7 | Box Jumps | 70 | 90 (9 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T8 | Muscle-ups | 80 | 128 (12 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T9 | Handstand Pushups | 90 | 181 (18 fail) | loot: [T0] Jar of Sweat, Nothing |
+| T10 | Planche Holds | 99 | 256 (25 fail) | loot: [T0] Jar of Sweat, Nothing |
+
+## Bestiary
+
+62 mob types, each with a matching combat encounter
+(slay task) of the same id. Combat stats are flat values (not levels) —
+atk/def columns are per attack style.
+
+### Mob Combat Stats
+
+| Mob | Slay Lvl | Category | Life | Style | Speed | Stab A/D | Slash A/D | Crush A/D | Range A/D | Magic A/D | Melee/Range/Magic Str | Spirit XP | Slay XP |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Feeble Acid Slime | 1 | Slimes | 10 | slash | 4.5 | 0/1 | 5/3 | 0/2 | 0/1 | 0/3 | 2/0/0 | 3 | 4 |
+| Feeble Frost Slime | 2 | Slimes | 12 | magic | 4.5 | 0/1 | 0/2 | 0/1 | 0/3 | 8/3 | 0/0/0 | 4 | 4 |
+| Feeble Rage Slime | 3 | Slimes | 14 | crush | 4.5 | 0/3 | 0/1 | 10/2 | 0/3 | 0/1 | 0/0/0 | 5 | 5 |
+| Feeble Flame Slime | 4 | Slimes | 14 | magic | 4.5 | 0/2 | 0/1 | 0/3 | 0/1 | 12/3 | 0/0/0 | 5 | 5 |
+| Feeble Spike Slime | 5 | Slimes | 15 | stab | 4.5 | 15/3 | 0/2 | 0/3 | 0/1 | 0/1 | 0/0/0 | 5 | 6 |
+| Feeble Boom Slime | 6 | Slimes | 17 | range | 4.5 | 0/2 | 0/1 | 0/3 | 18/1 | 0/3 | 0/0/0 | 6 | 6 |
+| Feeble Ember Slime | 7 | Slimes | 14 | range | 4.5 | 0/3 | 0/1 | 0/2 | 22/3 | 0/1 | 0/0/0 | 5 | 5 |
+| Feeble Spark Slime | 8 | Slimes | 27 | stab | 4.5 | 25/3 | 0/2 | 0/1 | 0/3 | 0/1 | 0/0/0 | 9 | 10 |
+| Feeble Mushroom | 9 | Mushrooms | 27 | range | 4 | 0/0 | 0/16 | 0/15 | 30/6 | 0/1 | 0/30/0 | 9 | 10 |
+| Feeble Rat | 10 | Rats | 23 | stab | 2 | 5/1 | 0/7 | 0/18 | 0/1 | 0/17 | 5/0/0 | 8 | 9 |
+| Feeble Zombie | 11 | Zombies | 26 | crush | 4 | 0/8 | 0/1 | 30/1 | 0/18 | 0/19 | 30/0/0 | 9 | 10 |
+| Feeble Goblin | 12 | Goblins | 28 | slash | 2.5 | 0/1 | 5/8 | 0/1 | 0/20 | 0/21 | 5/0/0 | 10 | 11 |
+| Feeble Golem | 23 | Golems | 64 | crush | 4.5 | 0/40 | 0/38 | 47/1 | 0/17 | 0/2 | 47/0/0 | 23 | 25 |
+| Feeble Ent | 24 | Ents | 55 | crush | 4.5 | 0/39 | 0/42 | 47/18 | 0/2 | 0/1 | 47/0/0 | 19 | 22 |
+| Feeble Plant | 25 | Plants | 60 | range | 3.5 | 0/3 | 0/1 | 0/43 | 26/19 | 0/41 | 0/26/0 | 21 | 24 |
+| Feeble Skeleton | 26 | Skeletons | 59 | stab | 3 | 22/3 | 0/1 | 0/42 | 0/45 | 0/19 | 22/0/0 | 21 | 23 |
+| Feeble Imp | 28 | Imps | 66 | magic | 2.5 | 0/21 | 0/3 | 0/48 | 0/1 | 5/45 | 0/0/5 | 23 | 26 |
+| Dire Mushroom | 30 | Mushrooms | 82 | range | 4 | 0/2 | 0/53 | 0/49 | 54/22 | 0/3 | 0/54/0 | 31 | 36 |
+| Dire Rat | 31 | Rats | 65 | stab | 2 | 3/3 | 0/23 | 0/54 | 0/2 | 0/50 | 3/0/0 | 24 | 29 |
+| Dire Goblin | 32 | Goblins | 69 | slash | 2.5 | 0/2 | 12/23 | 0/3 | 0/53 | 0/56 | 12/0/0 | 26 | 31 |
+| Dire Zombie | 32 | Zombies | 69 | crush | 4 | 0/23 | 0/2 | 54/3 | 0/53 | 0/56 | 54/0/0 | 26 | 31 |
+| Dire Skeleton | 36 | Skeletons | 78 | stab | 3 | 37/4 | 0/2 | 0/59 | 0/62 | 0/26 | 37/0/0 | 29 | 35 |
+| Dire Ghost | 37 | Ghosts | 82 | magic | 3.8 | 0/64 | 0/60 | 0/27 | 0/4 | 45/2 | 0/0/45 | 31 | 36 |
+| Dire Orc | 39 | Orcs | 86 | slash | 3.5 | 0/28 | 45/67 | 0/63 | 0/2 | 0/4 | 45/0/0 | 32 | 38 |
+| Dire Golem | 40 | Golems | 95 | crush | 4.5 | 0/69 | 0/65 | 80/2 | 0/29 | 0/4 | 80/0/0 | 36 | 42 |
+| Dire Ent | 41 | Ents | 78 | crush | 4.5 | 0/67 | 0/71 | 80/30 | 0/4 | 0/2 | 80/0/0 | 29 | 35 |
+| Dire Plant | 42 | Plants | 82 | range | 3.5 | 0/4 | 0/2 | 0/72 | 45/30 | 0/68 | 0/45/0 | 31 | 36 |
+| Dire Imp | 44 | Imps | 82 | magic | 2.5 | 0/33 | 0/4 | 0/77 | 0/2 | 9/71 | 0/0/9 | 31 | 36 |
+| Dire Gnoll | 46 | Gnolls | 90 | slash | 2.8 | 0/75 | 33/34 | 0/2 | 0/80 | 0/5 | 33/0/0 | 34 | 40 |
+| Dire Lich | 48 | Liches | 95 | magic | 4 | 0/2 | 0/36 | 0/5 | 0/78 | 62/83 | 0/0/62 | 36 | 42 |
+| Savage Rat | 50 | Rats | 109 | stab | 2 | 5/5 | 0/37 | 0/87 | 0/3 | 0/82 | 5/0/0 | 43 | 54 |
+| Savage Zombie | 51 | Zombies | 117 | crush | 4 | 0/38 | 0/3 | 66/5 | 0/83 | 0/88 | 66/0/0 | 46 | 58 |
+| Savage Mushroom | 52 | Mushrooms | 137 | range | 4 | 0/3 | 0/90 | 0/85 | 64/38 | 0/5 | 0/64/0 | 54 | 68 |
+| Savage Goblin | 53 | Goblins | 117 | slash | 2.5 | 0/3 | 16/39 | 0/5 | 0/86 | 0/91 | 16/0/0 | 46 | 58 |
+| Savage Skeleton | 55 | Skeletons | 130 | stab | 3 | 45/6 | 0/3 | 0/89 | 0/96 | 0/41 | 45/0/0 | 52 | 65 |
+| Savage Gnoll | 56 | Gnolls | 150 | slash | 2.8 | 0/91 | 42/41 | 0/3 | 0/97 | 0/6 | 42/0/0 | 60 | 75 |
+| Savage Orc | 57 | Orcs | 144 | slash | 3.5 | 0/42 | 56/99 | 0/92 | 0/3 | 0/6 | 56/0/0 | 57 | 72 |
+| Savage Golem | 58 | Golems | 158 | crush | 4.5 | 0/101 | 0/95 | 99/3 | 0/43 | 0/6 | 99/0/0 | 63 | 79 |
+| Savage Ent | 59 | Ents | 130 | crush | 4.5 | 0/96 | 0/102 | 99/43 | 0/6 | 0/3 | 99/0/0 | 52 | 65 |
+| Savage Plant | 60 | Plants | 137 | range | 3.5 | 0/6 | 0/3 | 0/104 | 56/44 | 0/98 | 0/56/0 | 54 | 68 |
+| Savage Ghost | 62 | Ghosts | 137 | magic | 3.8 | 0/107 | 0/101 | 0/45 | 0/6 | 56/3 | 0/0/56 | 54 | 68 |
+| Savage Lizardman | 63 | Lizardmen | 137 | stab | 3.2 | 49/109 | 0/6 | 0/46 | 0/3 | 0/103 | 49/0/0 | 54 | 68 |
+| Savage Beholder | 65 | Beholders | 150 | range | 3.5 | 0/48 | 0/7 | 0/3 | 69/106 | 0/112 | 0/69/0 | 60 | 75 |
+| Savage Lich | 66 | Liches | 158 | magic | 4 | 0/3 | 0/48 | 0/7 | 0/107 | 72/114 | 0/0/72 | 63 | 79 |
+| Savage Gorgon | 67 | Gorgons | 150 | magic | 3.8 | 0/3 | 0/49 | 0/117 | 0/109 | 68/7 | 0/0/68 | 60 | 75 |
+| Savage Vampire | 69 | Vampires | 144 | slash | 3 | 0/120 | 58/50 | 0/3 | 0/7 | 0/112 | 58/0/0 | 57 | 72 |
+| Fell Lesser Demon | 70 | Demons | 229 | crush | 3.5 | 0/7 | 0/51 | 91/122 | 0/114 | 0/4 | 91/0/0 | 96 | 125 |
+| Fell Gnoll | 72 | Gnolls | 240 | slash | 2.8 | 0/118 | 49/53 | 0/4 | 0/125 | 0/7 | 49/0/0 | 100 | 132 |
+| Fell Orc | 74 | Orcs | 229 | slash | 3.5 | 0/55 | 66/128 | 0/121 | 0/4 | 0/7 | 66/0/0 | 96 | 125 |
+| Fell Imp | 76 | Imps | 218 | magic | 2.5 | 0/56 | 0/8 | 0/131 | 0/4 | 12/124 | 0/0/12 | 91 | 119 |
+| Fell Ghost | 78 | Ghosts | 218 | magic | 3.8 | 0/135 | 0/127 | 0/58 | 0/8 | 65/4 | 0/0/65 | 91 | 119 |
+| Fell Lizardman | 80 | Lizardmen | 218 | stab | 3.2 | 58/139 | 0/8 | 0/59 | 0/4 | 0/130 | 58/0/0 | 91 | 119 |
+| Fell Beholder | 82 | Beholders | 240 | range | 3.5 | 0/60 | 0/8 | 0/4 | 83/133 | 0/142 | 0/83/0 | 100 | 132 |
+| Fell Greater Demon | 85 | Demons | 229 | slash | 3.8 | 0/139 | 99/147 | 0/62 | 0/9 | 0/4 | 99/0/0 | 96 | 125 |
+| Fell Gorgon | 87 | Gorgons | 240 | magic | 3.8 | 0/4 | 0/64 | 0/151 | 0/142 | 81/9 | 0/0/81 | 100 | 132 |
+| Fell Vampire | 89 | Vampires | 229 | slash | 3 | 0/154 | 70/65 | 0/4 | 0/9 | 0/145 | 70/0/0 | 96 | 125 |
+| Ancient Lizardman | 90 | Lizardmen | 311 | stab | 3.2 | 75/156 | 0/9 | 0/66 | 0/5 | 0/147 | 75/0/0 | 136 | 186 |
+| Ancient Beholder | 92 | Beholders | 341 | range | 3.5 | 0/67 | 0/9 | 0/5 | 102/150 | 0/160 | 0/102/0 | 150 | 204 |
+| Ancient Demon | 94 | Demons | 295 | crush | 3.8 | 0/9 | 0/163 | 125/69 | 0/153 | 0/5 | 125/0/0 | 129 | 177 |
+| Ancient Gorgon | 96 | Gorgons | 341 | magic | 3.8 | 0/5 | 0/70 | 0/166 | 0/156 | 97/11 | 0/0/97 | 150 | 204 |
+| Ancient Vampire | 98 | Vampires | 327 | slash | 3 | 0/170 | 87/72 | 0/5 | 0/11 | 0/160 | 87/0/0 | 143 | 196 |
+| Ancient Lich | 99 | Liches | 357 | magic | 4 | 0/5 | 0/72 | 0/11 | 0/161 | 103/171 | 0/0/103 | 157 | 214 |
+
+### Mob Loot Tables
+
+`1/N` = rare drop chance. Common loot table weights omitted (relative only) —
+item names listed in table order (highest weight first).
+
+| Mob | Rare Drops (1/N) | Common Loot |
+|---|---|---|
+| Feeble Acid Slime | [T1] Feeble Gem (1/500), [T0] Copper Ore (1/500, x100), [T0] Copper Bar (1/500, x100) | Gold, Nothing, [T0] Dim Essence, [T0] Leather, [T0] Copper Ore, [T0] Jar of Sweat |
+| Feeble Frost Slime | [T1] Feeble Gem (1/500), [T0] Dim Staff (1/250), [T0] Dim Wand (1/250), [T0] Dim Ward (1/250), [T0] Dim Hat (1/250), [T0] Dim Robe Top (1/250), [T0] Dim Robe Bottom (1/250), [T0] Dim Gauntlets (1/250), [T0] Dim Sash (1/250), [T0] Leather (1/500, x100), [T0] Leather Strips (1/500, x100) | Gold, Nothing, [T0] Dim Essence, [T0] Leather, [T0] Copper Ore, [T0] Jar of Sweat |
+| Feeble Rage Slime | [T1] Feeble Gem (1/500), [T1] Enchanted Lantern (1/500), [T0] Dim Essence (1/500, x100), [T0] Charged Dim Essence (1/500, x100), [T0] Dim Missile (1/500, x100) | Gold, Nothing, [T0] Dim Essence, [T0] Leather, [T0] Copper Ore, [T0] Jar of Sweat |
+| Feeble Flame Slime | [T1] Feeble Gem (1/500), [T1] Crush Amulet (1/100), [T0] Raw Shrimp (1/500, x50), [T0] Shrimp (1/500, x25), [T0] Leather Arrow (1/500, x100) | Gold, Nothing, [T0] Dim Essence, [T0] Leather, [T0] Copper Ore, [T0] Jar of Sweat |
+| Feeble Spike Slime | [T1] Feeble Gem (1/500), [T1] Stab Amulet (1/100), [T0] Copper Ore (1/500, x100), [T0] Copper Bar (1/500, x100) | Gold, Nothing, [T0] Dim Essence, [T0] Leather, [T0] Copper Ore, [T0] Jar of Sweat |
+| Feeble Boom Slime | [T1] Feeble Gem (1/500), [T1] Range Amulet (1/100), [T0] Leather (1/500, x100), [T0] Leather Strips (1/500, x100) | Gold, Nothing, [T0] Dim Essence, [T0] Leather, [T0] Copper Ore, [T0] Jar of Sweat |
+| Feeble Ember Slime | [T1] Feeble Gem (1/500), [T1] Slash Amulet (1/100), [T0] Dim Essence (1/500, x100), [T0] Charged Dim Essence (1/500, x100) | Gold, Nothing, [T0] Dim Essence, [T0] Leather, [T0] Copper Ore, [T0] Jar of Sweat |
+| Feeble Spark Slime | [T1] Feeble Gem (1/500), [T1] Magic Amulet (1/100), [T0] Raw Shrimp (1/500, x50), [T0] Shrimp (1/500, x25) | Gold, Nothing, [T0] Dim Essence, [T0] Leather, [T0] Copper Ore, [T0] Jar of Sweat |
+| Feeble Mushroom | [T1] Feeble Gem (1/500), [T1] Enchanted Trowel (1/100), [T1] Enchanted Mortar (1/100), [T1] Magic Offhand Ring (1/250), [T0] Leather Bow (1/250), [T0] Leather Crossbow (1/250), [T0] Leather Coif (1/250), [T0] Leather Body (1/250), [T0] Leather Chaps (1/250), [T0] Leather Vambraces (1/250), [T0] Leather Belt (1/250), [T0] Leather Buckler (1/250), [T0] Copper Ore (1/500, x100), [T0] Copper Bar (1/500, x100) | Gold, Nothing, [T0] Dim Essence, [T0] Leather, [T0] Skirmish Root, [T0] Hawk Seed, [T0] Mystic Bud, [T0] Shell Leaf |
+| Feeble Rat | [T1] Feeble Gem (1/500), [T1] Enchanted Lockpick (1/100), [T1] Enchanted Scales (1/100), [T1] Travel Cloak (1/250), [T1] Tin Ore (1/500, x100), [T1] Tin Bar (1/500, x100), [T1] Linen (1/500, x100) | Gold, Nothing, [T1] Linen, [T1] Raw Perch, [T1] Linen Thread, [T0] Leather, [T1] Perch, [T0] Leather Strips |
+| Feeble Zombie | [T1] Feeble Gem (1/500), [T1] Enchanted Rod (1/100), [T1] Enchanted Skillet (1/100), [T1] Melee Offhand Ring (1/250), [T1] Linen Thread (1/500, x100), [T1] Faint Essence (1/500, x100), [T1] Charged Faint Essence (1/500, x100), [T1] Faint Missile (1/500, x100) | Gold, Nothing, [T1] Tin Ore, [T1] Linen, [T0] Copper Ore, [T0] Leather, [T0] Jar of Sweat |
+| Feeble Goblin | [T1] Feeble Gem (1/500), [T1] Enchanted Instrument (1/100), [T1] Enchanted Lens (1/100), [T2] Slash Amulet (1/250), [T0] Copper Dagger (1/250), [T0] Copper Axe (1/250), [T0] Copper Mace (1/250), [T0] Copper Shield (1/250), [T0] Copper Helmet (1/250), [T0] Copper Platebody (1/250), [T0] Copper Platelegs (1/250), [T0] Copper Gloves (1/250), [T0] Copper Belt (1/250), [T1] Raw Perch (1/500, x50), [T1] Perch (1/500, x25), [T1] Tin Ore (1/500, x100), [T1] Linen Arrow (1/500, x100) | Gold, Nothing, [T1] Linen, [T1] Tin Ore, [T0] Leather, [T0] Copper Ore |
+| Feeble Golem | [T1] Feeble Gem (1/500), [T1] Enchanted Pickaxe (1/100), [T1] Enchanted Hammer (1/100), [T2] Iron Ore (1/500, x100), [T2] Iron Bar (1/500, x100), [T2] Silk Arrow (1/500, x100) | Gold, Nothing, [T2] Iron Ore, [T1] Tin Ore, [T2] Iron Bar, [T1] Tin Bar, [T0] Copper Ore, [T0] Copper Bar |
+| Feeble Ent | [T1] Feeble Gem (1/500), [T1] Enchanted Sickle (1/100), [T1] Enchanted Chisel (1/100), [T2] Silk (1/500, x100), [T2] Silk Thread (1/500, x100) | Gold, Nothing, [T2] Silk, [T1] Linen, [T2] Silk Thread, [T2] Silk Arrow, [T1] Linen Thread, [T0] Leather, [T0] Leather Strips |
+| Feeble Plant | [T1] Feeble Gem (1/500), [T1] Enchanted Conduit (1/100), [T1] Enchanted Prism (1/100), [T1] Linen Bow (1/500), [T1] Linen Crossbow (1/500), [T1] Linen Coif (1/500), [T1] Linen Body (1/500), [T1] Linen Chaps (1/500), [T1] Linen Vambraces (1/500), [T1] Linen Belt (1/500), [T1] Linen Buckler (1/500), [T2] Pale Essence (1/500, x100), [T2] Charged Pale Essence (1/500, x100), [T2] Pale Missile (1/500, x100) | Gold, Nothing, [T2] Pale Essence, [T1] Faint Essence, [T2] Charged Pale Essence, [T2] Pale Missile, [T1] Charged Faint Essence, [T0] Dim Essence, [T2] Calm Bloom, [T0] Charged Dim Essence |
+| Feeble Skeleton | [T1] Feeble Gem (1/500), [T1] Culling Knife (1/100), [T2] Stab Amulet (1/250), [T1] Tin Dagger (1/500), [T1] Tin Axe (1/500), [T1] Tin Mace (1/500), [T1] Tin Shield (1/500), [T1] Tin Helmet (1/500), [T1] Tin Platebody (1/500), [T1] Tin Platelegs (1/500), [T1] Tin Gloves (1/500), [T1] Tin Belt (1/500), [T2] Raw Crab (1/500, x50), [T2] Crab (1/500, x25) | Gold, Nothing, [T2] Iron Ore, [T1] Tin Ore, [T2] Iron Bar, [T2] Silk, [T0] Copper Ore, [T1] Tin Bar, [T1] Linen, [T0] Copper Bar, [T0] Leather |
+| Feeble Imp | [T1] Feeble Gem (1/500), [T1] Enchanted Trainers (1/100), [T1] Range Offhand Ring (1/250), [T1] Faint Staff (1/500), [T1] Faint Wand (1/500), [T1] Faint Ward (1/500), [T1] Faint Hat (1/500), [T1] Faint Robe Top (1/500), [T1] Faint Robe Bottom (1/500), [T1] Faint Gauntlets (1/500), [T1] Faint Sash (1/500), [T2] Iron Ore (1/500, x100), [T2] Iron Bar (1/500, x100) | Gold, Nothing, [T2] Pale Essence, [T1] Faint Essence, [T2] Charged Pale Essence, [T2] Pale Missile, [T1] Charged Faint Essence, [T0] Dim Essence, [T2] Calm Bloom, [T0] Charged Dim Essence |
+| Dire Mushroom | [T2] Dire Gem (1/1000), [T2] Enchanted Trowel (1/250), [T2] Enchanted Mortar (1/250), [T2] Magic Offhand Ring (1/500), [T2] Silk Bow (1/350), [T2] Silk Crossbow (1/350), [T2] Silk Coif (1/350), [T2] Silk Body (1/350), [T2] Silk Chaps (1/350), [T2] Silk Vambraces (1/350), [T2] Silk Belt (1/350), [T2] Silk Buckler (1/350), [T3] Aluminum Ore (1/500, x100), [T3] Aluminum Bar (1/500, x100) | Gold, Nothing, [T3] Bright Essence, [T3] Hide, [T2] Pale Essence, [T2] Silk, [T3] Swift Stem, [T1] Faint Essence, [T1] Linen |
+| Dire Rat | [T2] Dire Gem (1/1000), [T2] Enchanted Lockpick (1/250), [T2] Enchanted Scales (1/250), [T2] Travel Cloak (1/500), [T3] Hide (1/500, x100), [T3] Tanned Hide (1/500, x100) | Gold, Nothing, [T3] Hide, [T3] Raw Lobster, [T3] Tanned Hide, [T2] Silk, [T3] Lobster, [T2] Silk Thread, [T1] Linen, [T1] Linen Thread |
+| Dire Goblin | [T2] Dire Gem (1/1000), [T2] Enchanted Instrument (1/250), [T2] Enchanted Lens (1/250), [T3] Slash Amulet (1/500), [T2] Iron Dagger (1/350), [T2] Iron Axe (1/350), [T2] Iron Mace (1/350), [T2] Iron Shield (1/350), [T2] Iron Helmet (1/350), [T2] Iron Platebody (1/350), [T2] Iron Platelegs (1/350), [T2] Iron Gloves (1/350), [T2] Iron Belt (1/350), [T3] Bright Essence (1/500, x100), [T3] Charged Bright Essence (1/500, x100) | Gold, Nothing, [T3] Hide, [T3] Aluminum Ore, [T2] Silk, [T2] Iron Ore, [T1] Linen, [T1] Tin Ore |
+| Dire Zombie | [T2] Dire Gem (1/1000), [T2] Enchanted Rod (1/250), [T2] Enchanted Skillet (1/250), [T2] Melee Offhand Ring (1/500), [T3] Raw Lobster (1/500, x50), [T3] Lobster (1/500, x25) | Gold, Nothing, [T3] Aluminum Ore, [T3] Hide, [T2] Iron Ore, [T2] Silk, [T1] Tin Ore, [T1] Linen, [T0] Jar of Sweat |
+| Dire Skeleton | [T2] Dire Gem (1/1000), [T2] Culling Knife (1/250), [T3] Stab Amulet (1/500), [T3] Aluminum Ore (1/500, x100), [T3] Aluminum Bar (1/500, x100) | Gold, Nothing, [T3] Aluminum Ore, [T2] Iron Ore, [T3] Aluminum Bar, [T3] Hide, [T1] Tin Ore, [T2] Iron Bar, [T2] Silk, [T1] Tin Bar, [T1] Linen |
+| Dire Ghost | [T2] Dire Gem (1/1000), [T2] Magic Amulet (1/250), [T2] Pale Staff (1/350), [T2] Pale Wand (1/350), [T2] Pale Ward (1/350), [T2] Pale Hat (1/350), [T2] Pale Robe Top (1/350), [T2] Pale Robe Bottom (1/350), [T2] Pale Gauntlets (1/350), [T2] Pale Sash (1/350), [T3] Hide (1/500, x100), [T3] Tanned Hide (1/500, x100), [T3] Hide Arrow (1/500, x100) | Gold, Nothing, [T3] Bright Essence, [T2] Pale Essence, [T3] Charged Bright Essence, [T3] Bright Missile, [T2] Charged Pale Essence, [T1] Faint Essence, [T1] Charged Faint Essence |
+| Dire Orc | [T2] Dire Gem (1/1000), [T2] Crush Amulet (1/250), [T1] Enchanted Censer (1/100), [T3] Aluminum Dagger (1/700), [T3] Aluminum Axe (1/700), [T3] Aluminum Mace (1/700), [T3] Aluminum Shield (1/700), [T3] Aluminum Helmet (1/700), [T3] Aluminum Platebody (1/700), [T3] Aluminum Platelegs (1/700), [T3] Aluminum Gloves (1/700), [T3] Aluminum Belt (1/700), [T3] Bright Essence (1/500, x100), [T3] Charged Bright Essence (1/500, x100), [T3] Bright Missile (1/500, x100) | Gold, Nothing, [T3] Aluminum Ore, [T3] Raw Lobster, [T2] Iron Ore, [T3] Aluminum Bar, [T1] Tin Ore, [T3] Lobster, [T2] Iron Bar, [T1] Tin Bar |
+| Dire Golem | [T2] Dire Gem (1/1000), [T2] Enchanted Pickaxe (1/250), [T2] Enchanted Hammer (1/250), [T4] Mithril Ore (1/500, x100), [T4] Mithril Bar (1/500, x100), [T4] Glowing Missile (1/500, x100) | Gold, Nothing, [T4] Mithril Ore, [T3] Aluminum Ore, [T4] Mithril Bar, [T3] Aluminum Bar, [T2] Iron Ore, [T2] Iron Bar |
+| Dire Ent | [T2] Dire Gem (1/1000), [T2] Enchanted Sickle (1/250), [T2] Enchanted Chisel (1/250), [T4] Fur (1/500, x100), [T4] Cured Fur (1/500, x100) | Gold, Nothing, [T4] Fur, [T3] Hide, [T4] Cured Fur, [T4] Fur Arrow, [T3] Tanned Hide, [T2] Silk, [T2] Silk Thread |
+| Dire Plant | [T2] Dire Gem (1/1000), [T2] Enchanted Conduit (1/250), [T2] Enchanted Prism (1/250), [T3] Hide Bow (1/700), [T3] Hide Crossbow (1/700), [T3] Hide Coif (1/700), [T3] Hide Body (1/700), [T3] Hide Chaps (1/700), [T3] Hide Vambraces (1/700), [T3] Hide Belt (1/700), [T3] Hide Buckler (1/700), [T4] Glowing Essence (1/500, x100), [T4] Charged Glowing Essence (1/500, x100) | Gold, Nothing, [T4] Glowing Essence, [T3] Bright Essence, [T4] Charged Glowing Essence, [T4] Glowing Missile, [T3] Charged Bright Essence, [T2] Pale Essence, [T4] Battle Root, [T4] Eagle Seed, [T4] Arcane Bud, [T4] Barrier Leaf, [T2] Charged Pale Essence |
+| Dire Imp | [T2] Dire Gem (1/1000), [T2] Enchanted Trainers (1/250), [T2] Range Offhand Ring (1/500), [T4] Raw Squid (1/500, x50), [T4] Squid (1/500, x25) | Gold, Nothing, [T4] Glowing Essence, [T3] Bright Essence, [T4] Charged Glowing Essence, [T4] Glowing Missile, [T3] Charged Bright Essence, [T2] Pale Essence, [T4] Battle Root, [T4] Eagle Seed, [T4] Arcane Bud, [T4] Barrier Leaf, [T2] Charged Pale Essence |
+| Dire Gnoll | [T2] Dire Gem (1/1000), [T2] Range Amulet (1/250), [T1] Lucky Charm (1/100), [T4] Mithril Ore (1/500, x100), [T4] Mithril Bar (1/500, x100), [T4] Fur Arrow (1/500, x100) | Gold, Nothing, [T4] Fur, [T4] Raw Squid, [T3] Hide, [T4] Cured Fur, [T2] Silk, [T4] Squid, [T3] Tanned Hide, [T2] Silk Thread |
+| Dire Lich | [T2] Dire Gem (1/1000), [T1] Magic Mainhand Ring (1/500), [T1] Faulty Crystal (1/50), [T1] Spirit Conduit (1/250), [T2] Enchanted Lantern (1/1000), [T3] Bright Staff (1/700), [T3] Bright Wand (1/700), [T3] Bright Ward (1/700), [T3] Bright Hat (1/700), [T3] Bright Robe Top (1/700), [T3] Bright Robe Bottom (1/700), [T3] Bright Gauntlets (1/700), [T3] Bright Sash (1/700), [T4] Fur (1/500, x100), [T4] Cured Fur (1/500, x100) | Gold, Nothing, [T4] Glowing Essence, [T4] Charged Glowing Essence, [T3] Bright Essence, [T4] Glowing Missile, [T3] Charged Bright Essence, [T2] Pale Essence, [T4] Battle Root, [T4] Eagle Seed, [T4] Arcane Bud, [T4] Barrier Leaf, [T2] Charged Pale Essence, [T3] Swift Potion |
+| Savage Rat | [T3] Savage Gem (1/1500), [T3] Enchanted Lockpick (1/500), [T3] Enchanted Scales (1/500), [T3] Travel Cloak (1/1000), [T5] Titanium Ore (1/500, x100), [T5] Titanium Bar (1/500, x100) | Gold, Nothing, [T5] Scales, [T5] Raw Octopus, [T5] Scaled Plates, [T4] Fur, [T5] Octopus, [T4] Cured Fur, [T3] Hide, [T3] Tanned Hide |
+| Savage Zombie | [T3] Savage Gem (1/1500), [T3] Enchanted Rod (1/500), [T3] Enchanted Skillet (1/500), [T3] Melee Offhand Ring (1/1000), [T5] Scales (1/500, x100), [T5] Scaled Plates (1/500, x100) | Gold, Nothing, [T5] Titanium Ore, [T5] Scales, [T4] Mithril Ore, [T4] Fur, [T3] Aluminum Ore, [T3] Hide, [T0] Jar of Sweat |
+| Savage Mushroom | [T3] Savage Gem (1/1500), [T3] Enchanted Trowel (1/500), [T3] Enchanted Mortar (1/500), [T3] Magic Offhand Ring (1/1000), [T4] Fur Bow (1/500), [T4] Fur Crossbow (1/500), [T4] Fur Coif (1/500), [T4] Fur Body (1/500), [T4] Fur Chaps (1/500), [T4] Fur Vambraces (1/500), [T4] Fur Belt (1/500), [T4] Fur Buckler (1/500), [T5] Radiant Essence (1/500, x100), [T5] Charged Radiant Essence (1/500, x100), [T5] Radiant Missile (1/500, x100) | Gold, Nothing, [T5] Radiant Essence, [T5] Scales, [T4] Glowing Essence, [T4] Fur, [T5] Serene Bloom, [T3] Bright Essence, [T3] Hide |
+| Savage Goblin | [T3] Savage Gem (1/1500), [T3] Enchanted Instrument (1/500), [T3] Enchanted Lens (1/500), [T4] Slash Amulet (1/2500), [T4] Mithril Dagger (1/500), [T4] Mithril Axe (1/500), [T4] Mithril Mace (1/500), [T4] Mithril Shield (1/500), [T4] Mithril Helmet (1/500), [T4] Mithril Platebody (1/500), [T4] Mithril Platelegs (1/500), [T4] Mithril Gloves (1/500), [T4] Mithril Belt (1/500), [T5] Raw Octopus (1/500, x50), [T5] Octopus (1/500, x25), [T5] Scales Arrow (1/500, x100) | Gold, Nothing, [T5] Scales, [T5] Titanium Ore, [T4] Fur, [T4] Mithril Ore, [T3] Hide, [T3] Aluminum Ore |
+| Savage Skeleton | [T3] Savage Gem (1/1500), [T3] Culling Knife (1/500), [T4] Stab Amulet (1/2500), [T5] Titanium Ore (1/500, x100), [T5] Titanium Bar (1/500, x100) | Gold, Nothing, [T5] Titanium Ore, [T4] Mithril Ore, [T5] Titanium Bar, [T5] Scales, [T3] Aluminum Ore, [T4] Mithril Bar, [T4] Fur, [T3] Aluminum Bar, [T3] Hide |
+| Savage Gnoll | [T3] Savage Gem (1/1500), [T3] Range Amulet (1/500), [T2] Lucky Charm (1/250), [T5] Scales (1/500, x100), [T5] Scaled Plates (1/500, x100) | Gold, Nothing, [T5] Scales, [T5] Raw Octopus, [T4] Fur, [T5] Scaled Plates, [T3] Hide, [T5] Octopus, [T4] Cured Fur, [T3] Tanned Hide |
+| Savage Orc | [T3] Savage Gem (1/1500), [T3] Crush Amulet (1/500), [T2] Enchanted Censer (1/250), [T5] Titanium Dagger (1/1000), [T5] Titanium Axe (1/1000), [T5] Titanium Mace (1/1000), [T5] Titanium Shield (1/1000), [T5] Titanium Helmet (1/1000), [T5] Titanium Platebody (1/1000), [T5] Titanium Platelegs (1/1000), [T5] Titanium Gloves (1/1000), [T5] Titanium Belt (1/1000), [T5] Radiant Essence (1/500, x100), [T5] Charged Radiant Essence (1/500, x100) | Gold, Nothing, [T5] Titanium Ore, [T5] Raw Octopus, [T4] Mithril Ore, [T5] Titanium Bar, [T3] Aluminum Ore, [T5] Octopus, [T4] Mithril Bar, [T3] Aluminum Bar |
+| Savage Golem | [T3] Savage Gem (1/1500), [T3] Enchanted Pickaxe (1/500), [T3] Enchanted Hammer (1/500), [T5] Raw Octopus (1/500, x50), [T5] Octopus (1/500, x25) | Gold, Nothing, [T5] Titanium Ore, [T4] Mithril Ore, [T5] Titanium Bar, [T4] Mithril Bar, [T3] Aluminum Ore, [T3] Aluminum Bar |
+| Savage Ent | [T3] Savage Gem (1/1500), [T3] Enchanted Sickle (1/500), [T3] Enchanted Chisel (1/500), [T5] Titanium Ore (1/500, x100), [T5] Titanium Bar (1/500, x100) | Gold, Nothing, [T5] Scales, [T4] Fur, [T5] Scaled Plates, [T5] Scales Arrow, [T4] Cured Fur, [T3] Hide, [T3] Tanned Hide |
+| Savage Plant | [T3] Savage Gem (1/1500), [T3] Enchanted Conduit (1/500), [T3] Enchanted Prism (1/500), [T5] Scales Bow (1/1000), [T5] Scales Crossbow (1/1000), [T5] Scales Coif (1/1000), [T5] Scales Body (1/1000), [T5] Scales Chaps (1/1000), [T5] Scales Vambraces (1/1000), [T5] Scales Belt (1/1000), [T5] Scales Buckler (1/1000), [T6] Platinum Ore (1/500, x100), [T6] Platinum Bar (1/500, x100) | Gold, Nothing, [T6] Blazing Essence, [T5] Radiant Essence, [T6] Charged Blazing Essence, [T6] Blazing Missile, [T5] Charged Radiant Essence, [T4] Glowing Essence, [T6] Fleet Stem, [T4] Charged Glowing Essence |
+| Savage Ghost | [T3] Savage Gem (1/1500), [T3] Magic Amulet (1/500), [T4] Glowing Staff (1/500), [T4] Glowing Wand (1/500), [T4] Glowing Ward (1/500), [T4] Glowing Hat (1/500), [T4] Glowing Robe Top (1/500), [T4] Glowing Robe Bottom (1/500), [T4] Glowing Gauntlets (1/500), [T4] Glowing Sash (1/500), [T6] Dragonhide (1/500, x100), [T6] Dragonhide Plates (1/500, x100) | Gold, Nothing, [T6] Blazing Essence, [T5] Radiant Essence, [T6] Charged Blazing Essence, [T6] Blazing Missile, [T5] Charged Radiant Essence, [T4] Glowing Essence, [T4] Charged Glowing Essence |
+| Savage Lizardman | [T3] Savage Gem (1/1500), [T1] Stab Cape (1/500), [T1] Slash Cape (1/500), [T1] Crush Cape (1/500), [T6] Blazing Essence (1/500, x100), [T6] Charged Blazing Essence (1/500, x100) | Gold, Nothing, [T6] Dragonhide, [T6] Raw Manta, [T6] Platinum Ore, [T6] Dragonhide Plates, [T5] Scales, [T5] Titanium Ore, [T6] Manta, [T5] Scaled Plates, [T4] Fur, [T4] Mithril Ore, [T4] Cured Fur |
+| Savage Beholder | [T3] Savage Gem (1/1500), [T1] Range Mainhand Ring (1/500), [T6] Raw Manta (1/500, x50), [T6] Manta (1/500, x25) | Gold, Nothing, [T6] Blazing Essence, [T6] Charged Blazing Essence, [T5] Radiant Essence, [T6] Blazing Missile, [T5] Charged Radiant Essence, [T4] Glowing Essence, [T4] Charged Glowing Essence |
+| Savage Lich | [T3] Savage Gem (1/1500), [T2] Magic Mainhand Ring (1/2500), [T1] Faulty Crystal (1/50), [T2] Stable Crystal (1/150), [T2] Spirit Conduit (1/500), [T3] Enchanted Lantern (1/2000), [T5] Radiant Staff (1/1000), [T5] Radiant Wand (1/1000), [T5] Radiant Ward (1/1000), [T5] Radiant Hat (1/1000), [T5] Radiant Robe Top (1/1000), [T5] Radiant Robe Bottom (1/1000), [T5] Radiant Gauntlets (1/1000), [T5] Radiant Sash (1/1000), [T6] Platinum Ore (1/500, x100), [T6] Platinum Bar (1/500, x100), [T6] Dragonhide Arrow (1/500, x100) | Gold, Nothing, [T6] Blazing Essence, [T6] Charged Blazing Essence, [T5] Radiant Essence, [T6] Blazing Missile, [T5] Charged Radiant Essence, [T4] Glowing Essence, [T6] Fleet Stem, [T4] Charged Glowing Essence, [T6] Fleet Potion |
+| Savage Gorgon | [T3] Savage Gem (1/1500), [T3] Enchanted Trainers (1/500), [T1] Range Cape (1/500), [T1] Magic Cape (1/500), [T6] Dragonhide (1/500, x100), [T6] Dragonhide Plates (1/500, x100) | Gold, Nothing, [T6] Blazing Essence, [T6] Charged Blazing Essence, [T5] Radiant Essence, [T5] Charged Radiant Essence, [T4] Glowing Essence, [T6] Fleet Stem, [T4] Charged Glowing Essence |
+| Savage Vampire | [T3] Savage Gem (1/1500), [T1] Vampiric Amulet (1/500), [T1] Melee Mainhand Ring (1/500), [T6] Blazing Essence (1/500, x100), [T6] Charged Blazing Essence (1/500, x100), [T6] Blazing Missile (1/500, x100) | Gold, Nothing, [T6] Raw Manta, [T6] Dragonhide, [T6] Platinum Ore, [T5] Scales, [T6] Manta, [T5] Titanium Ore, [T4] Fur, [T4] Mithril Ore |
+| Fell Lesser Demon | [T4] Fell Gem (1/2000), [T4] Fell Demon Ring (1/1000), [T4] Enchanted Lantern (1/3000), [T7] Iridium Ore (1/500, x100), [T7] Iridium Bar (1/500, x100) | Gold, Nothing, [T7] Iridium Ore, [T6] Platinum Ore, [T7] Iridium Bar, [T6] Platinum Bar, [T5] Titanium Ore, [T5] Titanium Bar |
+| Fell Gnoll | [T4] Fell Gem (1/2000), [T4] Range Amulet (1/2500), [T3] Lucky Charm (1/500), [T6] Platinum Dagger (1/750), [T6] Platinum Axe (1/750), [T6] Platinum Mace (1/750), [T6] Platinum Shield (1/750), [T6] Platinum Helmet (1/750), [T6] Platinum Platebody (1/750), [T6] Platinum Platelegs (1/750), [T6] Platinum Gloves (1/750), [T6] Platinum Belt (1/750), [T7] Chitin (1/500, x100), [T7] Chitin Plates (1/500, x100) | Gold, Nothing, [T7] Chitin, [T7] Raw Stinger, [T6] Dragonhide, [T7] Chitin Plates, [T5] Scales, [T7] Stinger, [T6] Dragonhide Plates, [T5] Scaled Plates |
+| Fell Orc | [T4] Fell Gem (1/2000), [T4] Crush Amulet (1/2500), [T3] Enchanted Censer (1/500), [T7] Iridium Dagger (1/1500), [T7] Iridium Axe (1/1500), [T7] Iridium Mace (1/1500), [T7] Iridium Shield (1/1500), [T7] Iridium Helmet (1/1500), [T7] Iridium Platebody (1/1500), [T7] Iridium Platelegs (1/1500), [T7] Iridium Gloves (1/1500), [T7] Iridium Belt (1/1500), [T7] Prismatic Essence (1/500, x100), [T7] Charged Prismatic Essence (1/500, x100), [T7] Prismatic Missile (1/500, x100) | Gold, Nothing, [T7] Iridium Ore, [T7] Raw Stinger, [T6] Platinum Ore, [T7] Iridium Bar, [T5] Titanium Ore, [T7] Stinger, [T6] Platinum Bar, [T5] Titanium Bar |
+| Fell Imp | [T4] Fell Gem (1/2000), [T3] Range Offhand Ring (1/1000), [T7] Raw Stinger (1/500, x50), [T7] Stinger (1/500, x25), [T7] Chitin Arrow (1/500, x100) | Gold, Nothing, [T7] Prismatic Essence, [T6] Blazing Essence, [T7] Charged Prismatic Essence, [T7] Prismatic Missile, [T6] Charged Blazing Essence, [T5] Radiant Essence, [T6] Fleet Stem, [T5] Charged Radiant Essence |
+| Fell Ghost | [T4] Fell Gem (1/2000), [T4] Magic Amulet (1/2500), [T6] Blazing Staff (1/750), [T6] Blazing Wand (1/750), [T6] Blazing Ward (1/750), [T6] Blazing Hat (1/750), [T6] Blazing Robe Top (1/750), [T6] Blazing Robe Bottom (1/750), [T6] Blazing Gauntlets (1/750), [T6] Blazing Sash (1/750), [T7] Iridium Ore (1/500, x100), [T7] Iridium Bar (1/500, x100) | Gold, Nothing, [T7] Prismatic Essence, [T6] Blazing Essence, [T7] Charged Prismatic Essence, [T7] Prismatic Missile, [T6] Charged Blazing Essence, [T5] Radiant Essence, [T5] Charged Radiant Essence |
+| Fell Lizardman | [T4] Fell Gem (1/2000), [T4] Enchanted Rod (1/2500), [T4] Enchanted Pickaxe (1/2500), [T4] Enchanted Sickle (1/2500), [T4] Enchanted Conduit (1/2500), [T2] Stab Cape (1/2500), [T2] Slash Cape (1/2500), [T2] Crush Cape (1/2500), [T8] Tungsten Ore (1/500, x100), [T8] Tungsten Bar (1/500, x100) | Gold, Nothing, [T8] Moonweave, [T8] Raw Jelly, [T8] Tungsten Ore, [T8] Moonweave Cloth, [T7] Chitin, [T7] Iridium Ore, [T8] Jelly, [T7] Chitin Plates, [T6] Dragonhide, [T6] Platinum Ore, [T6] Dragonhide Plates |
+| Fell Beholder | [T4] Fell Gem (1/2000), [T4] Lucky Charm (1/2500), [T4] Enchanted Skillet (1/2500), [T4] Enchanted Hammer (1/2500), [T4] Enchanted Chisel (1/2500), [T4] Enchanted Prism (1/2500), [T2] Range Mainhand Ring (1/2500), [T6] Dragonhide Bow (1/750), [T6] Dragonhide Crossbow (1/750), [T6] Dragonhide Coif (1/750), [T6] Dragonhide Body (1/750), [T6] Dragonhide Chaps (1/750), [T6] Dragonhide Vambraces (1/750), [T6] Dragonhide Belt (1/750), [T6] Dragonhide Buckler (1/750), [T8] Moonweave (1/500, x100), [T8] Moonweave Cloth (1/500, x100) | Gold, Nothing, [T8] Astral Essence, [T8] Charged Astral Essence, [T7] Prismatic Essence, [T8] Astral Missile, [T7] Charged Prismatic Essence, [T6] Blazing Essence, [T6] Charged Blazing Essence |
+| Fell Greater Demon | [T4] Fell Gem (1/2000), [T4] Culling Knife (1/2500), [T4] Enchanted Mortar (1/2500), [T4] Enchanted Scales (1/2500), [T4] Enchanted Lens (1/2500), [T8] Astral Essence (1/500, x100), [T8] Charged Astral Essence (1/500, x100), [T8] Astral Missile (1/500, x100) | Gold, Nothing, [T8] Tungsten Ore, [T7] Iridium Ore, [T8] Tungsten Bar, [T7] Iridium Bar, [T6] Platinum Ore, [T6] Platinum Bar |
+| Fell Gorgon | [T4] Fell Gem (1/2000), [T4] Enchanted Trowel (1/2500), [T4] Enchanted Lockpick (1/2500), [T4] Enchanted Instrument (1/2500), [T4] Enchanted Trainers (1/2500), [T2] Range Cape (1/2500), [T2] Magic Cape (1/2500), [T7] Prismatic Staff (1/1500), [T7] Prismatic Wand (1/1500), [T7] Prismatic Ward (1/1500), [T7] Prismatic Hat (1/1500), [T7] Prismatic Robe Top (1/1500), [T7] Prismatic Robe Bottom (1/1500), [T7] Prismatic Gauntlets (1/1500), [T7] Prismatic Sash (1/1500), [T8] Raw Jelly (1/500, x50), [T8] Jelly (1/500, x25) | Gold, Nothing, [T8] Astral Essence, [T8] Charged Astral Essence, [T7] Prismatic Essence, [T7] Charged Prismatic Essence, [T6] Blazing Essence, [T8] War Root, [T8] Condor Seed, [T8] Cosmic Bud, [T8] Fortress Leaf, [T8] Tranquil Bloom, [T6] Charged Blazing Essence |
+| Fell Vampire | [T4] Fell Gem (1/2000), [T4] Enchanted Censer (1/2500), [T2] Vampiric Amulet (1/2500), [T2] Melee Mainhand Ring (1/2500), [T7] Chitin Bow (1/1500), [T7] Chitin Crossbow (1/1500), [T7] Chitin Coif (1/1500), [T7] Chitin Body (1/1500), [T7] Chitin Chaps (1/1500), [T7] Chitin Vambraces (1/1500), [T7] Chitin Belt (1/1500), [T7] Chitin Buckler (1/1500), [T8] Tungsten Ore (1/500, x100), [T8] Tungsten Bar (1/500, x100), [T8] Moonweave Arrow (1/500, x100) | Gold, Nothing, [T8] Raw Jelly, [T8] Moonweave, [T8] Tungsten Ore, [T7] Chitin, [T8] Jelly, [T7] Iridium Ore, [T6] Dragonhide, [T6] Platinum Ore |
+| Ancient Lizardman | [T5] Ancient Gem (1/2500), [T5] Enchanted Rod (1/5000), [T5] Enchanted Pickaxe (1/5000), [T5] Enchanted Sickle (1/5000), [T5] Enchanted Conduit (1/5000), [T3] Stab Cape (1/5000), [T3] Slash Cape (1/5000), [T3] Crush Cape (1/5000), [T8] Tungsten Dagger (1/1000), [T8] Tungsten Axe (1/1000), [T8] Tungsten Mace (1/1000), [T8] Tungsten Shield (1/1000), [T8] Tungsten Helmet (1/1000), [T8] Tungsten Platebody (1/1000), [T8] Tungsten Platelegs (1/1000), [T8] Tungsten Gloves (1/1000), [T8] Tungsten Belt (1/1000), [T9] Obsidian Ore (1/500, x100), [T9] Obsidian Bar (1/500, x100) | Gold, Nothing, [T9] Starspun, [T9] Raw Shark, [T9] Obsidian Ore, [T9] Starspun Cloth, [T8] Moonweave, [T8] Tungsten Ore, [T9] Shark, [T8] Moonweave Cloth, [T7] Chitin, [T7] Iridium Ore, [T7] Chitin Plates |
+| Ancient Beholder | [T5] Ancient Gem (1/2500), [T5] Lucky Charm (1/5000), [T5] Enchanted Skillet (1/5000), [T5] Enchanted Hammer (1/5000), [T5] Enchanted Chisel (1/5000), [T5] Enchanted Prism (1/5000), [T3] Range Mainhand Ring (1/5000), [T8] Moonweave Bow (1/1000), [T8] Moonweave Crossbow (1/1000), [T8] Moonweave Coif (1/1000), [T8] Moonweave Body (1/1000), [T8] Moonweave Chaps (1/1000), [T8] Moonweave Vambraces (1/1000), [T8] Moonweave Belt (1/1000), [T8] Moonweave Buckler (1/1000), [T9] Starspun (1/500, x100), [T9] Starspun Cloth (1/500, x100), [T9] Celestial Missile (1/500, x100) | Gold, Nothing, [T9] Celestial Essence, [T9] Charged Celestial Essence, [T8] Astral Essence, [T9] Celestial Missile, [T8] Charged Astral Essence, [T7] Prismatic Essence, [T7] Charged Prismatic Essence |
+| Ancient Demon | [T5] Ancient Gem (1/2500), [T5] Culling Knife (1/5000), [T5] Enchanted Mortar (1/5000), [T5] Enchanted Scales (1/5000), [T5] Enchanted Lens (1/5000), [T5] Stab Amulet (1/5000), [T5] Slash Amulet (1/5000), [T5] Crush Amulet (1/5000), [T5] Range Amulet (1/5000), [T5] Magic Amulet (1/5000), [T9] Obsidian Dagger (1/5000), [T9] Obsidian Axe (1/5000), [T9] Obsidian Mace (1/5000), [T9] Obsidian Shield (1/5000), [T9] Obsidian Helmet (1/5000), [T9] Obsidian Platebody (1/5000), [T9] Obsidian Platelegs (1/5000), [T9] Obsidian Gloves (1/5000), [T9] Obsidian Belt (1/5000), [T9] Celestial Essence (1/500, x100), [T9] Charged Celestial Essence (1/500, x100), [T9] Starspun Arrow (1/500, x100) | Gold, Nothing, [T9] Obsidian Ore, [T8] Tungsten Ore, [T9] Obsidian Bar, [T8] Tungsten Bar, [T7] Iridium Ore, [T7] Iridium Bar |
+| Ancient Gorgon | [T5] Ancient Gem (1/2500), [T5] Enchanted Trowel (1/5000), [T5] Enchanted Lockpick (1/5000), [T5] Enchanted Instrument (1/5000), [T5] Enchanted Trainers (1/5000), [T3] Range Cape (1/5000), [T3] Magic Cape (1/5000), [T8] Astral Staff (1/1000), [T8] Astral Wand (1/1000), [T8] Astral Ward (1/1000), [T8] Astral Hat (1/1000), [T8] Astral Robe Top (1/1000), [T8] Astral Robe Bottom (1/1000), [T8] Astral Gauntlets (1/1000), [T8] Astral Sash (1/1000), [T9] Raw Shark (1/500, x50), [T9] Shark (1/500, x25) | Gold, Nothing, [T9] Celestial Essence, [T9] Charged Celestial Essence, [T8] Astral Essence, [T8] Charged Astral Essence, [T7] Prismatic Essence, [T9] Haste Stem, [T7] Charged Prismatic Essence |
+| Ancient Vampire | [T5] Ancient Gem (1/2500), [T5] Enchanted Censer (1/5000), [T3] Vampiric Amulet (1/5000), [T3] Melee Mainhand Ring (1/5000), [T9] Starspun Bow (1/5000), [T9] Starspun Crossbow (1/5000), [T9] Starspun Coif (1/5000), [T9] Starspun Body (1/5000), [T9] Starspun Chaps (1/5000), [T9] Starspun Vambraces (1/5000), [T9] Starspun Belt (1/5000), [T9] Starspun Buckler (1/5000), [T9] Obsidian Ore (1/500, x100), [T9] Obsidian Bar (1/500, x100) | Gold, Nothing, [T9] Raw Shark, [T9] Starspun, [T9] Obsidian Ore, [T8] Moonweave, [T9] Shark, [T8] Tungsten Ore, [T7] Chitin, [T7] Iridium Ore |
+| Ancient Lich | [T5] Ancient Gem (1/2500), [T3] Magic Mainhand Ring (1/5000), [T1] Faulty Crystal (1/50), [T2] Stable Crystal (1/150), [T3] Perfect Crystal (1/400), [T3] Spirit Conduit (1/1000), [T5] Enchanted Lantern (1/5000), [T9] Celestial Staff (1/5000), [T9] Celestial Wand (1/5000), [T9] Celestial Ward (1/5000), [T9] Celestial Hat (1/5000), [T9] Celestial Robe Top (1/5000), [T9] Celestial Robe Bottom (1/5000), [T9] Celestial Gauntlets (1/5000), [T9] Celestial Sash (1/5000), [T10] Starfallen Ore (1/500, x100), [T10] Starfallen Bar (1/500, x100), [T10] Voidcloth (1/500, x100), [T10] Voidcloth Weave (1/500, x100), [T10] Divine Essence (1/500, x100), [T10] Charged Divine Essence (1/500, x100), [T10] Raw Whale (1/500, x50), [T10] Whale (1/500, x25), [T10] Voidcloth Arrow (1/500, x100), [T10] Divine Missile (1/500, x100) | Gold, Nothing, [T9] Celestial Essence, [T9] Charged Celestial Essence, [T8] Astral Essence, [T9] Celestial Missile, [T8] Charged Astral Essence, [T7] Prismatic Essence, [T9] Haste Stem, [T7] Charged Prismatic Essence, [T9] Haste Potion |
+
+## Items
+
+1607 items total. Split by type below.
+
+| Type | Count |
+|---|---|
+| equipment | 900 |
+| unlock | 477 |
+| raw | 62 |
+| processed | 58 |
+| potion | 50 |
+| potion_unfinished | 15 |
+| virtual | 12 |
+| chest | 11 |
+| consumable | 11 |
+| gem | 5 |
+| currency | 3 |
+| misc | 3 |
+
+### Equipment — Weapons & Ammo
+
+528 items. `2H` = two-handed.
+
+| Name | Tier | Slot | Style | Speed | 2H | Stab | Slash | Crush | Range | Magic | Melee Str | Range Str | Magic Str | Special |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [T0] Copper Whetstone | 0 | ammo |  |  |  | 4 | 4 | 4 | 0 | 0 | 2 | 0 | 0 |  |
+| [T0] Dim Missile | 0 | ammo |  |  |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |  |
+| [T0] Leather Arrow | 0 | ammo |  |  |  | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |  |
+| [T0] Ancient Copper Axe | 0 | mainhand | slash | 2.7 | Y | 0 | 16 | 0 | -1 | -2 | 16 | 0 | 0 |  |
+| [T0] Ancient Copper Dagger | 0 | mainhand | stab | 2.1 |  | 12 | 0 | 0 | -1 | -2 | 10 | 0 | 0 |  |
+| [T0] Ancient Copper Mace | 0 | mainhand | crush | 3.1 |  | 0 | 0 | 20 | -1 | -2 | 17 | 0 | 0 |  |
+| [T0] Ancient Dim Staff | 0 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 21 | 0 | 0 | 19 |  |
+| [T0] Ancient Dim Wand | 0 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 8 |  |
+| [T0] Ancient Leather Bow | 0 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 14 | -1 | 0 | 11 | 0 |  |
+| [T0] Ancient Leather Crossbow | 0 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 20 | -1 | 0 | 15 | 0 |  |
+| [T0] Copper Axe | 0 | mainhand | slash | 2.7 | Y | 0 | 11 | 0 | -1 | -2 | 11 | 0 | 0 |  |
+| [T0] Copper Dagger | 0 | mainhand | stab | 2.1 |  | 7 | 0 | 0 | -1 | -2 | 5 | 0 | 0 |  |
+| [T0] Copper Mace | 0 | mainhand | crush | 3.1 |  | 0 | 0 | 15 | -1 | -2 | 12 | 0 | 0 |  |
+| [T0] Dim Staff | 0 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 16 | 0 | 0 | 14 |  |
+| [T0] Dim Wand | 0 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 3 |  |
+| [T0] Dire Copper Axe | 0 | mainhand | slash | 2.7 | Y | 0 | 13 | 0 | -1 | -2 | 13 | 0 | 0 |  |
+| [T0] Dire Copper Dagger | 0 | mainhand | stab | 2.1 |  | 9 | 0 | 0 | -1 | -2 | 7 | 0 | 0 |  |
+| [T0] Dire Copper Mace | 0 | mainhand | crush | 3.1 |  | 0 | 0 | 17 | -1 | -2 | 14 | 0 | 0 |  |
+| [T0] Dire Dim Staff | 0 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 18 | 0 | 0 | 16 |  |
+| [T0] Dire Dim Wand | 0 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 5 |  |
+| [T0] Dire Leather Bow | 0 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 11 | -1 | 0 | 8 | 0 |  |
+| [T0] Dire Leather Crossbow | 0 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 17 | -1 | 0 | 12 | 0 |  |
+| [T0] Feeble Copper Axe | 0 | mainhand | slash | 2.7 | Y | 0 | 12 | 0 | -1 | -2 | 12 | 0 | 0 |  |
+| [T0] Feeble Copper Dagger | 0 | mainhand | stab | 2.1 |  | 8 | 0 | 0 | -1 | -2 | 6 | 0 | 0 |  |
+| [T0] Feeble Copper Mace | 0 | mainhand | crush | 3.1 |  | 0 | 0 | 16 | -1 | -2 | 13 | 0 | 0 |  |
+| [T0] Feeble Dim Staff | 0 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 17 | 0 | 0 | 15 |  |
+| [T0] Feeble Dim Wand | 0 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 4 |  |
+| [T0] Feeble Leather Bow | 0 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 10 | -1 | 0 | 7 | 0 |  |
+| [T0] Feeble Leather Crossbow | 0 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 16 | -1 | 0 | 11 | 0 |  |
+| [T0] Fell Copper Axe | 0 | mainhand | slash | 2.7 | Y | 0 | 15 | 0 | -1 | -2 | 15 | 0 | 0 |  |
+| [T0] Fell Copper Dagger | 0 | mainhand | stab | 2.1 |  | 11 | 0 | 0 | -1 | -2 | 9 | 0 | 0 |  |
+| [T0] Fell Copper Mace | 0 | mainhand | crush | 3.1 |  | 0 | 0 | 19 | -1 | -2 | 16 | 0 | 0 |  |
+| [T0] Fell Dim Staff | 0 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 20 | 0 | 0 | 18 |  |
+| [T0] Fell Dim Wand | 0 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 7 |  |
+| [T0] Fell Leather Bow | 0 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 13 | -1 | 0 | 10 | 0 |  |
+| [T0] Fell Leather Crossbow | 0 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 19 | -1 | 0 | 14 | 0 |  |
+| [T0] Leather Bow | 0 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 9 | -1 | 0 | 6 | 0 |  |
+| [T0] Leather Crossbow | 0 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 15 | -1 | 0 | 10 | 0 |  |
+| [T0] Savage Copper Axe | 0 | mainhand | slash | 2.7 | Y | 0 | 14 | 0 | -1 | -2 | 14 | 0 | 0 |  |
+| [T0] Savage Copper Dagger | 0 | mainhand | stab | 2.1 |  | 10 | 0 | 0 | -1 | -2 | 8 | 0 | 0 |  |
+| [T0] Savage Copper Mace | 0 | mainhand | crush | 3.1 |  | 0 | 0 | 18 | -1 | -2 | 15 | 0 | 0 |  |
+| [T0] Savage Dim Staff | 0 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 19 | 0 | 0 | 17 |  |
+| [T0] Savage Dim Wand | 0 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 6 |  |
+| [T0] Savage Leather Bow | 0 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 12 | -1 | 0 | 9 | 0 |  |
+| [T0] Savage Leather Crossbow | 0 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 18 | -1 | 0 | 13 | 0 |  |
+| [T0] Copper Shield | 0 | offhand |  |  |  | 0 | 0 | 0 | 0 | -1 | 1 | 0 | 0 |  |
+| [T0] Dim Ward | 0 | offhand |  |  |  | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |  |
+| [T0] Leather Buckler | 0 | offhand |  |  |  | 0 | 0 | 0 | 2 | 0 | 0 | 1 | 0 |  |
+| [T1] Faint Missile | 1 | ammo |  |  |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |  |
+| [T1] Linen Arrow | 1 | ammo |  |  |  | 0 | 0 | 0 | 1 | 0 | 0 | 5 | 0 |  |
+| [T1] Tin Whetstone | 1 | ammo |  |  |  | 8 | 8 | 8 | 0 | 0 | 4 | 0 | 0 |  |
+| [T1] Ancient Faint Staff | 1 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 40 | 0 | 0 | 37 |  |
+| [T1] Ancient Faint Wand | 1 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 11 |  |
+| [T1] Ancient Linen Bow | 1 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 24 | -2 | 0 | 18 | 0 |  |
+| [T1] Ancient Linen Crossbow | 1 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 38 | -2 | 0 | 25 | 0 |  |
+| [T1] Ancient Tin Axe | 1 | mainhand | slash | 2.7 | Y | 0 | 29 | 0 | -2 | -4 | 29 | 0 | 0 |  |
+| [T1] Ancient Tin Dagger | 1 | mainhand | stab | 2.1 |  | 20 | 0 | 0 | -2 | -4 | 15 | 0 | 0 |  |
+| [T1] Ancient Tin Mace | 1 | mainhand | crush | 3.1 |  | 0 | 0 | 39 | -2 | -4 | 30 | 0 | 0 |  |
+| [T1] Dire Faint Staff | 1 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 35 | 0 | 0 | 31 |  |
+| [T1] Dire Faint Wand | 1 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 8 |  |
+| [T1] Dire Linen Bow | 1 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 21 | -2 | 0 | 15 | 0 |  |
+| [T1] Dire Linen Crossbow | 1 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 33 | -2 | 0 | 22 | 0 |  |
+| [T1] Dire Tin Axe | 1 | mainhand | slash | 2.7 | Y | 0 | 25 | 0 | -2 | -4 | 25 | 0 | 0 |  |
+| [T1] Dire Tin Dagger | 1 | mainhand | stab | 2.1 |  | 17 | 0 | 0 | -2 | -4 | 12 | 0 | 0 |  |
+| [T1] Dire Tin Mace | 1 | mainhand | crush | 3.1 |  | 0 | 0 | 34 | -2 | -4 | 26 | 0 | 0 |  |
+| [T1] Faint Staff | 1 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 32 | 0 | 0 | 29 |  |
+| [T1] Faint Wand | 1 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 6 |  |
+| [T1] Feeble Faint Staff | 1 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 33 | 0 | 0 | 30 |  |
+| [T1] Feeble Faint Wand | 1 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 7 |  |
+| [T1] Feeble Linen Bow | 1 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 20 | -2 | 0 | 14 | 0 |  |
+| [T1] Feeble Linen Crossbow | 1 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 31 | -2 | 0 | 21 | 0 |  |
+| [T1] Feeble Tin Axe | 1 | mainhand | slash | 2.7 | Y | 0 | 24 | 0 | -2 | -4 | 24 | 0 | 0 |  |
+| [T1] Feeble Tin Dagger | 1 | mainhand | stab | 2.1 |  | 16 | 0 | 0 | -2 | -4 | 11 | 0 | 0 |  |
+| [T1] Feeble Tin Mace | 1 | mainhand | crush | 3.1 |  | 0 | 0 | 32 | -2 | -4 | 25 | 0 | 0 |  |
+| [T1] Fell Faint Staff | 1 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 38 | 0 | 0 | 35 |  |
+| [T1] Fell Faint Wand | 1 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 10 |  |
+| [T1] Fell Linen Bow | 1 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 23 | -2 | 0 | 17 | 0 |  |
+| [T1] Fell Linen Crossbow | 1 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 36 | -2 | 0 | 24 | 0 |  |
+| [T1] Fell Tin Axe | 1 | mainhand | slash | 2.7 | Y | 0 | 27 | 0 | -2 | -4 | 27 | 0 | 0 |  |
+| [T1] Fell Tin Dagger | 1 | mainhand | stab | 2.1 |  | 19 | 0 | 0 | -2 | -4 | 14 | 0 | 0 |  |
+| [T1] Fell Tin Mace | 1 | mainhand | crush | 3.1 |  | 0 | 0 | 37 | -2 | -4 | 29 | 0 | 0 |  |
+| [T1] Linen Bow | 1 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 19 | -2 | 0 | 13 | 0 |  |
+| [T1] Linen Crossbow | 1 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 30 | -2 | 0 | 20 | 0 |  |
+| [T1] Savage Faint Staff | 1 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -1 | 37 | 0 | 0 | 33 |  |
+| [T1] Savage Faint Wand | 1 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -1 | 0 | 0 | 0 | 9 |  |
+| [T1] Savage Linen Bow | 1 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 22 | -2 | 0 | 16 | 0 |  |
+| [T1] Savage Linen Crossbow | 1 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 34 | -2 | 0 | 23 | 0 |  |
+| [T1] Savage Tin Axe | 1 | mainhand | slash | 2.7 | Y | 0 | 26 | 0 | -2 | -4 | 26 | 0 | 0 |  |
+| [T1] Savage Tin Dagger | 1 | mainhand | stab | 2.1 |  | 18 | 0 | 0 | -2 | -4 | 13 | 0 | 0 |  |
+| [T1] Savage Tin Mace | 1 | mainhand | crush | 3.1 |  | 0 | 0 | 35 | -2 | -4 | 27 | 0 | 0 |  |
+| [T1] Tin Axe | 1 | mainhand | slash | 2.7 | Y | 0 | 23 | 0 | -2 | -4 | 23 | 0 | 0 |  |
+| [T1] Tin Dagger | 1 | mainhand | stab | 2.1 |  | 15 | 0 | 0 | -2 | -4 | 10 | 0 | 0 |  |
+| [T1] Tin Mace | 1 | mainhand | crush | 3.1 |  | 0 | 0 | 31 | -2 | -4 | 24 | 0 | 0 |  |
+| [T1] Faint Ward | 1 | offhand |  |  |  | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 1 |  |
+| [T1] Linen Buckler | 1 | offhand |  |  |  | 0 | 0 | 0 | 5 | -1 | 0 | 2 | 0 |  |
+| [T1] Tin Shield | 1 | offhand |  |  |  | 0 | 0 | 0 | -1 | -2 | 2 | 0 | 0 |  |
+| [T2] Iron Whetstone | 2 | ammo |  |  |  | 12 | 12 | 12 | 0 | 0 | 6 | 0 | 0 |  |
+| [T2] Pale Missile | 2 | ammo |  |  |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |  |
+| [T2] Silk Arrow | 2 | ammo |  |  |  | 0 | 0 | 0 | 1 | 0 | 0 | 8 | 0 |  |
+| [T2] Ancient Iron Axe | 2 | mainhand | slash | 2.7 | Y | 0 | 43 | 0 | -3 | -5 | 44 | 0 | 0 |  |
+| [T2] Ancient Iron Dagger | 2 | mainhand | stab | 2.1 |  | 28 | 0 | 0 | -3 | -5 | 20 | 0 | 0 |  |
+| [T2] Ancient Iron Mace | 2 | mainhand | crush | 3.1 |  | 0 | 0 | 58 | -3 | -5 | 45 | 0 | 0 |  |
+| [T2] Ancient Pale Staff | 2 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 61 | 0 | 0 | 54 |  |
+| [T2] Ancient Pale Wand | 2 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 15 |  |
+| [T2] Ancient Silk Bow | 2 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 37 | -3 | 0 | 24 | 0 |  |
+| [T2] Ancient Silk Crossbow | 2 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 57 | -3 | 0 | 38 | 0 |  |
+| [T2] Dire Iron Axe | 2 | mainhand | slash | 2.7 | Y | 0 | 37 | 0 | -3 | -5 | 38 | 0 | 0 |  |
+| [T2] Dire Iron Dagger | 2 | mainhand | stab | 2.1 |  | 24 | 0 | 0 | -3 | -5 | 17 | 0 | 0 |  |
+| [T2] Dire Iron Mace | 2 | mainhand | crush | 3.1 |  | 0 | 0 | 50 | -3 | -5 | 39 | 0 | 0 |  |
+| [T2] Dire Pale Staff | 2 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 52 | 0 | 0 | 47 |  |
+| [T2] Dire Pale Wand | 2 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 12 |  |
+| [T2] Dire Silk Bow | 2 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 31 | -3 | 0 | 21 | 0 |  |
+| [T2] Dire Silk Crossbow | 2 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 49 | -3 | 0 | 33 | 0 |  |
+| [T2] Feeble Iron Axe | 2 | mainhand | slash | 2.7 | Y | 0 | 35 | 0 | -3 | -5 | 36 | 0 | 0 |  |
+| [T2] Feeble Iron Dagger | 2 | mainhand | stab | 2.1 |  | 23 | 0 | 0 | -3 | -5 | 16 | 0 | 0 |  |
+| [T2] Feeble Iron Mace | 2 | mainhand | crush | 3.1 |  | 0 | 0 | 48 | -3 | -5 | 37 | 0 | 0 |  |
+| [T2] Feeble Pale Staff | 2 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 50 | 0 | 0 | 45 |  |
+| [T2] Feeble Pale Wand | 2 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 11 |  |
+| [T2] Feeble Silk Bow | 2 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 30 | -3 | 0 | 20 | 0 |  |
+| [T2] Feeble Silk Crossbow | 2 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 47 | -3 | 0 | 31 | 0 |  |
+| [T2] Fell Iron Axe | 2 | mainhand | slash | 2.7 | Y | 0 | 41 | 0 | -3 | -5 | 42 | 0 | 0 |  |
+| [T2] Fell Iron Dagger | 2 | mainhand | stab | 2.1 |  | 26 | 0 | 0 | -3 | -5 | 19 | 0 | 0 |  |
+| [T2] Fell Iron Mace | 2 | mainhand | crush | 3.1 |  | 0 | 0 | 55 | -3 | -5 | 43 | 0 | 0 |  |
+| [T2] Fell Pale Staff | 2 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 58 | 0 | 0 | 52 |  |
+| [T2] Fell Pale Wand | 2 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 14 |  |
+| [T2] Fell Silk Bow | 2 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 35 | -3 | 0 | 23 | 0 |  |
+| [T2] Fell Silk Crossbow | 2 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 54 | -3 | 0 | 36 | 0 |  |
+| [T2] Iron Axe | 2 | mainhand | slash | 2.7 | Y | 0 | 34 | 0 | -3 | -5 | 35 | 0 | 0 |  |
+| [T2] Iron Dagger | 2 | mainhand | stab | 2.1 |  | 22 | 0 | 0 | -3 | -5 | 15 | 0 | 0 |  |
+| [T2] Iron Mace | 2 | mainhand | crush | 3.1 |  | 0 | 0 | 46 | -3 | -5 | 36 | 0 | 0 |  |
+| [T2] Pale Staff | 2 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 48 | 0 | 0 | 43 |  |
+| [T2] Pale Wand | 2 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 10 |  |
+| [T2] Savage Iron Axe | 2 | mainhand | slash | 2.7 | Y | 0 | 39 | 0 | -3 | -5 | 40 | 0 | 0 |  |
+| [T2] Savage Iron Dagger | 2 | mainhand | stab | 2.1 |  | 25 | 0 | 0 | -3 | -5 | 18 | 0 | 0 |  |
+| [T2] Savage Iron Mace | 2 | mainhand | crush | 3.1 |  | 0 | 0 | 53 | -3 | -5 | 41 | 0 | 0 |  |
+| [T2] Savage Pale Staff | 2 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 55 | 0 | 0 | 49 |  |
+| [T2] Savage Pale Wand | 2 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 13 |  |
+| [T2] Savage Silk Bow | 2 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 33 | -3 | 0 | 22 | 0 |  |
+| [T2] Savage Silk Crossbow | 2 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 52 | -3 | 0 | 34 | 0 |  |
+| [T2] Silk Bow | 2 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 29 | -3 | 0 | 19 | 0 |  |
+| [T2] Silk Crossbow | 2 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 45 | -3 | 0 | 30 | 0 |  |
+| [T2] Iron Shield | 2 | offhand |  |  |  | 0 | 0 | 0 | -1 | -3 | 3 | 0 | 0 |  |
+| [T2] Pale Ward | 2 | offhand |  |  |  | 0 | 0 | 0 | -1 | 12 | 0 | 0 | 2 |  |
+| [T2] Silk Buckler | 2 | offhand |  |  |  | 0 | 0 | 0 | 8 | -1 | 0 | 3 | 0 |  |
+| [T3] Aluminum Whetstone | 3 | ammo |  |  |  | 16 | 16 | 16 | 0 | 0 | 8 | 0 | 0 |  |
+| [T3] Bright Missile | 3 | ammo |  |  |  | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 7 |  |
+| [T3] Hide Arrow | 3 | ammo |  |  |  | 0 | 0 | 0 | 2 | 0 | 0 | 11 | 0 |  |
+| [T3] Aluminum Axe | 3 | mainhand | slash | 2.7 | Y | 0 | 46 | 0 | -3 | -7 | 47 | 0 | 0 |  |
+| [T3] Aluminum Dagger | 3 | mainhand | stab | 2.1 |  | 30 | 0 | 0 | -3 | -7 | 20 | 0 | 0 |  |
+| [T3] Aluminum Mace | 3 | mainhand | crush | 3.1 |  | 0 | 0 | 62 | -3 | -7 | 48 | 0 | 0 |  |
+| [T3] Ancient Aluminum Axe | 3 | mainhand | slash | 2.7 | Y | 0 | 58 | 0 | -3 | -7 | 59 | 0 | 0 |  |
+| [T3] Ancient Aluminum Dagger | 3 | mainhand | stab | 2.1 |  | 38 | 0 | 0 | -3 | -7 | 25 | 0 | 0 |  |
+| [T3] Ancient Aluminum Mace | 3 | mainhand | crush | 3.1 |  | 0 | 0 | 79 | -3 | -7 | 61 | 0 | 0 |  |
+| [T3] Ancient Bright Staff | 3 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 81 | 0 | 0 | 74 |  |
+| [T3] Ancient Bright Wand | 3 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 18 |  |
+| [T3] Ancient Hide Bow | 3 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 49 | -3 | 0 | 33 | 0 |  |
+| [T3] Ancient Hide Crossbow | 3 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 76 | -3 | 0 | 51 | 0 |  |
+| [T3] Bright Staff | 3 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 64 | 0 | 0 | 58 |  |
+| [T3] Bright Wand | 3 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 13 |  |
+| [T3] Dire Aluminum Axe | 3 | mainhand | slash | 2.7 | Y | 0 | 50 | 0 | -3 | -7 | 51 | 0 | 0 |  |
+| [T3] Dire Aluminum Dagger | 3 | mainhand | stab | 2.1 |  | 33 | 0 | 0 | -3 | -7 | 22 | 0 | 0 |  |
+| [T3] Dire Aluminum Mace | 3 | mainhand | crush | 3.1 |  | 0 | 0 | 68 | -3 | -7 | 52 | 0 | 0 |  |
+| [T3] Dire Bright Staff | 3 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 70 | 0 | 0 | 63 |  |
+| [T3] Dire Bright Wand | 3 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 15 |  |
+| [T3] Dire Hide Bow | 3 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 42 | -3 | 0 | 28 | 0 |  |
+| [T3] Dire Hide Crossbow | 3 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 66 | -3 | 0 | 44 | 0 |  |
+| [T3] Feeble Aluminum Axe | 3 | mainhand | slash | 2.7 | Y | 0 | 48 | 0 | -3 | -7 | 49 | 0 | 0 |  |
+| [T3] Feeble Aluminum Dagger | 3 | mainhand | stab | 2.1 |  | 31 | 0 | 0 | -3 | -7 | 21 | 0 | 0 |  |
+| [T3] Feeble Aluminum Mace | 3 | mainhand | crush | 3.1 |  | 0 | 0 | 65 | -3 | -7 | 50 | 0 | 0 |  |
+| [T3] Feeble Bright Staff | 3 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 67 | 0 | 0 | 60 |  |
+| [T3] Feeble Bright Wand | 3 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 14 |  |
+| [T3] Feeble Hide Bow | 3 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 40 | -3 | 0 | 27 | 0 |  |
+| [T3] Feeble Hide Crossbow | 3 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 63 | -3 | 0 | 42 | 0 |  |
+| [T3] Fell Aluminum Axe | 3 | mainhand | slash | 2.7 | Y | 0 | 55 | 0 | -3 | -7 | 57 | 0 | 0 |  |
+| [T3] Fell Aluminum Dagger | 3 | mainhand | stab | 2.1 |  | 36 | 0 | 0 | -3 | -7 | 24 | 0 | 0 |  |
+| [T3] Fell Aluminum Mace | 3 | mainhand | crush | 3.1 |  | 0 | 0 | 75 | -3 | -7 | 58 | 0 | 0 |  |
+| [T3] Fell Bright Staff | 3 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 77 | 0 | 0 | 70 |  |
+| [T3] Fell Bright Wand | 3 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 17 |  |
+| [T3] Fell Hide Bow | 3 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 47 | -3 | 0 | 31 | 0 |  |
+| [T3] Fell Hide Crossbow | 3 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 72 | -3 | 0 | 48 | 0 |  |
+| [T3] Hide Bow | 3 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 39 | -3 | 0 | 26 | 0 |  |
+| [T3] Hide Crossbow | 3 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 60 | -3 | 0 | 40 | 0 |  |
+| [T3] Savage Aluminum Axe | 3 | mainhand | slash | 2.7 | Y | 0 | 53 | 0 | -3 | -7 | 54 | 0 | 0 |  |
+| [T3] Savage Aluminum Dagger | 3 | mainhand | stab | 2.1 |  | 34 | 0 | 0 | -3 | -7 | 23 | 0 | 0 |  |
+| [T3] Savage Aluminum Mace | 3 | mainhand | crush | 3.1 |  | 0 | 0 | 71 | -3 | -7 | 55 | 0 | 0 |  |
+| [T3] Savage Bright Staff | 3 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -2 | 74 | 0 | 0 | 67 |  |
+| [T3] Savage Bright Wand | 3 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -2 | 0 | 0 | 0 | 16 |  |
+| [T3] Savage Hide Bow | 3 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 45 | -3 | 0 | 30 | 0 |  |
+| [T3] Savage Hide Crossbow | 3 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 69 | -3 | 0 | 46 | 0 |  |
+| [T3] Aluminum Shield | 3 | offhand |  |  |  | 0 | 0 | 0 | -2 | -4 | 4 | 0 | 0 |  |
+| [T3] Bright Ward | 3 | offhand |  |  |  | 0 | 0 | 0 | -1 | 17 | 0 | 0 | 3 |  |
+| [T3] Hide Buckler | 3 | offhand |  |  |  | 0 | 0 | 0 | 10 | -2 | 0 | 4 | 0 |  |
+| [T4] Fur Arrow | 4 | ammo |  |  |  | 0 | 0 | 0 | 3 | 0 | 0 | 14 | 0 |  |
+| [T4] Glowing Missile | 4 | ammo |  |  |  | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 9 |  |
+| [T4] Mithril Whetstone | 4 | ammo |  |  |  | 20 | 20 | 20 | 0 | 0 | 10 | 0 | 0 |  |
+| [T4] Ancient Fur Bow | 4 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 62 | -4 | 0 | 40 | 0 |  |
+| [T4] Ancient Fur Crossbow | 4 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 95 | -4 | 0 | 63 | 0 |  |
+| [T4] Ancient Glowing Staff | 4 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 102 | 0 | 0 | 91 |  |
+| [T4] Ancient Glowing Wand | 4 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 21 |  |
+| [T4] Ancient Mithril Axe | 4 | mainhand | slash | 2.7 | Y | 0 | 72 | 0 | -4 | -9 | 75 | 0 | 0 |  |
+| [T4] Ancient Mithril Dagger | 4 | mainhand | stab | 2.1 |  | 47 | 0 | 0 | -4 | -9 | 31 | 0 | 0 |  |
+| [T4] Ancient Mithril Mace | 4 | mainhand | crush | 3.1 |  | 0 | 0 | 98 | -4 | -9 | 76 | 0 | 0 |  |
+| [T4] Dire Fur Bow | 4 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 54 | -4 | 0 | 35 | 0 |  |
+| [T4] Dire Fur Crossbow | 4 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 82 | -4 | 0 | 55 | 0 |  |
+| [T4] Dire Glowing Staff | 4 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 88 | 0 | 0 | 79 |  |
+| [T4] Dire Glowing Wand | 4 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 18 |  |
+| [T4] Dire Mithril Axe | 4 | mainhand | slash | 2.7 | Y | 0 | 62 | 0 | -4 | -9 | 65 | 0 | 0 |  |
+| [T4] Dire Mithril Dagger | 4 | mainhand | stab | 2.1 |  | 40 | 0 | 0 | -4 | -9 | 27 | 0 | 0 |  |
+| [T4] Dire Mithril Mace | 4 | mainhand | crush | 3.1 |  | 0 | 0 | 84 | -4 | -9 | 66 | 0 | 0 |  |
+| [T4] Feeble Fur Bow | 4 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 51 | -4 | 0 | 33 | 0 |  |
+| [T4] Feeble Fur Crossbow | 4 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 78 | -4 | 0 | 52 | 0 |  |
+| [T4] Feeble Glowing Staff | 4 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 84 | 0 | 0 | 75 |  |
+| [T4] Feeble Glowing Wand | 4 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 17 |  |
+| [T4] Feeble Mithril Axe | 4 | mainhand | slash | 2.7 | Y | 0 | 59 | 0 | -4 | -9 | 61 | 0 | 0 |  |
+| [T4] Feeble Mithril Dagger | 4 | mainhand | stab | 2.1 |  | 38 | 0 | 0 | -4 | -9 | 26 | 0 | 0 |  |
+| [T4] Feeble Mithril Mace | 4 | mainhand | crush | 3.1 |  | 0 | 0 | 80 | -4 | -9 | 63 | 0 | 0 |  |
+| [T4] Fell Fur Bow | 4 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 59 | -4 | 0 | 38 | 0 |  |
+| [T4] Fell Fur Crossbow | 4 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 91 | -4 | 0 | 60 | 0 |  |
+| [T4] Fell Glowing Staff | 4 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 97 | 0 | 0 | 87 |  |
+| [T4] Fell Glowing Wand | 4 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 20 |  |
+| [T4] Fell Mithril Axe | 4 | mainhand | slash | 2.7 | Y | 0 | 69 | 0 | -4 | -9 | 71 | 0 | 0 |  |
+| [T4] Fell Mithril Dagger | 4 | mainhand | stab | 2.1 |  | 44 | 0 | 0 | -4 | -9 | 30 | 0 | 0 |  |
+| [T4] Fell Mithril Mace | 4 | mainhand | crush | 3.1 |  | 0 | 0 | 93 | -4 | -9 | 72 | 0 | 0 |  |
+| [T4] Fur Bow | 4 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 49 | -4 | 0 | 32 | 0 |  |
+| [T4] Fur Crossbow | 4 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 75 | -4 | 0 | 50 | 0 |  |
+| [T4] Glowing Staff | 4 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 80 | 0 | 0 | 72 |  |
+| [T4] Glowing Wand | 4 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 16 |  |
+| [T4] Mithril Axe | 4 | mainhand | slash | 2.7 | Y | 0 | 57 | 0 | -4 | -9 | 59 | 0 | 0 |  |
+| [T4] Mithril Dagger | 4 | mainhand | stab | 2.1 |  | 37 | 0 | 0 | -4 | -9 | 25 | 0 | 0 |  |
+| [T4] Mithril Mace | 4 | mainhand | crush | 3.1 |  | 0 | 0 | 77 | -4 | -9 | 60 | 0 | 0 |  |
+| [T4] Savage Fur Bow | 4 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 56 | -4 | 0 | 37 | 0 |  |
+| [T4] Savage Fur Crossbow | 4 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 86 | -4 | 0 | 57 | 0 |  |
+| [T4] Savage Glowing Staff | 4 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 92 | 0 | 0 | 83 |  |
+| [T4] Savage Glowing Wand | 4 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 19 |  |
+| [T4] Savage Mithril Axe | 4 | mainhand | slash | 2.7 | Y | 0 | 65 | 0 | -4 | -9 | 68 | 0 | 0 |  |
+| [T4] Savage Mithril Dagger | 4 | mainhand | stab | 2.1 |  | 42 | 0 | 0 | -4 | -9 | 28 | 0 | 0 |  |
+| [T4] Savage Mithril Mace | 4 | mainhand | crush | 3.1 |  | 0 | 0 | 89 | -4 | -9 | 69 | 0 | 0 |  |
+| [T4] Fur Buckler | 4 | offhand |  |  |  | 0 | 0 | 0 | 13 | -2 | 0 | 5 | 0 |  |
+| [T4] Glowing Ward | 4 | offhand |  |  |  | 0 | 0 | 0 | -1 | 21 | 0 | 0 | 4 |  |
+| [T4] Mithril Shield | 4 | offhand |  |  |  | 0 | 0 | 0 | -2 | -4 | 5 | 0 | 0 |  |
+| [T5] Radiant Missile | 5 | ammo |  |  |  | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 10 |  |
+| [T5] Scales Arrow | 5 | ammo |  |  |  | 0 | 0 | 0 | 3 | 0 | 0 | 16 | 0 |  |
+| [T5] Titanium Whetstone | 5 | ammo |  |  |  | 24 | 24 | 24 | 0 | 0 | 12 | 0 | 0 |  |
+| [T5] Ancient Radiant Staff | 5 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 122 | 0 | 0 | 111 |  |
+| [T5] Ancient Radiant Wand | 5 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 25 |  |
+| [T5] Ancient Scales Bow | 5 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 75 | -5 | 0 | 49 | 0 |  |
+| [T5] Ancient Scales Crossbow | 5 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 116 | -5 | 0 | 77 | 0 |  |
+| [T5] Ancient Titanium Axe | 5 | mainhand | slash | 2.7 | Y | 0 | 88 | 0 | -5 | -10 | 90 | 0 | 0 |  |
+| [T5] Ancient Titanium Dagger | 5 | mainhand | stab | 2.1 |  | 57 | 0 | 0 | -5 | -10 | 39 | 0 | 0 |  |
+| [T5] Ancient Titanium Mace | 5 | mainhand | crush | 3.1 |  | 0 | 0 | 118 | -5 | -10 | 93 | 0 | 0 |  |
+| [T5] Dire Radiant Staff | 5 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 105 | 0 | 0 | 95 |  |
+| [T5] Dire Radiant Wand | 5 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 22 |  |
+| [T5] Dire Scales Bow | 5 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 65 | -5 | 0 | 42 | 0 |  |
+| [T5] Dire Scales Crossbow | 5 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 100 | -5 | 0 | 67 | 0 |  |
+| [T5] Dire Titanium Axe | 5 | mainhand | slash | 2.7 | Y | 0 | 76 | 0 | -5 | -10 | 78 | 0 | 0 |  |
+| [T5] Dire Titanium Dagger | 5 | mainhand | stab | 2.1 |  | 49 | 0 | 0 | -5 | -10 | 34 | 0 | 0 |  |
+| [T5] Dire Titanium Mace | 5 | mainhand | crush | 3.1 |  | 0 | 0 | 102 | -5 | -10 | 80 | 0 | 0 |  |
+| [T5] Feeble Radiant Staff | 5 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 100 | 0 | 0 | 91 |  |
+| [T5] Feeble Radiant Wand | 5 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 21 |  |
+| [T5] Feeble Scales Bow | 5 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 61 | -5 | 0 | 40 | 0 |  |
+| [T5] Feeble Scales Crossbow | 5 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 95 | -5 | 0 | 64 | 0 |  |
+| [T5] Feeble Titanium Axe | 5 | mainhand | slash | 2.7 | Y | 0 | 72 | 0 | -5 | -10 | 74 | 0 | 0 |  |
+| [T5] Feeble Titanium Dagger | 5 | mainhand | stab | 2.1 |  | 47 | 0 | 0 | -5 | -10 | 32 | 0 | 0 |  |
+| [T5] Feeble Titanium Mace | 5 | mainhand | crush | 3.1 |  | 0 | 0 | 97 | -5 | -10 | 76 | 0 | 0 |  |
+| [T5] Fell Radiant Staff | 5 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 116 | 0 | 0 | 105 |  |
+| [T5] Fell Radiant Wand | 5 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 24 |  |
+| [T5] Fell Scales Bow | 5 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 71 | -5 | 0 | 47 | 0 |  |
+| [T5] Fell Scales Crossbow | 5 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 110 | -5 | 0 | 74 | 0 |  |
+| [T5] Fell Titanium Axe | 5 | mainhand | slash | 2.7 | Y | 0 | 83 | 0 | -5 | -10 | 86 | 0 | 0 |  |
+| [T5] Fell Titanium Dagger | 5 | mainhand | stab | 2.1 |  | 54 | 0 | 0 | -5 | -10 | 37 | 0 | 0 |  |
+| [T5] Fell Titanium Mace | 5 | mainhand | crush | 3.1 |  | 0 | 0 | 113 | -5 | -10 | 88 | 0 | 0 |  |
+| [T5] Radiant Staff | 5 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 96 | 0 | 0 | 87 |  |
+| [T5] Radiant Wand | 5 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 20 |  |
+| [T5] Savage Radiant Staff | 5 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 111 | 0 | 0 | 100 |  |
+| [T5] Savage Radiant Wand | 5 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 23 |  |
+| [T5] Savage Scales Bow | 5 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 68 | -5 | 0 | 45 | 0 |  |
+| [T5] Savage Scales Crossbow | 5 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 105 | -5 | 0 | 70 | 0 |  |
+| [T5] Savage Titanium Axe | 5 | mainhand | slash | 2.7 | Y | 0 | 79 | 0 | -5 | -10 | 82 | 0 | 0 |  |
+| [T5] Savage Titanium Dagger | 5 | mainhand | stab | 2.1 |  | 52 | 0 | 0 | -5 | -10 | 35 | 0 | 0 |  |
+| [T5] Savage Titanium Mace | 5 | mainhand | crush | 3.1 |  | 0 | 0 | 107 | -5 | -10 | 84 | 0 | 0 |  |
+| [T5] Scales Bow | 5 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 59 | -5 | 0 | 39 | 0 |  |
+| [T5] Scales Crossbow | 5 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 91 | -5 | 0 | 61 | 0 |  |
+| [T5] Titanium Axe | 5 | mainhand | slash | 2.7 | Y | 0 | 69 | 0 | -5 | -10 | 71 | 0 | 0 |  |
+| [T5] Titanium Dagger | 5 | mainhand | stab | 2.1 |  | 45 | 0 | 0 | -5 | -10 | 31 | 0 | 0 |  |
+| [T5] Titanium Mace | 5 | mainhand | crush | 3.1 |  | 0 | 0 | 93 | -5 | -10 | 73 | 0 | 0 |  |
+| [T5] Radiant Ward | 5 | offhand |  |  |  | 0 | 0 | 0 | -1 | 25 | 0 | 0 | 5 |  |
+| [T5] Scales Buckler | 5 | offhand |  |  |  | 0 | 0 | 0 | 16 | -2 | 0 | 6 | 0 |  |
+| [T5] Titanium Shield | 5 | offhand |  |  |  | 0 | 0 | 0 | -2 | -5 | 6 | 0 | 0 |  |
+| [T6] Blazing Missile | 6 | ammo |  |  |  | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 12 |  |
+| [T6] Dragonhide Arrow | 6 | ammo |  |  |  | 0 | 0 | 0 | 4 | 0 | 0 | 19 | 0 |  |
+| [T6] Platinum Whetstone | 6 | ammo |  |  |  | 28 | 28 | 28 | 0 | 0 | 14 | 0 | 0 |  |
+| [T6] Ancient Blazing Staff | 6 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 142 | 0 | 0 | 128 |  |
+| [T6] Ancient Blazing Wand | 6 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 29 |  |
+| [T6] Ancient Dragonhide Bow | 6 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 88 | -6 | 0 | 57 | 0 |  |
+| [T6] Ancient Dragonhide Crossbow | 6 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 135 | -6 | 0 | 90 | 0 |  |
+| [T6] Ancient Platinum Axe | 6 | mainhand | slash | 2.7 | Y | 0 | 102 | 0 | -6 | -12 | 105 | 0 | 0 |  |
+| [T6] Ancient Platinum Dagger | 6 | mainhand | stab | 2.1 |  | 66 | 0 | 0 | -6 | -12 | 45 | 0 | 0 |  |
+| [T6] Ancient Platinum Mace | 6 | mainhand | crush | 3.1 |  | 0 | 0 | 137 | -6 | -12 | 108 | 0 | 0 |  |
+| [T6] Blazing Staff | 6 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 112 | 0 | 0 | 101 |  |
+| [T6] Blazing Wand | 6 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 23 |  |
+| [T6] Dire Blazing Staff | 6 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 123 | 0 | 0 | 111 |  |
+| [T6] Dire Blazing Wand | 6 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 25 |  |
+| [T6] Dire Dragonhide Bow | 6 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 76 | -6 | 0 | 49 | 0 |  |
+| [T6] Dire Dragonhide Crossbow | 6 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 116 | -6 | 0 | 78 | 0 |  |
+| [T6] Dire Platinum Axe | 6 | mainhand | slash | 2.7 | Y | 0 | 88 | 0 | -6 | -12 | 91 | 0 | 0 |  |
+| [T6] Dire Platinum Dagger | 6 | mainhand | stab | 2.1 |  | 57 | 0 | 0 | -6 | -12 | 39 | 0 | 0 |  |
+| [T6] Dire Platinum Mace | 6 | mainhand | crush | 3.1 |  | 0 | 0 | 119 | -6 | -12 | 93 | 0 | 0 |  |
+| [T6] Dragonhide Bow | 6 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 69 | -6 | 0 | 45 | 0 |  |
+| [T6] Dragonhide Crossbow | 6 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 106 | -6 | 0 | 71 | 0 |  |
+| [T6] Feeble Blazing Staff | 6 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 117 | 0 | 0 | 106 |  |
+| [T6] Feeble Blazing Wand | 6 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 24 |  |
+| [T6] Feeble Dragonhide Bow | 6 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 72 | -6 | 0 | 47 | 0 |  |
+| [T6] Feeble Dragonhide Crossbow | 6 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 111 | -6 | 0 | 74 | 0 |  |
+| [T6] Feeble Platinum Axe | 6 | mainhand | slash | 2.7 | Y | 0 | 84 | 0 | -6 | -12 | 87 | 0 | 0 |  |
+| [T6] Feeble Platinum Dagger | 6 | mainhand | stab | 2.1 |  | 54 | 0 | 0 | -6 | -12 | 37 | 0 | 0 |  |
+| [T6] Feeble Platinum Mace | 6 | mainhand | crush | 3.1 |  | 0 | 0 | 113 | -6 | -12 | 89 | 0 | 0 |  |
+| [T6] Fell Blazing Staff | 6 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 136 | 0 | 0 | 122 |  |
+| [T6] Fell Blazing Wand | 6 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 27 |  |
+| [T6] Fell Dragonhide Bow | 6 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 83 | -6 | 0 | 54 | 0 |  |
+| [T6] Fell Dragonhide Crossbow | 6 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 128 | -6 | 0 | 86 | 0 |  |
+| [T6] Fell Platinum Axe | 6 | mainhand | slash | 2.7 | Y | 0 | 97 | 0 | -6 | -12 | 100 | 0 | 0 |  |
+| [T6] Fell Platinum Dagger | 6 | mainhand | stab | 2.1 |  | 63 | 0 | 0 | -6 | -12 | 43 | 0 | 0 |  |
+| [T6] Fell Platinum Mace | 6 | mainhand | crush | 3.1 |  | 0 | 0 | 131 | -6 | -12 | 103 | 0 | 0 |  |
+| [T6] Platinum Axe | 6 | mainhand | slash | 2.7 | Y | 0 | 80 | 0 | -6 | -12 | 83 | 0 | 0 |  |
+| [T6] Platinum Dagger | 6 | mainhand | stab | 2.1 |  | 52 | 0 | 0 | -6 | -12 | 36 | 0 | 0 |  |
+| [T6] Platinum Mace | 6 | mainhand | crush | 3.1 |  | 0 | 0 | 108 | -6 | -12 | 85 | 0 | 0 |  |
+| [T6] Savage Blazing Staff | 6 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -3 | 129 | 0 | 0 | 116 |  |
+| [T6] Savage Blazing Wand | 6 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -3 | 0 | 0 | 0 | 26 |  |
+| [T6] Savage Dragonhide Bow | 6 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 79 | -6 | 0 | 52 | 0 |  |
+| [T6] Savage Dragonhide Crossbow | 6 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 122 | -6 | 0 | 82 | 0 |  |
+| [T6] Savage Platinum Axe | 6 | mainhand | slash | 2.7 | Y | 0 | 92 | 0 | -6 | -12 | 96 | 0 | 0 |  |
+| [T6] Savage Platinum Dagger | 6 | mainhand | stab | 2.1 |  | 60 | 0 | 0 | -6 | -12 | 41 | 0 | 0 |  |
+| [T6] Savage Platinum Mace | 6 | mainhand | crush | 3.1 |  | 0 | 0 | 125 | -6 | -12 | 98 | 0 | 0 |  |
+| [T6] Blazing Ward | 6 | offhand |  |  |  | 0 | 0 | 0 | -1 | 29 | 0 | 0 | 6 |  |
+| [T6] Dragonhide Buckler | 6 | offhand |  |  |  | 0 | 0 | 0 | 19 | -3 | 0 | 7 | 0 |  |
+| [T6] Platinum Shield | 6 | offhand |  |  |  | 0 | 0 | 0 | -3 | -6 | 7 | 0 | 0 |  |
+| [T7] Chitin Arrow | 7 | ammo |  |  |  | 0 | 0 | 0 | 5 | 0 | 0 | 22 | 0 |  |
+| [T7] Iridium Whetstone | 7 | ammo |  |  |  | 32 | 32 | 32 | 0 | 0 | 16 | 0 | 0 |  |
+| [T7] Prismatic Missile | 7 | ammo |  |  |  | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 14 |  |
+| [T7] Ancient Chitin Bow | 7 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 100 | -7 | 0 | 66 | 0 |  |
+| [T7] Ancient Chitin Crossbow | 7 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 154 | -7 | 0 | 103 | 0 |  |
+| [T7] Ancient Iridium Axe | 7 | mainhand | slash | 2.7 | Y | 0 | 117 | 0 | -7 | -14 | 121 | 0 | 0 |  |
+| [T7] Ancient Iridium Dagger | 7 | mainhand | stab | 2.1 |  | 76 | 0 | 0 | -7 | -14 | 52 | 0 | 0 |  |
+| [T7] Ancient Iridium Mace | 7 | mainhand | crush | 3.1 |  | 0 | 0 | 158 | -7 | -14 | 123 | 0 | 0 |  |
+| [T7] Ancient Prismatic Staff | 7 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 163 | 0 | 0 | 148 |  |
+| [T7] Ancient Prismatic Wand | 7 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 33 |  |
+| [T7] Chitin Bow | 7 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 79 | -7 | 0 | 52 | 0 |  |
+| [T7] Chitin Crossbow | 7 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 121 | -7 | 0 | 81 | 0 |  |
+| [T7] Dire Chitin Bow | 7 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 87 | -7 | 0 | 57 | 0 |  |
+| [T7] Dire Chitin Crossbow | 7 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 133 | -7 | 0 | 89 | 0 |  |
+| [T7] Dire Iridium Axe | 7 | mainhand | slash | 2.7 | Y | 0 | 101 | 0 | -7 | -14 | 104 | 0 | 0 |  |
+| [T7] Dire Iridium Dagger | 7 | mainhand | stab | 2.1 |  | 66 | 0 | 0 | -7 | -14 | 45 | 0 | 0 |  |
+| [T7] Dire Iridium Mace | 7 | mainhand | crush | 3.1 |  | 0 | 0 | 136 | -7 | -14 | 106 | 0 | 0 |  |
+| [T7] Dire Prismatic Staff | 7 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 141 | 0 | 0 | 127 |  |
+| [T7] Dire Prismatic Wand | 7 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 28 |  |
+| [T7] Feeble Chitin Bow | 7 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 82 | -7 | 0 | 54 | 0 |  |
+| [T7] Feeble Chitin Crossbow | 7 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 127 | -7 | 0 | 85 | 0 |  |
+| [T7] Feeble Iridium Axe | 7 | mainhand | slash | 2.7 | Y | 0 | 96 | 0 | -7 | -14 | 99 | 0 | 0 |  |
+| [T7] Feeble Iridium Dagger | 7 | mainhand | stab | 2.1 |  | 63 | 0 | 0 | -7 | -14 | 43 | 0 | 0 |  |
+| [T7] Feeble Iridium Mace | 7 | mainhand | crush | 3.1 |  | 0 | 0 | 130 | -7 | -14 | 101 | 0 | 0 |  |
+| [T7] Feeble Prismatic Staff | 7 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 134 | 0 | 0 | 121 |  |
+| [T7] Feeble Prismatic Wand | 7 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 27 |  |
+| [T7] Fell Chitin Bow | 7 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 96 | -7 | 0 | 63 | 0 |  |
+| [T7] Fell Chitin Crossbow | 7 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 147 | -7 | 0 | 98 | 0 |  |
+| [T7] Fell Iridium Axe | 7 | mainhand | slash | 2.7 | Y | 0 | 111 | 0 | -7 | -14 | 115 | 0 | 0 |  |
+| [T7] Fell Iridium Dagger | 7 | mainhand | stab | 2.1 |  | 72 | 0 | 0 | -7 | -14 | 49 | 0 | 0 |  |
+| [T7] Fell Iridium Mace | 7 | mainhand | crush | 3.1 |  | 0 | 0 | 150 | -7 | -14 | 117 | 0 | 0 |  |
+| [T7] Fell Prismatic Staff | 7 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 155 | 0 | 0 | 140 |  |
+| [T7] Fell Prismatic Wand | 7 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 31 |  |
+| [T7] Iridium Axe | 7 | mainhand | slash | 2.7 | Y | 0 | 92 | 0 | -7 | -14 | 95 | 0 | 0 |  |
+| [T7] Iridium Dagger | 7 | mainhand | stab | 2.1 |  | 60 | 0 | 0 | -7 | -14 | 41 | 0 | 0 |  |
+| [T7] Iridium Mace | 7 | mainhand | crush | 3.1 |  | 0 | 0 | 124 | -7 | -14 | 97 | 0 | 0 |  |
+| [T7] Prismatic Staff | 7 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 128 | 0 | 0 | 116 |  |
+| [T7] Prismatic Wand | 7 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 26 |  |
+| [T7] Savage Chitin Bow | 7 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 91 | -7 | 0 | 60 | 0 |  |
+| [T7] Savage Chitin Crossbow | 7 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 140 | -7 | 0 | 93 | 0 |  |
+| [T7] Savage Iridium Axe | 7 | mainhand | slash | 2.7 | Y | 0 | 106 | 0 | -7 | -14 | 109 | 0 | 0 |  |
+| [T7] Savage Iridium Dagger | 7 | mainhand | stab | 2.1 |  | 69 | 0 | 0 | -7 | -14 | 47 | 0 | 0 |  |
+| [T7] Savage Iridium Mace | 7 | mainhand | crush | 3.1 |  | 0 | 0 | 143 | -7 | -14 | 112 | 0 | 0 |  |
+| [T7] Savage Prismatic Staff | 7 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 148 | 0 | 0 | 134 |  |
+| [T7] Savage Prismatic Wand | 7 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 30 |  |
+| [T7] Chitin Buckler | 7 | offhand |  |  |  | 0 | 0 | 0 | 21 | -3 | 0 | 8 | 0 |  |
+| [T7] Iridium Shield | 7 | offhand |  |  |  | 0 | 0 | 0 | -3 | -7 | 8 | 0 | 0 |  |
+| [T7] Prismatic Ward | 7 | offhand |  |  |  | 0 | 0 | 0 | -1 | 34 | 0 | 0 | 7 |  |
+| [T8] Astral Missile | 8 | ammo |  |  |  | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 16 |  |
+| [T8] Moonweave Arrow | 8 | ammo |  |  |  | 0 | 0 | 0 | 5 | 0 | 0 | 25 | 0 |  |
+| [T8] Tungsten Whetstone | 8 | ammo |  |  |  | 36 | 36 | 36 | 0 | 0 | 18 | 0 | 0 |  |
+| [T8] Ancient Astral Staff | 8 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 183 | 0 | 0 | 165 |  |
+| [T8] Ancient Astral Wand | 8 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 38 |  |
+| [T8] Ancient Moonweave Bow | 8 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 113 | -7 | 0 | 74 | 0 |  |
+| [T8] Ancient Moonweave Crossbow | 8 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 173 | -7 | 0 | 116 | 0 |  |
+| [T8] Ancient Tungsten Axe | 8 | mainhand | slash | 2.7 | Y | 0 | 131 | 0 | -7 | -16 | 136 | 0 | 0 |  |
+| [T8] Ancient Tungsten Dagger | 8 | mainhand | stab | 2.1 |  | 85 | 0 | 0 | -7 | -16 | 58 | 0 | 0 |  |
+| [T8] Ancient Tungsten Mace | 8 | mainhand | crush | 3.1 |  | 0 | 0 | 177 | -7 | -16 | 139 | 0 | 0 |  |
+| [T8] Astral Staff | 8 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 144 | 0 | 0 | 130 |  |
+| [T8] Astral Wand | 8 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 30 |  |
+| [T8] Dire Astral Staff | 8 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 158 | 0 | 0 | 143 |  |
+| [T8] Dire Astral Wand | 8 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 33 |  |
+| [T8] Dire Moonweave Bow | 8 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 98 | -7 | 0 | 63 | 0 |  |
+| [T8] Dire Moonweave Crossbow | 8 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 149 | -7 | 0 | 100 | 0 |  |
+| [T8] Dire Tungsten Axe | 8 | mainhand | slash | 2.7 | Y | 0 | 113 | 0 | -7 | -16 | 117 | 0 | 0 |  |
+| [T8] Dire Tungsten Dagger | 8 | mainhand | stab | 2.1 |  | 73 | 0 | 0 | -7 | -16 | 50 | 0 | 0 |  |
+| [T8] Dire Tungsten Mace | 8 | mainhand | crush | 3.1 |  | 0 | 0 | 153 | -7 | -16 | 120 | 0 | 0 |  |
+| [T8] Feeble Astral Staff | 8 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 151 | 0 | 0 | 136 |  |
+| [T8] Feeble Astral Wand | 8 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 31 |  |
+| [T8] Feeble Moonweave Bow | 8 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 93 | -7 | 0 | 60 | 0 |  |
+| [T8] Feeble Moonweave Crossbow | 8 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 142 | -7 | 0 | 95 | 0 |  |
+| [T8] Feeble Tungsten Axe | 8 | mainhand | slash | 2.7 | Y | 0 | 108 | 0 | -7 | -16 | 112 | 0 | 0 |  |
+| [T8] Feeble Tungsten Dagger | 8 | mainhand | stab | 2.1 |  | 70 | 0 | 0 | -7 | -16 | 48 | 0 | 0 |  |
+| [T8] Feeble Tungsten Mace | 8 | mainhand | crush | 3.1 |  | 0 | 0 | 145 | -7 | -16 | 114 | 0 | 0 |  |
+| [T8] Fell Astral Staff | 8 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 175 | 0 | 0 | 158 |  |
+| [T8] Fell Astral Wand | 8 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 36 |  |
+| [T8] Fell Moonweave Bow | 8 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 108 | -7 | 0 | 70 | 0 |  |
+| [T8] Fell Moonweave Crossbow | 8 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 165 | -7 | 0 | 110 | 0 |  |
+| [T8] Fell Tungsten Axe | 8 | mainhand | slash | 2.7 | Y | 0 | 125 | 0 | -7 | -16 | 130 | 0 | 0 |  |
+| [T8] Fell Tungsten Dagger | 8 | mainhand | stab | 2.1 |  | 81 | 0 | 0 | -7 | -16 | 55 | 0 | 0 |  |
+| [T8] Fell Tungsten Mace | 8 | mainhand | crush | 3.1 |  | 0 | 0 | 168 | -7 | -16 | 132 | 0 | 0 |  |
+| [T8] Moonweave Bow | 8 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 89 | -7 | 0 | 58 | 0 |  |
+| [T8] Moonweave Crossbow | 8 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 136 | -7 | 0 | 91 | 0 |  |
+| [T8] Savage Astral Staff | 8 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -4 | 166 | 0 | 0 | 150 |  |
+| [T8] Savage Astral Wand | 8 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -4 | 0 | 0 | 0 | 34 |  |
+| [T8] Savage Moonweave Bow | 8 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 103 | -7 | 0 | 67 | 0 |  |
+| [T8] Savage Moonweave Crossbow | 8 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 157 | -7 | 0 | 105 | 0 |  |
+| [T8] Savage Tungsten Axe | 8 | mainhand | slash | 2.7 | Y | 0 | 119 | 0 | -7 | -16 | 123 | 0 | 0 |  |
+| [T8] Savage Tungsten Dagger | 8 | mainhand | stab | 2.1 |  | 77 | 0 | 0 | -7 | -16 | 53 | 0 | 0 |  |
+| [T8] Savage Tungsten Mace | 8 | mainhand | crush | 3.1 |  | 0 | 0 | 160 | -7 | -16 | 126 | 0 | 0 |  |
+| [T8] Tungsten Axe | 8 | mainhand | slash | 2.7 | Y | 0 | 103 | 0 | -7 | -16 | 107 | 0 | 0 |  |
+| [T8] Tungsten Dagger | 8 | mainhand | stab | 2.1 |  | 67 | 0 | 0 | -7 | -16 | 46 | 0 | 0 |  |
+| [T8] Tungsten Mace | 8 | mainhand | crush | 3.1 |  | 0 | 0 | 139 | -7 | -16 | 109 | 0 | 0 |  |
+| [T8] Astral Ward | 8 | offhand |  |  |  | 0 | 0 | 0 | -1 | 38 | 0 | 0 | 8 |  |
+| [T8] Moonweave Buckler | 8 | offhand |  |  |  | 0 | 0 | 0 | 24 | -4 | 0 | 9 | 0 |  |
+| [T8] Tungsten Shield | 8 | offhand |  |  |  | 0 | 0 | 0 | -4 | -8 | 9 | 0 | 0 |  |
+| [T9] Celestial Missile | 9 | ammo |  |  |  | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 18 |  |
+| [T9] Obsidian Whetstone | 9 | ammo |  |  |  | 40 | 40 | 40 | 0 | 0 | 20 | 0 | 0 |  |
+| [T9] Starspun Arrow | 9 | ammo |  |  |  | 0 | 0 | 0 | 6 | 0 | 0 | 28 | 0 |  |
+| [T9] Ancient Celestial Staff | 9 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 204 | 0 | 0 | 185 |  |
+| [T9] Ancient Celestial Wand | 9 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 42 |  |
+| [T9] Ancient Obsidian Axe | 9 | mainhand | slash | 2.7 | Y | 0 | 146 | 0 | -8 | -17 | 151 | 0 | 0 |  |
+| [T9] Ancient Obsidian Dagger | 9 | mainhand | stab | 2.1 |  | 95 | 0 | 0 | -8 | -17 | 65 | 0 | 0 |  |
+| [T9] Ancient Obsidian Mace | 9 | mainhand | crush | 3.1 |  | 0 | 0 | 197 | -8 | -17 | 154 | 0 | 0 |  |
+| [T9] Ancient Starspun Bow | 9 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 126 | -8 | 0 | 82 | 0 |  |
+| [T9] Ancient Starspun Crossbow | 9 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 192 | -8 | 0 | 128 | 0 |  |
+| [T9] Celestial Staff | 9 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 160 | 0 | 0 | 145 |  |
+| [T9] Celestial Wand | 9 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 33 |  |
+| [T9] Dire Celestial Staff | 9 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 176 | 0 | 0 | 159 |  |
+| [T9] Dire Celestial Wand | 9 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 36 |  |
+| [T9] Dire Obsidian Axe | 9 | mainhand | slash | 2.7 | Y | 0 | 126 | 0 | -8 | -17 | 131 | 0 | 0 |  |
+| [T9] Dire Obsidian Dagger | 9 | mainhand | stab | 2.1 |  | 82 | 0 | 0 | -8 | -17 | 56 | 0 | 0 |  |
+| [T9] Dire Obsidian Mace | 9 | mainhand | crush | 3.1 |  | 0 | 0 | 170 | -8 | -17 | 133 | 0 | 0 |  |
+| [T9] Dire Starspun Bow | 9 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 109 | -8 | 0 | 71 | 0 |  |
+| [T9] Dire Starspun Crossbow | 9 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 166 | -8 | 0 | 111 | 0 |  |
+| [T9] Feeble Celestial Staff | 9 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 168 | 0 | 0 | 152 |  |
+| [T9] Feeble Celestial Wand | 9 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 34 |  |
+| [T9] Feeble Obsidian Axe | 9 | mainhand | slash | 2.7 | Y | 0 | 120 | 0 | -8 | -17 | 124 | 0 | 0 |  |
+| [T9] Feeble Obsidian Dagger | 9 | mainhand | stab | 2.1 |  | 78 | 0 | 0 | -8 | -17 | 53 | 0 | 0 |  |
+| [T9] Feeble Obsidian Mace | 9 | mainhand | crush | 3.1 |  | 0 | 0 | 162 | -8 | -17 | 127 | 0 | 0 |  |
+| [T9] Feeble Starspun Bow | 9 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 103 | -8 | 0 | 68 | 0 |  |
+| [T9] Feeble Starspun Crossbow | 9 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 158 | -8 | 0 | 106 | 0 |  |
+| [T9] Fell Celestial Staff | 9 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 194 | 0 | 0 | 176 |  |
+| [T9] Fell Celestial Wand | 9 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 40 |  |
+| [T9] Fell Obsidian Axe | 9 | mainhand | slash | 2.7 | Y | 0 | 139 | 0 | -8 | -17 | 144 | 0 | 0 |  |
+| [T9] Fell Obsidian Dagger | 9 | mainhand | stab | 2.1 |  | 91 | 0 | 0 | -8 | -17 | 61 | 0 | 0 |  |
+| [T9] Fell Obsidian Mace | 9 | mainhand | crush | 3.1 |  | 0 | 0 | 188 | -8 | -17 | 147 | 0 | 0 |  |
+| [T9] Fell Starspun Bow | 9 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 120 | -8 | 0 | 79 | 0 |  |
+| [T9] Fell Starspun Crossbow | 9 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 183 | -8 | 0 | 122 | 0 |  |
+| [T9] Obsidian Axe | 9 | mainhand | slash | 2.7 | Y | 0 | 115 | 0 | -8 | -17 | 119 | 0 | 0 |  |
+| [T9] Obsidian Dagger | 9 | mainhand | stab | 2.1 |  | 75 | 0 | 0 | -8 | -17 | 51 | 0 | 0 |  |
+| [T9] Obsidian Mace | 9 | mainhand | crush | 3.1 |  | 0 | 0 | 155 | -8 | -17 | 121 | 0 | 0 |  |
+| [T9] Savage Celestial Staff | 9 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 185 | 0 | 0 | 167 |  |
+| [T9] Savage Celestial Wand | 9 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 38 |  |
+| [T9] Savage Obsidian Axe | 9 | mainhand | slash | 2.7 | Y | 0 | 133 | 0 | -8 | -17 | 137 | 0 | 0 |  |
+| [T9] Savage Obsidian Dagger | 9 | mainhand | stab | 2.1 |  | 86 | 0 | 0 | -8 | -17 | 59 | 0 | 0 |  |
+| [T9] Savage Obsidian Mace | 9 | mainhand | crush | 3.1 |  | 0 | 0 | 179 | -8 | -17 | 140 | 0 | 0 |  |
+| [T9] Savage Starspun Bow | 9 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 114 | -8 | 0 | 75 | 0 |  |
+| [T9] Savage Starspun Crossbow | 9 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 174 | -8 | 0 | 116 | 0 |  |
+| [T9] Starspun Bow | 9 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 99 | -8 | 0 | 65 | 0 |  |
+| [T9] Starspun Crossbow | 9 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 151 | -8 | 0 | 101 | 0 |  |
+| [T9] Celestial Ward | 9 | offhand |  |  |  | 0 | 0 | 0 | -1 | 42 | 0 | 0 | 9 |  |
+| [T9] Obsidian Shield | 9 | offhand |  |  |  | 0 | 0 | 0 | -4 | -9 | 10 | 0 | 0 |  |
+| [T9] Starspun Buckler | 9 | offhand |  |  |  | 0 | 0 | 0 | 27 | -4 | 0 | 10 | 0 |  |
+| [T10] Divine Missile | 10 | ammo |  |  |  | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 20 |  |
+| [T10] Starfallen Whetstone | 10 | ammo |  |  |  | 48 | 48 | 48 | 0 | 0 | 24 | 0 | 0 |  |
+| [T10] Voidcloth Arrow | 10 | ammo |  |  |  | 0 | 0 | 0 | 7 | 0 | 0 | 31 | 0 |  |
+| [T10] Ancient Divine Staff | 10 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 224 | 0 | 0 | 204 |  |
+| [T10] Ancient Divine Wand | 10 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 47 |  |
+| [T10] Ancient Starfallen Axe | 10 | mainhand | slash | 2.7 | Y | 0 | 162 | 0 | -9 | -19 | 167 | 0 | 0 |  |
+| [T10] Ancient Starfallen Dagger | 10 | mainhand | stab | 2.1 |  | 105 | 0 | 0 | -9 | -19 | 72 | 0 | 0 |  |
+| [T10] Ancient Starfallen Mace | 10 | mainhand | crush | 3.1 |  | 0 | 0 | 218 | -9 | -19 | 171 | 0 | 0 |  |
+| [T10] Ancient Voidcloth Bow | 10 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 139 | -9 | 0 | 91 | 0 |  |
+| [T10] Ancient Voidcloth Crossbow | 10 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 213 | -9 | 0 | 142 | 0 |  |
+| [T10] Dire Divine Staff | 10 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 194 | 0 | 0 | 176 |  |
+| [T10] Dire Divine Wand | 10 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 40 |  |
+| [T10] Dire Starfallen Axe | 10 | mainhand | slash | 2.7 | Y | 0 | 140 | 0 | -9 | -19 | 144 | 0 | 0 |  |
+| [T10] Dire Starfallen Dagger | 10 | mainhand | stab | 2.1 |  | 91 | 0 | 0 | -9 | -19 | 62 | 0 | 0 |  |
+| [T10] Dire Starfallen Mace | 10 | mainhand | crush | 3.1 |  | 0 | 0 | 188 | -9 | -19 | 147 | 0 | 0 |  |
+| [T10] Dire Voidcloth Bow | 10 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 120 | -9 | 0 | 79 | 0 |  |
+| [T10] Dire Voidcloth Crossbow | 10 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 184 | -9 | 0 | 123 | 0 |  |
+| [T10] Divine Staff | 10 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 176 | 0 | 0 | 160 |  |
+| [T10] Divine Wand | 10 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 37 |  |
+| [T10] Feeble Divine Staff | 10 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 184 | 0 | 0 | 168 |  |
+| [T10] Feeble Divine Wand | 10 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 38 |  |
+| [T10] Feeble Starfallen Axe | 10 | mainhand | slash | 2.7 | Y | 0 | 133 | 0 | -9 | -19 | 137 | 0 | 0 |  |
+| [T10] Feeble Starfallen Dagger | 10 | mainhand | stab | 2.1 |  | 87 | 0 | 0 | -9 | -19 | 59 | 0 | 0 |  |
+| [T10] Feeble Starfallen Mace | 10 | mainhand | crush | 3.1 |  | 0 | 0 | 179 | -9 | -19 | 140 | 0 | 0 |  |
+| [T10] Feeble Voidcloth Bow | 10 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 114 | -9 | 0 | 75 | 0 |  |
+| [T10] Feeble Voidcloth Crossbow | 10 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 175 | -9 | 0 | 117 | 0 |  |
+| [T10] Fell Divine Staff | 10 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 213 | 0 | 0 | 194 |  |
+| [T10] Fell Divine Wand | 10 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 44 |  |
+| [T10] Fell Starfallen Axe | 10 | mainhand | slash | 2.7 | Y | 0 | 154 | 0 | -9 | -19 | 159 | 0 | 0 |  |
+| [T10] Fell Starfallen Dagger | 10 | mainhand | stab | 2.1 |  | 100 | 0 | 0 | -9 | -19 | 69 | 0 | 0 |  |
+| [T10] Fell Starfallen Mace | 10 | mainhand | crush | 3.1 |  | 0 | 0 | 207 | -9 | -19 | 162 | 0 | 0 |  |
+| [T10] Fell Voidcloth Bow | 10 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 132 | -9 | 0 | 87 | 0 |  |
+| [T10] Fell Voidcloth Crossbow | 10 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 202 | -9 | 0 | 136 | 0 |  |
+| [T10] Savage Divine Staff | 10 | mainhand | magic | 3.3 | Y | 0 | 0 | 0 | -5 | 203 | 0 | 0 | 185 |  |
+| [T10] Savage Divine Wand | 10 | mainhand | wand | 1.8 |  | 0 | 0 | 0 | -5 | 0 | 0 | 0 | 42 |  |
+| [T10] Savage Starfallen Axe | 10 | mainhand | slash | 2.7 | Y | 0 | 147 | 0 | -9 | -19 | 151 | 0 | 0 |  |
+| [T10] Savage Starfallen Dagger | 10 | mainhand | stab | 2.1 |  | 96 | 0 | 0 | -9 | -19 | 65 | 0 | 0 |  |
+| [T10] Savage Starfallen Mace | 10 | mainhand | crush | 3.1 |  | 0 | 0 | 197 | -9 | -19 | 155 | 0 | 0 |  |
+| [T10] Savage Voidcloth Bow | 10 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 126 | -9 | 0 | 83 | 0 |  |
+| [T10] Savage Voidcloth Crossbow | 10 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 193 | -9 | 0 | 129 | 0 |  |
+| [T10] Starfallen Axe | 10 | mainhand | slash | 2.7 | Y | 0 | 127 | 0 | -9 | -19 | 131 | 0 | 0 |  |
+| [T10] Starfallen Dagger | 10 | mainhand | stab | 2.1 |  | 83 | 0 | 0 | -9 | -19 | 57 | 0 | 0 |  |
+| [T10] Starfallen Mace | 10 | mainhand | crush | 3.1 |  | 0 | 0 | 171 | -9 | -19 | 134 | 0 | 0 |  |
+| [T10] Voidcloth Bow | 10 | mainhand | range | 2.2 | Y | 0 | 0 | 0 | 109 | -9 | 0 | 72 | 0 |  |
+| [T10] Voidcloth Crossbow | 10 | mainhand | crossbow | 3 |  | 0 | 0 | 0 | 167 | -9 | 0 | 112 | 0 |  |
+| [T10] Divine Ward | 10 | offhand |  |  |  | 0 | 0 | 0 | -1 | 47 | 0 | 0 | 10 |  |
+| [T10] Starfallen Shield | 10 | offhand |  |  |  | 0 | 0 | 0 | -4 | -9 | 12 | 0 | 0 |  |
+| [T10] Voidcloth Buckler | 10 | offhand |  |  |  | 0 | 0 | 0 | 30 | -4 | 0 | 12 | 0 |  |
+
+### Equipment — Armor & Accessories
+
+372 items.
+
+| Name | Tier | Slot | Stab Def | Slash Def | Crush Def | Range Def | Magic Def | Dodge | Vampiric | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [T0] Copper Belt | 0 | belt | 1 | 1 | 0 | 1 | 0 | 0 | 0 |  |
+| [T0] Dim Sash | 0 | belt | 0 | 0 | 0 | 0 | 1 | 0 | 0 |  |
+| [T0] Leather Belt | 0 | belt | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T0] Wayfarer's Wrap | 0 | belt | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T0] Copper Platebody | 0 | body | 5 | 5 | 4 | 5 | 0 | 0 | 0 |  |
+| [T0] Dim Robe Top | 0 | body | 2 | 1 | 4 | 0 | 5 | 0 | 0 |  |
+| [T0] Leather Body | 0 | body | 2 | 3 | 3 | 3 | 4 | 0 | 0 |  |
+| [T1] Crush Cape | 0 | cape | 20 | 20 | 20 | 20 | 20 | 6 | 0 |  |
+| [T1] Magic Cape | 0 | cape | 6 | 6 | 6 | 6 | 6 | 6 | 0 |  |
+| [T1] Range Cape | 0 | cape | 14 | 14 | 14 | 14 | 14 | 6 | 0 |  |
+| [T1] Slash Cape | 0 | cape | 20 | 20 | 20 | 20 | 20 | 6 | 0 |  |
+| [T1] Stab Cape | 0 | cape | 20 | 20 | 20 | 20 | 20 | 6 | 0 |  |
+| [T1] Travel Cloak | 0 | cape | 4 | 4 | 4 | 4 | 4 | 4 | 0 |  |
+| [T0] Copper Gloves | 0 | hands | 1 | 1 | 1 | 1 | 0 | 0 | 0 |  |
+| [T0] Dim Gauntlets | 0 | hands | 0 | 0 | 1 | 0 | 1 | 0 | 0 |  |
+| [T0] Leather Vambraces | 0 | hands | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T0] Thief's Gauntlets | 0 | hands | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T0] Copper Helmet | 0 | head | 2 | 2 | 2 | 2 | 0 | 0 | 0 |  |
+| [T0] Dim Hat | 0 | head | 1 | 1 | 1 | 0 | 2 | 0 | 0 |  |
+| [T0] Leather Coif | 0 | head | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T0] Copper Platelegs | 0 | legs | 3 | 3 | 3 | 3 | 0 | 0 | 0 |  |
+| [T0] Dim Robe Bottom | 0 | legs | 1 | 1 | 3 | 0 | 4 | 0 | 0 |  |
+| [T0] Leather Chaps | 0 | legs | 1 | 2 | 2 | 2 | 3 | 0 | 0 |  |
+| [T1] Crush Amulet | 0 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T1] Magic Amulet | 0 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T1] Range Amulet | 0 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T1] Slash Amulet | 0 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T1] Stab Amulet | 0 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T1] Vampiric Amulet | 0 | neck | 10 | 10 | 10 | 10 | 10 | 0 | 0.05 |  |
+| [T1] Magic Mainhand Ring | 0 | ring1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T1] Melee Mainhand Ring | 0 | ring1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T1] Range Mainhand Ring | 0 | ring1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T1] Magic Offhand Ring | 0 | ring2 | 10 | 10 | 10 | 10 | 10 | 4 | 0 |  |
+| [T1] Melee Offhand Ring | 0 | ring2 | 10 | 10 | 10 | 10 | 10 | 4 | 0 |  |
+| [T1] Range Offhand Ring | 0 | ring2 | 10 | 10 | 10 | 10 | 10 | 4 | 0 |  |
+| [T1] Ambush | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Arc | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Bloodscent | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Bulwark | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Cleave | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Double Shot | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Dual Wield | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Execute | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Momentum | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Nova | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Piercing Shot | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Pinning Bolt | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Soul Siphon | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Steady Aim | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Sunder | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Sure Strike | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Taunt | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] The Extender | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] The Reducer | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Vengeance | 0 | special | 1 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Faint Sash | 1 | belt | 1 | 1 | 1 | 0 | 2 | 0 | 0 |  |
+| [T1] Linen Belt | 1 | belt | 0 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Tin Belt | 1 | belt | 2 | 2 | 1 | 2 | 0 | 0 | 0 |  |
+| [T1] Wayfarer's Wrap | 1 | belt | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T1] Faint Robe Top | 1 | body | 4 | 3 | 8 | 1 | 10 | 0 | 0 |  |
+| [T1] Linen Body | 1 | body | 5 | 6 | 7 | 7 | 8 | 0 | 0 |  |
+| [T1] Tin Platebody | 1 | body | 10 | 10 | 9 | 10 | 0 | 0 | 0 |  |
+| [T2] Crush Cape | 1 | cape | 40 | 40 | 40 | 40 | 40 | 12 | 0 |  |
+| [T2] Magic Cape | 1 | cape | 14 | 14 | 14 | 14 | 14 | 12 | 0 |  |
+| [T2] Range Cape | 1 | cape | 28 | 28 | 28 | 28 | 28 | 12 | 0 |  |
+| [T2] Slash Cape | 1 | cape | 40 | 40 | 40 | 40 | 40 | 12 | 0 |  |
+| [T2] Stab Cape | 1 | cape | 40 | 40 | 40 | 40 | 40 | 12 | 0 |  |
+| [T2] Travel Cloak | 1 | cape | 6 | 6 | 6 | 6 | 6 | 6 | 0 |  |
+| [T1] Faint Gauntlets | 1 | hands | 1 | 1 | 2 | 0 | 2 | 0 | 0 |  |
+| [T1] Linen Vambraces | 1 | hands | 0 | 1 | 1 | 1 | 1 | 0 | 0 |  |
+| [T1] Thief's Gauntlets | 1 | hands | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T1] Tin Gloves | 1 | hands | 2 | 2 | 2 | 2 | 0 | 0 | 0 |  |
+| [T1] Faint Hat | 1 | head | 2 | 2 | 3 | 0 | 4 | 0 | 0 |  |
+| [T1] Linen Coif | 1 | head | 2 | 2 | 3 | 3 | 3 | 0 | 0 |  |
+| [T1] Tin Helmet | 1 | head | 4 | 4 | 4 | 4 | 0 | 0 | 0 |  |
+| [T1] Faint Robe Bottom | 1 | legs | 2 | 2 | 6 | 1 | 8 | 0 | 0 |  |
+| [T1] Linen Chaps | 1 | legs | 3 | 4 | 5 | 5 | 6 | 0 | 0 |  |
+| [T1] Tin Platelegs | 1 | legs | 7 | 7 | 6 | 7 | 0 | 0 | 0 |  |
+| [T2] Crush Amulet | 1 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T2] Magic Amulet | 1 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T2] Range Amulet | 1 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T2] Slash Amulet | 1 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T2] Stab Amulet | 1 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T2] Vampiric Amulet | 1 | neck | 20 | 20 | 20 | 20 | 20 | 0 | 0.1 |  |
+| [T2] Magic Mainhand Ring | 1 | ring1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T2] Melee Mainhand Ring | 1 | ring1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T2] Range Mainhand Ring | 1 | ring1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T2] Magic Offhand Ring | 1 | ring2 | 20 | 20 | 20 | 20 | 20 | 8 | 0 |  |
+| [T2] Melee Offhand Ring | 1 | ring2 | 20 | 20 | 20 | 20 | 20 | 8 | 0 |  |
+| [T2] Range Offhand Ring | 1 | ring2 | 20 | 20 | 20 | 20 | 20 | 8 | 0 |  |
+| [T2] Ambush | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Arc | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Bloodscent | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Bulwark | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Cleave | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Double Shot | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Dual Wield | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Execute | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Momentum | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Nova | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Piercing Shot | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Pinning Bolt | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Soul Siphon | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Steady Aim | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Sunder | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Sure Strike | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Taunt | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] The Extender | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] The Reducer | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Vengeance | 1 | special | 2 | 2 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Iron Belt | 2 | belt | 3 | 3 | 2 | 3 | 0 | 0 | 0 |  |
+| [T2] Pale Sash | 2 | belt | 1 | 1 | 1 | 0 | 3 | 0 | 0 |  |
+| [T2] Silk Belt | 2 | belt | 1 | 1 | 1 | 1 | 2 | 0 | 0 |  |
+| [T2] Wayfarer's Wrap | 2 | belt | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T2] Iron Platebody | 2 | body | 16 | 16 | 14 | 16 | -1 | 0 | 0 |  |
+| [T2] Pale Robe Top | 2 | body | 7 | 5 | 12 | 1 | 16 | 0 | 0 |  |
+| [T2] Silk Body | 2 | body | 7 | 9 | 11 | 11 | 13 | 0 | 0 |  |
+| [T3] Crush Cape | 2 | cape | 60 | 60 | 60 | 60 | 60 | 20 | 0 |  |
+| [T3] Magic Cape | 2 | cape | 20 | 20 | 20 | 20 | 20 | 20 | 0 |  |
+| [T3] Range Cape | 2 | cape | 40 | 40 | 40 | 40 | 40 | 20 | 0 |  |
+| [T3] Slash Cape | 2 | cape | 60 | 60 | 60 | 60 | 60 | 20 | 0 |  |
+| [T3] Stab Cape | 2 | cape | 60 | 60 | 60 | 60 | 60 | 20 | 0 |  |
+| [T3] Travel Cloak | 2 | cape | 8 | 8 | 8 | 8 | 8 | 8 | 0 |  |
+| [T2] Iron Gloves | 2 | hands | 3 | 3 | 3 | 3 | 0 | 0 | 0 |  |
+| [T2] Pale Gauntlets | 2 | hands | 1 | 1 | 3 | 0 | 3 | 0 | 0 |  |
+| [T2] Silk Vambraces | 2 | hands | 1 | 1 | 2 | 2 | 2 | 0 | 0 |  |
+| [T2] Thief's Gauntlets | 2 | hands | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T2] Iron Helmet | 2 | head | 7 | 7 | 6 | 7 | 0 | 0 | 0 |  |
+| [T2] Pale Hat | 2 | head | 3 | 3 | 5 | 0 | 7 | 0 | 0 |  |
+| [T2] Silk Coif | 2 | head | 3 | 3 | 5 | 5 | 5 | 0 | 0 |  |
+| [T2] Iron Platelegs | 2 | legs | 11 | 10 | 10 | 10 | 0 | 0 | 0 |  |
+| [T2] Pale Robe Bottom | 2 | legs | 4 | 4 | 9 | 1 | 12 | 0 | 0 |  |
+| [T2] Silk Chaps | 2 | legs | 5 | 7 | 8 | 8 | 9 | 0 | 0 |  |
+| [T3] Crush Amulet | 2 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T3] Magic Amulet | 2 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T3] Range Amulet | 2 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T3] Slash Amulet | 2 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T3] Stab Amulet | 2 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T3] Vampiric Amulet | 2 | neck | 40 | 40 | 40 | 40 | 40 | 0 | 0.2 |  |
+| [T3] Magic Mainhand Ring | 2 | ring1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T3] Melee Mainhand Ring | 2 | ring1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T3] Range Mainhand Ring | 2 | ring1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T3] Magic Offhand Ring | 2 | ring2 | 40 | 40 | 40 | 40 | 40 | 16 | 0 |  |
+| [T3] Melee Offhand Ring | 2 | ring2 | 40 | 40 | 40 | 40 | 40 | 16 | 0 |  |
+| [T3] Range Offhand Ring | 2 | ring2 | 40 | 40 | 40 | 40 | 40 | 16 | 0 |  |
+| [T3] Ambush | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Arc | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Bloodscent | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Bulwark | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Cleave | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Double Shot | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Dual Wield | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Execute | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Momentum | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Nova | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Piercing Shot | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Pinning Bolt | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Soul Siphon | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Steady Aim | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Sunder | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Sure Strike | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Taunt | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] The Extender | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] The Reducer | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Vengeance | 2 | special | 3 | 3 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Aluminum Belt | 3 | belt | 4 | 4 | 3 | 4 | 0 | 0 | 0 |  |
+| [T3] Bright Sash | 3 | belt | 2 | 2 | 2 | 0 | 4 | 0 | 0 |  |
+| [T3] Hide Belt | 3 | belt | 1 | 2 | 2 | 2 | 3 | 0 | 0 |  |
+| [T3] Wayfarer's Wrap | 3 | belt | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T3] Aluminum Platebody | 3 | body | 21 | 21 | 19 | 21 | -1 | 0 | 0 |  |
+| [T3] Bright Robe Top | 3 | body | 9 | 7 | 16 | 2 | 21 | 0 | 0 |  |
+| [T3] Hide Body | 3 | body | 10 | 12 | 15 | 15 | 17 | 0 | 0 |  |
+| [T3] Aluminum Gloves | 3 | hands | 4 | 4 | 4 | 4 | 0 | 0 | 0 |  |
+| [T3] Bright Gauntlets | 3 | hands | 2 | 2 | 4 | 0 | 4 | 0 | 0 |  |
+| [T3] Hide Vambraces | 3 | hands | 1 | 2 | 3 | 3 | 3 | 0 | 0 |  |
+| [T3] Thief's Gauntlets | 3 | hands | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T3] Aluminum Helmet | 3 | head | 9 | 9 | 8 | 9 | 0 | 0 | 0 |  |
+| [T3] Bright Hat | 3 | head | 4 | 4 | 7 | 0 | 9 | 0 | 0 |  |
+| [T3] Hide Coif | 3 | head | 4 | 5 | 7 | 7 | 7 | 0 | 0 |  |
+| [T3] Aluminum Platelegs | 3 | legs | 15 | 14 | 13 | 14 | 0 | 0 | 0 |  |
+| [T3] Bright Robe Bottom | 3 | legs | 5 | 5 | 12 | 2 | 16 | 0 | 0 |  |
+| [T3] Hide Chaps | 3 | legs | 7 | 9 | 11 | 11 | 12 | 0 | 0 |  |
+| [T4] Crush Amulet | 3 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T4] Magic Amulet | 3 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T4] Range Amulet | 3 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T4] Slash Amulet | 3 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T4] Stab Amulet | 3 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T4] Fell Demon Ring | 3 | ring2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T4] Ambush | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Arc | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Bloodscent | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Bulwark | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Cleave | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Double Shot | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Dual Wield | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Execute | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Momentum | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Nova | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Piercing Shot | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Pinning Bolt | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Soul Siphon | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Steady Aim | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Sunder | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Sure Strike | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Taunt | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] The Extender | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] The Reducer | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Vengeance | 3 | special | 4 | 4 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Fur Belt | 4 | belt | 2 | 2 | 2 | 2 | 4 | 0 | 0 |  |
+| [T4] Glowing Sash | 4 | belt | 2 | 2 | 2 | 0 | 5 | 0 | 0 |  |
+| [T4] Mithril Belt | 4 | belt | 5 | 5 | 4 | 5 | 0 | 0 | 0 |  |
+| [T4] Wayfarer's Wrap | 4 | belt | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T4] Fur Body | 4 | body | 13 | 15 | 19 | 19 | 21 | 0 | 0 |  |
+| [T4] Glowing Robe Top | 4 | body | 12 | 9 | 20 | 2 | 27 | 0 | 0 |  |
+| [T4] Mithril Platebody | 4 | body | 27 | 26 | 24 | 26 | -1 | 0 | 0 |  |
+| [T4] Fur Vambraces | 4 | hands | 2 | 2 | 4 | 4 | 4 | 0 | 0 |  |
+| [T4] Glowing Gauntlets | 4 | hands | 2 | 2 | 5 | 0 | 5 | 0 | 0 |  |
+| [T4] Mithril Gloves | 4 | hands | 5 | 5 | 5 | 5 | 0 | 0 | 0 |  |
+| [T4] Thief's Gauntlets | 4 | hands | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T4] Fur Coif | 4 | head | 5 | 6 | 8 | 8 | 9 | 0 | 0 |  |
+| [T4] Glowing Hat | 4 | head | 5 | 5 | 9 | 0 | 12 | 0 | 0 |  |
+| [T4] Mithril Helmet | 4 | head | 11 | 11 | 10 | 11 | 0 | 0 | 0 |  |
+| [T4] Fur Chaps | 4 | legs | 8 | 11 | 14 | 14 | 15 | 0 | 0 |  |
+| [T4] Glowing Robe Bottom | 4 | legs | 6 | 6 | 15 | 2 | 20 | 0 | 0 |  |
+| [T4] Mithril Platelegs | 4 | legs | 19 | 18 | 16 | 18 | 0 | 0 | 0 |  |
+| [T5] Crush Amulet | 4 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T5] Magic Amulet | 4 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T5] Range Amulet | 4 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T5] Slash Amulet | 4 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T5] Stab Amulet | 4 | neck | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
+| [T5] Ambush | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Arc | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Bloodscent | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Bulwark | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Cleave | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Double Shot | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Dual Wield | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Execute | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Momentum | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Nova | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Piercing Shot | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Pinning Bolt | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Soul Siphon | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Steady Aim | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Sunder | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Sure Strike | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Taunt | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] The Extender | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] The Reducer | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Vengeance | 4 | special | 5 | 5 | 5 | 5 | 5 | 0 | 0 |  |
+| [T5] Radiant Sash | 5 | belt | 3 | 3 | 3 | 0 | 6 | 0 | 0 |  |
+| [T5] Scales Belt | 5 | belt | 2 | 3 | 3 | 3 | 4 | 0 | 0 |  |
+| [T5] Titanium Belt | 5 | belt | 6 | 6 | 4 | 6 | 0 | 0 | 0 |  |
+| [T5] Wayfarer's Wrap | 5 | belt | 6 | 6 | 6 | 6 | 6 | 0 | 0 |  |
+| [T5] Radiant Robe Top | 5 | body | 14 | 11 | 24 | 3 | 32 | 0 | 0 |  |
+| [T5] Scales Body | 5 | body | 15 | 19 | 23 | 23 | 26 | 0 | 0 |  |
+| [T5] Titanium Platebody | 5 | body | 32 | 32 | 28 | 32 | -2 | 0 | 0 |  |
+| [T5] Radiant Gauntlets | 5 | hands | 3 | 3 | 6 | 0 | 6 | 0 | 0 |  |
+| [T5] Scales Vambraces | 5 | hands | 2 | 3 | 4 | 4 | 4 | 0 | 0 |  |
+| [T5] Thief's Gauntlets | 5 | hands | 6 | 6 | 6 | 6 | 6 | 0 | 0 |  |
+| [T5] Titanium Gloves | 5 | hands | 7 | 6 | 6 | 6 | 0 | 0 | 0 |  |
+| [T5] Radiant Hat | 5 | head | 6 | 6 | 11 | 0 | 14 | 0 | 0 |  |
+| [T5] Scales Coif | 5 | head | 6 | 7 | 10 | 10 | 11 | 0 | 0 |  |
+| [T5] Titanium Helmet | 5 | head | 14 | 14 | 12 | 14 | -1 | 0 | 0 |  |
+| [T5] Radiant Robe Bottom | 5 | legs | 8 | 8 | 18 | 3 | 24 | 0 | 0 |  |
+| [T5] Scales Chaps | 5 | legs | 10 | 14 | 17 | 17 | 18 | 0 | 0 |  |
+| [T5] Titanium Platelegs | 5 | legs | 22 | 21 | 20 | 21 | -1 | 0 | 0 |  |
+| [C] Ambush | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Arc | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Bloodscent | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Bulwark | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Cleave | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Double Shot | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Dual Wield | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Execute | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Momentum | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Nova | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Piercing Shot | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Pinning Bolt | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Soul Siphon | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Steady Aim | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Sunder | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Sure Strike | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Taunt | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] The Extender | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] The Reducer | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [C] Vengeance | 5 | special | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [T6] Blazing Sash | 6 | belt | 3 | 3 | 3 | 0 | 7 | 0 | 0 |  |
+| [T6] Dragonhide Belt | 6 | belt | 3 | 4 | 4 | 4 | 5 | 0 | 0 |  |
+| [T6] Platinum Belt | 6 | belt | 7 | 7 | 5 | 7 | 0 | 0 | 0 |  |
+| [T6] Wayfarer's Wrap | 6 | belt | 7 | 7 | 7 | 7 | 7 | 0 | 0 |  |
+| [T6] Blazing Robe Top | 6 | body | 17 | 13 | 28 | 3 | 38 | 0 | 0 |  |
+| [T6] Dragonhide Body | 6 | body | 18 | 22 | 27 | 27 | 30 | 0 | 0 |  |
+| [T6] Platinum Platebody | 6 | body | 38 | 37 | 33 | 37 | -2 | 0 | 0 |  |
+| [T6] Blazing Gauntlets | 6 | hands | 3 | 3 | 7 | 0 | 7 | 0 | 0 |  |
+| [T6] Dragonhide Vambraces | 6 | hands | 3 | 4 | 5 | 5 | 5 | 0 | 0 |  |
+| [T6] Platinum Gloves | 6 | hands | 8 | 7 | 7 | 7 | 0 | 0 | 0 |  |
+| [T6] Thief's Gauntlets | 6 | hands | 7 | 7 | 7 | 7 | 7 | 0 | 0 |  |
+| [T6] Blazing Hat | 6 | head | 7 | 7 | 13 | 0 | 17 | 0 | 0 |  |
+| [T6] Dragonhide Coif | 6 | head | 7 | 9 | 12 | 12 | 13 | 0 | 0 |  |
+| [T6] Platinum Helmet | 6 | head | 16 | 16 | 14 | 16 | -1 | 0 | 0 |  |
+| [T6] Blazing Robe Bottom | 6 | legs | 9 | 9 | 21 | 3 | 28 | 0 | 0 |  |
+| [T6] Dragonhide Chaps | 6 | legs | 12 | 16 | 19 | 19 | 21 | 0 | 0 |  |
+| [T6] Platinum Platelegs | 6 | legs | 26 | 25 | 23 | 25 | -1 | 0 | 0 |  |
+| [T7] Chitin Belt | 7 | belt | 3 | 4 | 4 | 4 | 6 | 0 | 0 |  |
+| [T7] Iridium Belt | 7 | belt | 8 | 8 | 6 | 8 | 0 | 0 | 0 |  |
+| [T7] Prismatic Sash | 7 | belt | 4 | 4 | 4 | 0 | 8 | 0 | 0 |  |
+| [T7] Wayfarer's Wrap | 7 | belt | 8 | 8 | 8 | 8 | 8 | 0 | 0 |  |
+| [T7] Chitin Body | 7 | body | 20 | 25 | 31 | 31 | 34 | 0 | 0 |  |
+| [T7] Iridium Platebody | 7 | body | 43 | 42 | 38 | 42 | -2 | 0 | 0 |  |
+| [T7] Prismatic Robe Top | 7 | body | 19 | 15 | 32 | 4 | 43 | 0 | 0 |  |
+| [T7] Chitin Vambraces | 7 | hands | 3 | 4 | 6 | 6 | 6 | 0 | 0 |  |
+| [T7] Iridium Gloves | 7 | hands | 9 | 8 | 8 | 8 | 0 | 0 | 0 |  |
+| [T7] Prismatic Gauntlets | 7 | hands | 4 | 4 | 8 | 0 | 8 | 0 | 0 |  |
+| [T7] Thief's Gauntlets | 7 | hands | 8 | 8 | 8 | 8 | 8 | 0 | 0 |  |
+| [T7] Chitin Coif | 7 | head | 8 | 10 | 14 | 14 | 15 | 0 | 0 |  |
+| [T7] Iridium Helmet | 7 | head | 18 | 18 | 16 | 18 | -1 | 0 | 0 |  |
+| [T7] Prismatic Hat | 7 | head | 8 | 8 | 15 | 0 | 19 | 0 | 0 |  |
+| [T7] Chitin Chaps | 7 | legs | 14 | 18 | 22 | 22 | 24 | 0 | 0 |  |
+| [T7] Iridium Platelegs | 7 | legs | 30 | 29 | 26 | 29 | -1 | 0 | 0 |  |
+| [T7] Prismatic Robe Bottom | 7 | legs | 10 | 10 | 24 | 4 | 32 | 0 | 0 |  |
+| [T8] Astral Sash | 8 | belt | 4 | 4 | 4 | 0 | 9 | 0 | 0 |  |
+| [T8] Moonweave Belt | 8 | belt | 4 | 5 | 5 | 5 | 7 | 0 | 0 |  |
+| [T8] Tungsten Belt | 8 | belt | 9 | 9 | 7 | 9 | 0 | 0 | 0 |  |
+| [T8] Wayfarer's Wrap | 8 | belt | 9 | 9 | 9 | 9 | 9 | 0 | 0 |  |
+| [T8] Astral Robe Top | 8 | body | 22 | 17 | 36 | 4 | 49 | 0 | 0 |  |
+| [T8] Moonweave Body | 8 | body | 23 | 28 | 35 | 35 | 39 | 0 | 0 |  |
+| [T8] Tungsten Platebody | 8 | body | 49 | 48 | 43 | 48 | -3 | 0 | 0 |  |
+| [T8] Astral Gauntlets | 8 | hands | 4 | 4 | 9 | 0 | 9 | 0 | 0 |  |
+| [T8] Moonweave Vambraces | 8 | hands | 4 | 5 | 7 | 7 | 7 | 0 | 0 |  |
+| [T8] Thief's Gauntlets | 8 | hands | 9 | 9 | 9 | 9 | 9 | 0 | 0 |  |
+| [T8] Tungsten Gloves | 8 | hands | 10 | 9 | 9 | 9 | 0 | 0 | 0 |  |
+| [T8] Astral Hat | 8 | head | 9 | 9 | 17 | 0 | 22 | 0 | 0 |  |
+| [T8] Moonweave Coif | 8 | head | 9 | 11 | 15 | 15 | 17 | 0 | 0 |  |
+| [T8] Tungsten Helmet | 8 | head | 21 | 21 | 18 | 21 | -1 | 0 | 0 |  |
+| [T8] Astral Robe Bottom | 8 | legs | 12 | 12 | 27 | 4 | 36 | 0 | 0 |  |
+| [T8] Moonweave Chaps | 8 | legs | 15 | 21 | 25 | 25 | 27 | 0 | 0 |  |
+| [T8] Tungsten Platelegs | 8 | legs | 34 | 32 | 30 | 32 | -1 | 0 | 0 |  |
+| [T9] Celestial Sash | 9 | belt | 5 | 5 | 5 | 0 | 10 | 0 | 0 |  |
+| [T9] Obsidian Belt | 9 | belt | 10 | 10 | 8 | 10 | 0 | 0 | 0 |  |
+| [T9] Starspun Belt | 9 | belt | 4 | 5 | 5 | 5 | 8 | 0 | 0 |  |
+| [T9] Wayfarer's Wrap | 9 | belt | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [T9] Celestial Robe Top | 9 | body | 24 | 19 | 40 | 5 | 54 | 0 | 0 |  |
+| [T9] Obsidian Platebody | 9 | body | 54 | 53 | 48 | 53 | -3 | 0 | 0 |  |
+| [T9] Starspun Body | 9 | body | 26 | 31 | 39 | 39 | 43 | 0 | 0 |  |
+| [T9] Celestial Gauntlets | 9 | hands | 5 | 5 | 10 | 0 | 10 | 0 | 0 |  |
+| [T9] Obsidian Gloves | 9 | hands | 11 | 10 | 10 | 10 | 0 | 0 | 0 |  |
+| [T9] Starspun Vambraces | 9 | hands | 4 | 5 | 8 | 8 | 8 | 0 | 0 |  |
+| [T9] Thief's Gauntlets | 9 | hands | 10 | 10 | 10 | 10 | 10 | 0 | 0 |  |
+| [T9] Celestial Hat | 9 | head | 10 | 10 | 19 | 0 | 24 | 0 | 0 |  |
+| [T9] Obsidian Helmet | 9 | head | 23 | 23 | 20 | 23 | -1 | 0 | 0 |  |
+| [T9] Starspun Coif | 9 | head | 10 | 13 | 17 | 17 | 18 | 0 | 0 |  |
+| [T9] Celestial Robe Bottom | 9 | legs | 13 | 13 | 30 | 5 | 40 | 0 | 0 |  |
+| [T9] Obsidian Platelegs | 9 | legs | 38 | 36 | 33 | 36 | -1 | 0 | 0 |  |
+| [T9] Starspun Chaps | 9 | legs | 17 | 23 | 28 | 28 | 30 | 0 | 0 |  |
+| [T10] Divine Sash | 10 | belt | 6 | 6 | 6 | 0 | 12 | 0 | 0 |  |
+| [T10] Starfallen Belt | 10 | belt | 11 | 11 | 9 | 11 | 0 | 0 | 0 |  |
+| [T10] Voidcloth Belt | 10 | belt | 5 | 6 | 6 | 6 | 9 | 0 | 0 |  |
+| [T10] Wayfarer's Wrap | 10 | belt | 12 | 12 | 12 | 12 | 12 | 0 | 0 |  |
+| [T10] Divine Robe Top | 10 | body | 27 | 21 | 45 | 6 | 60 | 0 | 0 |  |
+| [T10] Starfallen Platebody | 10 | body | 60 | 59 | 53 | 59 | -4 | 0 | 0 |  |
+| [T10] Voidcloth Body | 10 | body | 28 | 35 | 42 | 42 | 48 | 0 | 0 |  |
+| [T10] Divine Gauntlets | 10 | hands | 6 | 6 | 12 | 0 | 12 | 0 | 0 |  |
+| [T10] Starfallen Gloves | 10 | hands | 13 | 11 | 11 | 11 | 0 | 0 | 0 |  |
+| [T10] Thief's Gauntlets | 10 | hands | 12 | 12 | 12 | 12 | 12 | 0 | 0 |  |
+| [T10] Voidcloth Vambraces | 10 | hands | 5 | 6 | 9 | 9 | 9 | 0 | 0 |  |
+| [T10] Divine Hat | 10 | head | 12 | 12 | 21 | 0 | 27 | 0 | 0 |  |
+| [T10] Starfallen Helmet | 10 | head | 26 | 26 | 22 | 26 | -2 | 0 | 0 |  |
+| [T10] Voidcloth Coif | 10 | head | 11 | 14 | 19 | 19 | 20 | 0 | 0 |  |
+| [T10] Divine Robe Bottom | 10 | legs | 15 | 15 | 33 | 6 | 45 | 0 | 0 |  |
+| [T10] Starfallen Platelegs | 10 | legs | 42 | 40 | 37 | 40 | -2 | 0 | 0 |  |
+| [T10] Voidcloth Chaps | 10 | legs | 19 | 26 | 31 | 31 | 33 | 0 | 0 |  |
+
+### Unlocks
+
+477 items — tools, blueprints, relics, and other permanent unlocks.
+
+| Name | Unlock Type | Tier | Skill |
+|---|---|---|---|
+| [T1] Fortress Banner | banner | 0 |  |
+| [T2] Fortress Banner | banner | 1 |  |
+| [T3] Fortress Banner | banner | 2 |  |
+| [T4] Fortress Banner | banner | 3 |  |
+| [T5] Fortress Banner | banner | 4 |  |
+| [Chaos] [T6] Fortress Banner | banner | 5 |  |
+| [T1] Bounty Beacon | beacon | 0 |  |
+| [T1] Haste Beacon | beacon | 0 |  |
+| [T1] Sure Beacon | beacon | 0 |  |
+| [T1] Swift Beacon | beacon | 0 |  |
+| [T1] Thrift Beacon | beacon | 0 |  |
+| [T2] Bounty Beacon | beacon | 1 |  |
+| [T2] Haste Beacon | beacon | 1 |  |
+| [T2] Sure Beacon | beacon | 1 |  |
+| [T2] Swift Beacon | beacon | 1 |  |
+| [T2] Thrift Beacon | beacon | 1 |  |
+| [T3] Bounty Beacon | beacon | 2 |  |
+| [T3] Haste Beacon | beacon | 2 |  |
+| [T3] Sure Beacon | beacon | 2 |  |
+| [T3] Swift Beacon | beacon | 2 |  |
+| [T3] Thrift Beacon | beacon | 2 |  |
+| [T4] Bounty Beacon | beacon | 3 |  |
+| [T4] Haste Beacon | beacon | 3 |  |
+| [T4] Sure Beacon | beacon | 3 |  |
+| [T4] Swift Beacon | beacon | 3 |  |
+| [T4] Thrift Beacon | beacon | 3 |  |
+| [T5] Bounty Beacon | beacon | 4 |  |
+| [T5] Haste Beacon | beacon | 4 |  |
+| [T5] Sure Beacon | beacon | 4 |  |
+| [T5] Swift Beacon | beacon | 4 |  |
+| [T5] Thrift Beacon | beacon | 4 |  |
+| [Chaos] [T6] Bounty Beacon | beacon | 5 |  |
+| [Chaos] [T6] Haste Beacon | beacon | 5 |  |
+| [Chaos] [T6] Sure Beacon | beacon | 5 |  |
+| [Chaos] [T6] Swift Beacon | beacon | 5 |  |
+| [Chaos] [T6] Thrift Beacon | beacon | 5 |  |
+| [T1] Whetstone Blueprint | blueprint | 0 |  |
+| [T2] Whetstone Blueprint | blueprint | 1 |  |
+| [T3] Whetstone Blueprint | blueprint | 2 |  |
+| [T4] Whetstone Blueprint | blueprint | 3 |  |
+| [T5] Whetstone Blueprint | blueprint | 4 |  |
+| [T0] Coin Purse | coin_purse | 0 |  |
+| [T1] Coin Purse | coin_purse | 1 |  |
+| [T2] Coin Purse | coin_purse | 2 |  |
+| [T3] Coin Purse | coin_purse | 3 |  |
+| [T4] Coin Purse | coin_purse | 4 |  |
+| [T5] Coin Purse | coin_purse | 5 |  |
+| [T6] Coin Purse | coin_purse | 6 |  |
+| [T7] Coin Purse | coin_purse | 7 |  |
+| [T8] Coin Purse | coin_purse | 8 |  |
+| [T9] Coin Purse | coin_purse | 9 |  |
+| [T10] Coin Purse | coin_purse | 10 |  |
+| [T0] Enchanted Compass | compass | 0 |  |
+| [T1] Enchanted Compass | compass | 1 |  |
+| [T2] Enchanted Compass | compass | 2 |  |
+| [T3] Enchanted Compass | compass | 3 |  |
+| [T4] Enchanted Compass | compass | 4 |  |
+| [T5] Enchanted Compass | compass | 5 |  |
+| [T6] Enchanted Compass | compass | 6 |  |
+| [T7] Enchanted Compass | compass | 7 |  |
+| [T8] Enchanted Compass | compass | 8 |  |
+| [T9] Enchanted Compass | compass | 9 |  |
+| [T10] Enchanted Compass | compass | 10 |  |
+| [T1] Spirit Conduit | conduit | 0 |  |
+| [T2] Spirit Conduit | conduit | 1 |  |
+| [T3] Spirit Conduit | conduit | 2 |  |
+| [T1] Corruptor's Idol | corruption | 0 |  |
+| [T2] Corruptor's Idol | corruption | 1 |  |
+| [T3] Corruptor's Idol | corruption | 2 |  |
+| [T4] Corruptor's Idol | corruption | 3 |  |
+| [T5] Corruptor's Idol | corruption | 4 |  |
+| [Chaos] [T6] Corruptor's Idol | corruption | 5 |  |
+| [T1] Enchanted Feather | feather | 0 |  |
+| [T2] Enchanted Feather | feather | 1 |  |
+| [T3] Enchanted Feather | feather | 2 |  |
+| [T4] Enchanted Feather | feather | 3 |  |
+| [T5] Enchanted Feather | feather | 4 |  |
+| [Chaos] [T1] Feeble Dungeon Glyph | glyph | 0 |  |
+| [T1] Feeble Dungeon Glyph | glyph | 0 |  |
+| [Chaos] [T2] Dire Dungeon Glyph | glyph | 1 |  |
+| [T2] Dire Dungeon Glyph | glyph | 1 |  |
+| [Chaos] [T3] Savage Dungeon Glyph | glyph | 2 |  |
+| [T3] Savage Dungeon Glyph | glyph | 2 |  |
+| [Chaos] [T4] Fell Dungeon Glyph | glyph | 3 |  |
+| [T4] Fell Dungeon Glyph | glyph | 3 |  |
+| [Chaos] [T5] Ancient Dungeon Glyph | glyph | 4 |  |
+| [T5] Ancient Dungeon Glyph | glyph | 4 |  |
+| [Chaos] [T6] Chaos Dungeon Glyph | glyph | 5 |  |
+| [T1] Hot Sauce | hotsauce | 0 |  |
+| [T2] Hot Sauce | hotsauce | 1 |  |
+| [T3] Hot Sauce | hotsauce | 2 |  |
+| [T4] Hot Sauce | hotsauce | 3 |  |
+| [T5] Hot Sauce | hotsauce | 4 |  |
+| [Chaos] [T6] Hot Sauce | hotsauce | 5 |  |
+| [T1] Fortress Ledger | ledger | 0 |  |
+| [T2] Fortress Ledger | ledger | 1 |  |
+| [T3] Fortress Ledger | ledger | 2 |  |
+| [T4] Fortress Ledger | ledger | 3 |  |
+| [T5] Fortress Ledger | ledger | 4 |  |
+| [Chaos] [T6] Fortress Ledger | ledger | 5 |  |
+| [T0] Looter's Sack | looters_sack | 0 |  |
+| [T1] Looter's Sack | looters_sack | 1 |  |
+| [T2] Looter's Sack | looters_sack | 2 |  |
+| [T3] Looter's Sack | looters_sack | 3 |  |
+| [T4] Looter's Sack | looters_sack | 4 |  |
+| [T5] Looter's Sack | looters_sack | 5 |  |
+| [T6] Looter's Sack | looters_sack | 6 |  |
+| [T7] Looter's Sack | looters_sack | 7 |  |
+| [T8] Looter's Sack | looters_sack | 8 |  |
+| [T9] Looter's Sack | looters_sack | 9 |  |
+| [T10] Looter's Sack | looters_sack | 10 |  |
+| [T1] Enchanted Medallion | medallion | 0 |  |
+| [T2] Enchanted Medallion | medallion | 1 |  |
+| [T3] Enchanted Medallion | medallion | 2 |  |
+| [T4] Enchanted Medallion | medallion | 3 |  |
+| [T5] Enchanted Medallion | medallion | 4 |  |
+| [T1] Trader's Notes | notes | 0 |  |
+| [T2] Trader's Notes | notes | 1 |  |
+| [T3] Trader's Notes | notes | 2 |  |
+| [T4] Trader's Notes | notes | 3 |  |
+| [T5] Trader's Notes | notes | 4 |  |
+| [Chaos] [T6] Trader's Notes | notes | 5 |  |
+| [Novice] Bulk Loupe | relic | 0 |  |
+| [Novice] Lucky Protractor | relic | 0 |  |
+| [Novice] Material Caliper | relic | 0 |  |
+| [Novice] Questing Sextant | relic | 0 |  |
+| [Novice] Skill Chronometer | relic | 0 |  |
+| [Novice] Slay Chronometer | relic | 0 |  |
+| [Novice] Tier Altimeter | relic | 0 |  |
+| [T0] Shiny Telescope | relic | 0 |  |
+| [T0] Telescope | relic | 0 |  |
+| [Adept] Bulk Loupe | relic | 1 |  |
+| [Adept] Lucky Protractor | relic | 1 |  |
+| [Adept] Material Caliper | relic | 1 |  |
+| [Adept] Questing Sextant | relic | 1 |  |
+| [Adept] Skill Chronometer | relic | 1 |  |
+| [Adept] Slay Chronometer | relic | 1 |  |
+| [Adept] Tier Altimeter | relic | 1 |  |
+| [T1] Shiny Telescope | relic | 1 |  |
+| [T1] Telescope | relic | 1 |  |
+| [Expert] Bulk Loupe | relic | 2 |  |
+| [Expert] Lucky Protractor | relic | 2 |  |
+| [Expert] Material Caliper | relic | 2 |  |
+| [Expert] Questing Sextant | relic | 2 |  |
+| [Expert] Skill Chronometer | relic | 2 |  |
+| [Expert] Slay Chronometer | relic | 2 |  |
+| [Expert] Tier Altimeter | relic | 2 |  |
+| [T2] Shiny Telescope | relic | 2 |  |
+| [T2] Telescope | relic | 2 |  |
+| [T3] Shiny Telescope | relic | 3 |  |
+| [T3] Telescope | relic | 3 |  |
+| [T4] Shiny Telescope | relic | 4 |  |
+| [T4] Telescope | relic | 4 |  |
+| [T5] Shiny Telescope | relic | 5 |  |
+| [T5] Telescope | relic | 5 |  |
+| [T6] Shiny Telescope | relic | 6 |  |
+| [T6] Telescope | relic | 6 |  |
+| [T7] Shiny Telescope | relic | 7 |  |
+| [T7] Telescope | relic | 7 |  |
+| [T8] Shiny Telescope | relic | 8 |  |
+| [T8] Telescope | relic | 8 |  |
+| [T9] Shiny Telescope | relic | 9 |  |
+| [T9] Telescope | relic | 9 |  |
+| [T10] Shiny Telescope | relic | 10 |  |
+| [T10] Telescope | relic | 10 |  |
+| [T1] Satchel | satchel | 0 |  |
+| [T2] Satchel | satchel | 1 |  |
+| [T3] Satchel | satchel | 2 |  |
+| [T4] Satchel | satchel | 3 |  |
+| [T5] Satchel | satchel | 4 |  |
+| [Chaos] [T6] Satchel | satchel | 5 |  |
+| [T1] Enchanted Shard | shard | 0 |  |
+| [T2] Enchanted Shard | shard | 1 |  |
+| [T3] Enchanted Shard | shard | 2 |  |
+| [T4] Enchanted Shard | shard | 3 |  |
+| [T5] Enchanted Shard | shard | 4 |  |
+| [T1] Chef's Spice | spice | 0 |  |
+| [T2] Chef's Spice | spice | 1 |  |
+| [T3] Chef's Spice | spice | 2 |  |
+| [T4] Chef's Spice | spice | 3 |  |
+| [T5] Chef's Spice | spice | 4 |  |
+| [Chaos] [T6] Chef's Spice | spice | 5 |  |
+| [T1] Enchanted Sweet | sweet | 0 |  |
+| [T2] Enchanted Sweet | sweet | 1 |  |
+| [T3] Enchanted Sweet | sweet | 2 |  |
+| [T4] Enchanted Sweet | sweet | 3 |  |
+| [T5] Enchanted Sweet | sweet | 4 |  |
+| [Chaos] [T1] Feeble Dungeon Tablet | tablet | 0 |  |
+| [T1] Feeble Dungeon Tablet | tablet | 0 |  |
+| [Chaos] [T2] Dire Dungeon Tablet | tablet | 1 |  |
+| [T2] Dire Dungeon Tablet | tablet | 1 |  |
+| [Chaos] [T3] Savage Dungeon Tablet | tablet | 2 |  |
+| [T3] Savage Dungeon Tablet | tablet | 2 |  |
+| [Chaos] [T4] Fell Dungeon Tablet | tablet | 3 |  |
+| [T4] Fell Dungeon Tablet | tablet | 3 |  |
+| [Chaos] [T5] Ancient Dungeon Tablet | tablet | 4 |  |
+| [T5] Ancient Dungeon Tablet | tablet | 4 |  |
+| [Chaos] [T6] Chaos Dungeon Tablet | tablet | 5 |  |
+| [T1] Culling Knife | tool | 0 | slay |
+| [T1] Enchanted Bowstring | tool | 0 | draw |
+| [T1] Enchanted Catalyst | tool | 0 | surge |
+| [T1] Enchanted Censer | tool | 0 | alms |
+| [T1] Enchanted Chisel | tool | 0 | craft |
+| [T1] Enchanted Conduit | tool | 0 | invoke |
+| [T1] Enchanted Fortification | tool | 0 | fortify |
+| [T1] Enchanted Grip | tool | 0 | heft |
+| [T1] Enchanted Hammer | tool | 0 | smith |
+| [T1] Enchanted Instrument | tool | 0 | bard |
+| [T1] Enchanted Lantern | tool | 0 | all_skills |
+| [T1] Enchanted Lens | tool | 0 | discover |
+| [T1] Enchanted Lockpick | tool | 0 | plunder |
+| [T1] Enchanted Mortar | tool | 0 | brew |
+| [T1] Enchanted Notch | tool | 0 | sight |
+| [T1] Enchanted Orb | tool | 0 | focus |
+| [T1] Enchanted Pickaxe | tool | 0 | mine |
+| [T1] Enchanted Pommel | tool | 0 | strike |
+| [T1] Enchanted Prism | tool | 0 | imbue |
+| [T1] Enchanted Relic | tool | 0 | spirit |
+| [T1] Enchanted Rod | tool | 0 | fish |
+| [T1] Enchanted Salve | tool | 0 | life |
+| [T1] Enchanted Scales | tool | 0 | barter |
+| [T1] Enchanted Shim | tool | 0 | defend |
+| [T1] Enchanted Sickle | tool | 0 | forage |
+| [T1] Enchanted Skillet | tool | 0 | cook |
+| [T1] Enchanted Skull | tool | 0 | delve |
+| [T1] Enchanted Spring | tool | 0 | dodge |
+| [T1] Enchanted Trainers | tool | 0 | vigor |
+| [T1] Enchanted Trowel | tool | 0 | farm |
+| [T1] Lucky Charm | tool | 0 | luck |
+| [T2] Culling Knife | tool | 1 | slay |
+| [T2] Enchanted Bowstring | tool | 1 | draw |
+| [T2] Enchanted Catalyst | tool | 1 | surge |
+| [T2] Enchanted Censer | tool | 1 | alms |
+| [T2] Enchanted Chisel | tool | 1 | craft |
+| [T2] Enchanted Conduit | tool | 1 | invoke |
+| [T2] Enchanted Fortification | tool | 1 | fortify |
+| [T2] Enchanted Grip | tool | 1 | heft |
+| [T2] Enchanted Hammer | tool | 1 | smith |
+| [T2] Enchanted Instrument | tool | 1 | bard |
+| [T2] Enchanted Lantern | tool | 1 | all_skills |
+| [T2] Enchanted Lens | tool | 1 | discover |
+| [T2] Enchanted Lockpick | tool | 1 | plunder |
+| [T2] Enchanted Mortar | tool | 1 | brew |
+| [T2] Enchanted Notch | tool | 1 | sight |
+| [T2] Enchanted Orb | tool | 1 | focus |
+| [T2] Enchanted Pickaxe | tool | 1 | mine |
+| [T2] Enchanted Pommel | tool | 1 | strike |
+| [T2] Enchanted Prism | tool | 1 | imbue |
+| [T2] Enchanted Relic | tool | 1 | spirit |
+| [T2] Enchanted Rod | tool | 1 | fish |
+| [T2] Enchanted Salve | tool | 1 | life |
+| [T2] Enchanted Scales | tool | 1 | barter |
+| [T2] Enchanted Shim | tool | 1 | defend |
+| [T2] Enchanted Sickle | tool | 1 | forage |
+| [T2] Enchanted Skillet | tool | 1 | cook |
+| [T2] Enchanted Skull | tool | 1 | delve |
+| [T2] Enchanted Spring | tool | 1 | dodge |
+| [T2] Enchanted Trainers | tool | 1 | vigor |
+| [T2] Enchanted Trowel | tool | 1 | farm |
+| [T2] Lucky Charm | tool | 1 | luck |
+| [T3] Culling Knife | tool | 2 | slay |
+| [T3] Enchanted Bowstring | tool | 2 | draw |
+| [T3] Enchanted Catalyst | tool | 2 | surge |
+| [T3] Enchanted Censer | tool | 2 | alms |
+| [T3] Enchanted Chisel | tool | 2 | craft |
+| [T3] Enchanted Conduit | tool | 2 | invoke |
+| [T3] Enchanted Fortification | tool | 2 | fortify |
+| [T3] Enchanted Grip | tool | 2 | heft |
+| [T3] Enchanted Hammer | tool | 2 | smith |
+| [T3] Enchanted Instrument | tool | 2 | bard |
+| [T3] Enchanted Lantern | tool | 2 | all_skills |
+| [T3] Enchanted Lens | tool | 2 | discover |
+| [T3] Enchanted Lockpick | tool | 2 | plunder |
+| [T3] Enchanted Mortar | tool | 2 | brew |
+| [T3] Enchanted Notch | tool | 2 | sight |
+| [T3] Enchanted Orb | tool | 2 | focus |
+| [T3] Enchanted Pickaxe | tool | 2 | mine |
+| [T3] Enchanted Pommel | tool | 2 | strike |
+| [T3] Enchanted Prism | tool | 2 | imbue |
+| [T3] Enchanted Relic | tool | 2 | spirit |
+| [T3] Enchanted Rod | tool | 2 | fish |
+| [T3] Enchanted Salve | tool | 2 | life |
+| [T3] Enchanted Scales | tool | 2 | barter |
+| [T3] Enchanted Shim | tool | 2 | defend |
+| [T3] Enchanted Sickle | tool | 2 | forage |
+| [T3] Enchanted Skillet | tool | 2 | cook |
+| [T3] Enchanted Skull | tool | 2 | delve |
+| [T3] Enchanted Spring | tool | 2 | dodge |
+| [T3] Enchanted Trainers | tool | 2 | vigor |
+| [T3] Enchanted Trowel | tool | 2 | farm |
+| [T3] Lucky Charm | tool | 2 | luck |
+| [T4] Culling Knife | tool | 3 | slay |
+| [T4] Enchanted Bowstring | tool | 3 | draw |
+| [T4] Enchanted Catalyst | tool | 3 | surge |
+| [T4] Enchanted Censer | tool | 3 | alms |
+| [T4] Enchanted Chisel | tool | 3 | craft |
+| [T4] Enchanted Conduit | tool | 3 | invoke |
+| [T4] Enchanted Fortification | tool | 3 | fortify |
+| [T4] Enchanted Grip | tool | 3 | heft |
+| [T4] Enchanted Hammer | tool | 3 | smith |
+| [T4] Enchanted Instrument | tool | 3 | bard |
+| [T4] Enchanted Lantern | tool | 3 | all_skills |
+| [T4] Enchanted Lens | tool | 3 | discover |
+| [T4] Enchanted Lockpick | tool | 3 | plunder |
+| [T4] Enchanted Mortar | tool | 3 | brew |
+| [T4] Enchanted Notch | tool | 3 | sight |
+| [T4] Enchanted Orb | tool | 3 | focus |
+| [T4] Enchanted Pickaxe | tool | 3 | mine |
+| [T4] Enchanted Pommel | tool | 3 | strike |
+| [T4] Enchanted Prism | tool | 3 | imbue |
+| [T4] Enchanted Relic | tool | 3 | spirit |
+| [T4] Enchanted Rod | tool | 3 | fish |
+| [T4] Enchanted Salve | tool | 3 | life |
+| [T4] Enchanted Scales | tool | 3 | barter |
+| [T4] Enchanted Shim | tool | 3 | defend |
+| [T4] Enchanted Sickle | tool | 3 | forage |
+| [T4] Enchanted Skillet | tool | 3 | cook |
+| [T4] Enchanted Skull | tool | 3 | delve |
+| [T4] Enchanted Spring | tool | 3 | dodge |
+| [T4] Enchanted Trainers | tool | 3 | vigor |
+| [T4] Enchanted Trowel | tool | 3 | farm |
+| [T4] Lucky Charm | tool | 3 | luck |
+| [T5] Culling Knife | tool | 4 | slay |
+| [T5] Enchanted Bowstring | tool | 4 | draw |
+| [T5] Enchanted Catalyst | tool | 4 | surge |
+| [T5] Enchanted Censer | tool | 4 | alms |
+| [T5] Enchanted Chisel | tool | 4 | craft |
+| [T5] Enchanted Conduit | tool | 4 | invoke |
+| [T5] Enchanted Fortification | tool | 4 | fortify |
+| [T5] Enchanted Grip | tool | 4 | heft |
+| [T5] Enchanted Hammer | tool | 4 | smith |
+| [T5] Enchanted Instrument | tool | 4 | bard |
+| [T5] Enchanted Lantern | tool | 4 | all_skills |
+| [T5] Enchanted Lens | tool | 4 | discover |
+| [T5] Enchanted Lockpick | tool | 4 | plunder |
+| [T5] Enchanted Mortar | tool | 4 | brew |
+| [T5] Enchanted Notch | tool | 4 | sight |
+| [T5] Enchanted Orb | tool | 4 | focus |
+| [T5] Enchanted Pickaxe | tool | 4 | mine |
+| [T5] Enchanted Pommel | tool | 4 | strike |
+| [T5] Enchanted Prism | tool | 4 | imbue |
+| [T5] Enchanted Relic | tool | 4 | spirit |
+| [T5] Enchanted Rod | tool | 4 | fish |
+| [T5] Enchanted Salve | tool | 4 | life |
+| [T5] Enchanted Scales | tool | 4 | barter |
+| [T5] Enchanted Shim | tool | 4 | defend |
+| [T5] Enchanted Sickle | tool | 4 | forage |
+| [T5] Enchanted Skillet | tool | 4 | cook |
+| [T5] Enchanted Skull | tool | 4 | delve |
+| [T5] Enchanted Spring | tool | 4 | dodge |
+| [T5] Enchanted Trainers | tool | 4 | vigor |
+| [T5] Enchanted Trowel | tool | 4 | farm |
+| [T5] Lucky Charm | tool | 4 | luck |
+| [Lucky] Culling Knife | tool | 5 | slay |
+| [Lucky] Enchanted Bowstring | tool | 5 | draw |
+| [Lucky] Enchanted Catalyst | tool | 5 | surge |
+| [Lucky] Enchanted Censer | tool | 5 | alms |
+| [Lucky] Enchanted Chisel | tool | 5 | craft |
+| [Lucky] Enchanted Conduit | tool | 5 | invoke |
+| [Lucky] Enchanted Fortification | tool | 5 | fortify |
+| [Lucky] Enchanted Grip | tool | 5 | heft |
+| [Lucky] Enchanted Hammer | tool | 5 | smith |
+| [Lucky] Enchanted Instrument | tool | 5 | bard |
+| [Lucky] Enchanted Lantern | tool | 5 | all_skills |
+| [Lucky] Enchanted Lens | tool | 5 | discover |
+| [Lucky] Enchanted Lockpick | tool | 5 | plunder |
+| [Lucky] Enchanted Mortar | tool | 5 | brew |
+| [Lucky] Enchanted Notch | tool | 5 | sight |
+| [Lucky] Enchanted Orb | tool | 5 | focus |
+| [Lucky] Enchanted Pickaxe | tool | 5 | mine |
+| [Lucky] Enchanted Pommel | tool | 5 | strike |
+| [Lucky] Enchanted Prism | tool | 5 | imbue |
+| [Lucky] Enchanted Relic | tool | 5 | spirit |
+| [Lucky] Enchanted Rod | tool | 5 | fish |
+| [Lucky] Enchanted Salve | tool | 5 | life |
+| [Lucky] Enchanted Scales | tool | 5 | barter |
+| [Lucky] Enchanted Shim | tool | 5 | defend |
+| [Lucky] Enchanted Sickle | tool | 5 | forage |
+| [Lucky] Enchanted Skillet | tool | 5 | cook |
+| [Lucky] Enchanted Skull | tool | 5 | delve |
+| [Lucky] Enchanted Spring | tool | 5 | dodge |
+| [Lucky] Enchanted Trainers | tool | 5 | vigor |
+| [Lucky] Enchanted Trowel | tool | 5 | farm |
+| [Lucky] Lucky Charm | tool | 5 | luck |
+| [Shiny Lucky] Culling Knife | tool | 6 | slay |
+| [Shiny Lucky] Enchanted Bowstring | tool | 6 | draw |
+| [Shiny Lucky] Enchanted Catalyst | tool | 6 | surge |
+| [Shiny Lucky] Enchanted Censer | tool | 6 | alms |
+| [Shiny Lucky] Enchanted Chisel | tool | 6 | craft |
+| [Shiny Lucky] Enchanted Conduit | tool | 6 | invoke |
+| [Shiny Lucky] Enchanted Fortification | tool | 6 | fortify |
+| [Shiny Lucky] Enchanted Grip | tool | 6 | heft |
+| [Shiny Lucky] Enchanted Hammer | tool | 6 | smith |
+| [Shiny Lucky] Enchanted Instrument | tool | 6 | bard |
+| [Shiny Lucky] Enchanted Lantern | tool | 6 | all_skills |
+| [Shiny Lucky] Enchanted Lens | tool | 6 | discover |
+| [Shiny Lucky] Enchanted Lockpick | tool | 6 | plunder |
+| [Shiny Lucky] Enchanted Mortar | tool | 6 | brew |
+| [Shiny Lucky] Enchanted Notch | tool | 6 | sight |
+| [Shiny Lucky] Enchanted Orb | tool | 6 | focus |
+| [Shiny Lucky] Enchanted Pickaxe | tool | 6 | mine |
+| [Shiny Lucky] Enchanted Pommel | tool | 6 | strike |
+| [Shiny Lucky] Enchanted Prism | tool | 6 | imbue |
+| [Shiny Lucky] Enchanted Relic | tool | 6 | spirit |
+| [Shiny Lucky] Enchanted Rod | tool | 6 | fish |
+| [Shiny Lucky] Enchanted Salve | tool | 6 | life |
+| [Shiny Lucky] Enchanted Scales | tool | 6 | barter |
+| [Shiny Lucky] Enchanted Shim | tool | 6 | defend |
+| [Shiny Lucky] Enchanted Sickle | tool | 6 | forage |
+| [Shiny Lucky] Enchanted Skillet | tool | 6 | cook |
+| [Shiny Lucky] Enchanted Skull | tool | 6 | delve |
+| [Shiny Lucky] Enchanted Spring | tool | 6 | dodge |
+| [Shiny Lucky] Enchanted Trainers | tool | 6 | vigor |
+| [Shiny Lucky] Enchanted Trowel | tool | 6 | farm |
+| [Shiny Lucky] Lucky Charm | tool | 6 | luck |
+| [D1] Culling Knife | tool | 7 | slay |
+| [D1] Enchanted Bowstring | tool | 7 | draw |
+| [D1] Enchanted Catalyst | tool | 7 | surge |
+| [D1] Enchanted Censer | tool | 7 | alms |
+| [D1] Enchanted Chisel | tool | 7 | craft |
+| [D1] Enchanted Conduit | tool | 7 | invoke |
+| [D1] Enchanted Fortification | tool | 7 | fortify |
+| [D1] Enchanted Grip | tool | 7 | heft |
+| [D1] Enchanted Hammer | tool | 7 | smith |
+| [D1] Enchanted Instrument | tool | 7 | bard |
+| [D1] Enchanted Lantern | tool | 7 | all_skills |
+| [D1] Enchanted Lens | tool | 7 | discover |
+| [D1] Enchanted Lockpick | tool | 7 | plunder |
+| [D1] Enchanted Mortar | tool | 7 | brew |
+| [D1] Enchanted Notch | tool | 7 | sight |
+| [D1] Enchanted Orb | tool | 7 | focus |
+| [D1] Enchanted Pickaxe | tool | 7 | mine |
+| [D1] Enchanted Pommel | tool | 7 | strike |
+| [D1] Enchanted Prism | tool | 7 | imbue |
+| [D1] Enchanted Relic | tool | 7 | spirit |
+| [D1] Enchanted Rod | tool | 7 | fish |
+| [D1] Enchanted Salve | tool | 7 | life |
+| [D1] Enchanted Scales | tool | 7 | barter |
+| [D1] Enchanted Shim | tool | 7 | defend |
+| [D1] Enchanted Sickle | tool | 7 | forage |
+| [D1] Enchanted Skillet | tool | 7 | cook |
+| [D1] Enchanted Skull | tool | 7 | delve |
+| [D1] Enchanted Spring | tool | 7 | dodge |
+| [D1] Enchanted Trainers | tool | 7 | vigor |
+| [D1] Enchanted Trowel | tool | 7 | farm |
+| [D1] Lucky Charm | tool | 7 | luck |
+| [D2] Culling Knife | tool | 8 | slay |
+| [D2] Enchanted Bowstring | tool | 8 | draw |
+| [D2] Enchanted Catalyst | tool | 8 | surge |
+| [D2] Enchanted Censer | tool | 8 | alms |
+| [D2] Enchanted Chisel | tool | 8 | craft |
+| [D2] Enchanted Conduit | tool | 8 | invoke |
+| [D2] Enchanted Fortification | tool | 8 | fortify |
+| [D2] Enchanted Grip | tool | 8 | heft |
+| [D2] Enchanted Hammer | tool | 8 | smith |
+| [D2] Enchanted Instrument | tool | 8 | bard |
+| [D2] Enchanted Lantern | tool | 8 | all_skills |
+| [D2] Enchanted Lens | tool | 8 | discover |
+| [D2] Enchanted Lockpick | tool | 8 | plunder |
+| [D2] Enchanted Mortar | tool | 8 | brew |
+| [D2] Enchanted Notch | tool | 8 | sight |
+| [D2] Enchanted Orb | tool | 8 | focus |
+| [D2] Enchanted Pickaxe | tool | 8 | mine |
+| [D2] Enchanted Pommel | tool | 8 | strike |
+| [D2] Enchanted Prism | tool | 8 | imbue |
+| [D2] Enchanted Relic | tool | 8 | spirit |
+| [D2] Enchanted Rod | tool | 8 | fish |
+| [D2] Enchanted Salve | tool | 8 | life |
+| [D2] Enchanted Scales | tool | 8 | barter |
+| [D2] Enchanted Shim | tool | 8 | defend |
+| [D2] Enchanted Sickle | tool | 8 | forage |
+| [D2] Enchanted Skillet | tool | 8 | cook |
+| [D2] Enchanted Skull | tool | 8 | delve |
+| [D2] Enchanted Spring | tool | 8 | dodge |
+| [D2] Enchanted Trainers | tool | 8 | vigor |
+| [D2] Enchanted Trowel | tool | 8 | farm |
+| [D2] Lucky Charm | tool | 8 | luck |
+
+### Raw Materials
+
+62 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| [T0] Copper Ore | 0 | mine | 3 | False |  |
+| [T0] Dim Essence | 0 | invoke | 3 | False |  |
+| [T0] Hawk Seed | 0 | farm | 3 | False |  |
+| [T0] Leather | 0 | forage | 3 | False |  |
+| [T0] Mystic Bud | 0 | farm | 3 | False |  |
+| [T0] Raw Shrimp | 0 | fish | 3 | False |  |
+| [T0] Shell Leaf | 0 | farm | 3 | False |  |
+| [T0] Skirmish Root | 0 | farm | 3 | False |  |
+| [T1] Faint Essence | 1 | invoke | 5 | False |  |
+| [T1] Linen | 1 | forage | 5 | False |  |
+| [T1] Raw Perch | 1 | fish | 5 | False |  |
+| [T1] Tin Ore | 1 | mine | 5 | False |  |
+| [T2] Calm Bloom | 2 | farm | 10 | False |  |
+| [T2] Iron Ore | 2 | mine | 10 | False |  |
+| [T2] Pale Essence | 2 | invoke | 10 | False |  |
+| [T2] Raw Crab | 2 | fish | 10 | False |  |
+| [T2] Silk | 2 | forage | 10 | False |  |
+| [T3] Aluminum Ore | 3 | mine | 17 | False |  |
+| [T3] Bright Essence | 3 | invoke | 17 | False |  |
+| [T3] Hide | 3 | forage | 17 | False |  |
+| [T3] Raw Lobster | 3 | fish | 17 | False |  |
+| [T3] Swift Stem | 3 | farm | 17 | False |  |
+| [T4] Arcane Bud | 4 | farm | 31 | False |  |
+| [T4] Barrier Leaf | 4 | farm | 31 | False |  |
+| [T4] Battle Root | 4 | farm | 31 | False |  |
+| [T4] Eagle Seed | 4 | farm | 31 | False |  |
+| [T4] Fur | 4 | forage | 31 | False |  |
+| [T4] Glowing Essence | 4 | invoke | 31 | False |  |
+| [T4] Mithril Ore | 4 | mine | 31 | False |  |
+| [T4] Raw Squid | 4 | fish | 31 | False |  |
+| [T5] Radiant Essence | 5 | invoke | 57 | False |  |
+| [T5] Raw Octopus | 5 | fish | 57 | False |  |
+| [T5] Scales | 5 | forage | 57 | False |  |
+| [T5] Serene Bloom | 5 | farm | 57 | False |  |
+| [T5] Titanium Ore | 5 | mine | 57 | False |  |
+| [T6] Blazing Essence | 6 | invoke | 102 | False |  |
+| [T6] Dragonhide | 6 | forage | 102 | False |  |
+| [T6] Fleet Stem | 6 | farm | 102 | False |  |
+| [T6] Platinum Ore | 6 | mine | 102 | False |  |
+| [T6] Raw Manta | 6 | fish | 102 | False |  |
+| [T7] Chitin | 7 | forage | 184 | False |  |
+| [T7] Iridium Ore | 7 | mine | 184 | False |  |
+| [T7] Prismatic Essence | 7 | invoke | 184 | False |  |
+| [T7] Raw Stinger | 7 | fish | 184 | False |  |
+| [T8] Astral Essence | 8 | invoke | 331 | False |  |
+| [T8] Condor Seed | 8 | farm | 331 | False |  |
+| [T8] Cosmic Bud | 8 | farm | 331 | False |  |
+| [T8] Fortress Leaf | 8 | farm | 331 | False |  |
+| [T8] Moonweave | 8 | forage | 331 | False |  |
+| [T8] Raw Jelly | 8 | fish | 331 | False |  |
+| [T8] Tranquil Bloom | 8 | farm | 331 | False |  |
+| [T8] Tungsten Ore | 8 | mine | 331 | False |  |
+| [T8] War Root | 8 | farm | 331 | False |  |
+| [T9] Celestial Essence | 9 | invoke | 595 | False |  |
+| [T9] Haste Stem | 9 | farm | 595 | False |  |
+| [T9] Obsidian Ore | 9 | mine | 595 | False |  |
+| [T9] Raw Shark | 9 | fish | 595 | False |  |
+| [T9] Starspun | 9 | forage | 595 | False |  |
+| [T10] Divine Essence | 10 | invoke | 1071 | False |  |
+| [T10] Raw Whale | 10 | fish | 1071 | False |  |
+| [T10] Starfallen Ore | 10 | mine | 1071 | False |  |
+| [T10] Voidcloth | 10 | forage | 1071 | False |  |
+
+### Processed Materials
+
+58 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| [T0] Charged Dim Essence | 0 | imbue | 5 | False |  |
+| [T0] Copper Bar | 0 | smith | 5 | False |  |
+| [T0] Leather Strips | 0 | craft | 5 | False |  |
+| [T0] Life Soup | 0 | brew | 4 | False | healHP: 3 |
+| [T0] Shrimp | 0 | cook | 5 | False | healHP: 6 |
+| [T1] Charged Faint Essence | 1 | imbue | 8 | False |  |
+| [T1] Life Soup | 1 | brew | 6 | False | healHP: 6 |
+| [T1] Linen Thread | 1 | craft | 8 | False |  |
+| [T1] Perch | 1 | cook | 8 | False | healHP: 12 |
+| [T1] Tin Bar | 1 | smith | 8 | False |  |
+| [T2] Calm Potion | 2 | brew | 15 | False | potionStyle: spirit |
+| [T2] Charged Pale Essence | 2 | imbue | 15 | False |  |
+| [T2] Crab | 2 | cook | 15 | False | healHP: 18 |
+| [T2] Iron Bar | 2 | smith | 15 | False |  |
+| [T2] Life Soup | 2 | brew | 12 | False | healHP: 9 |
+| [T2] Silk Thread | 2 | craft | 15 | False |  |
+| [T3] Aluminum Bar | 3 | smith | 26 | False |  |
+| [T3] Charged Bright Essence | 3 | imbue | 26 | False |  |
+| [T3] Life Soup | 3 | brew | 21 | False | healHP: 12 |
+| [T3] Lobster | 3 | cook | 26 | False | healHP: 24 |
+| [T3] Tanned Hide | 3 | craft | 26 | False |  |
+| [T4] Charged Glowing Essence | 4 | imbue | 47 | False |  |
+| [T4] Cured Fur | 4 | craft | 47 | False |  |
+| [T4] Life Soup | 4 | brew | 39 | False | healHP: 14 |
+| [T4] Mithril Bar | 4 | smith | 47 | False |  |
+| [T4] Squid | 4 | cook | 47 | False | healHP: 28 |
+| [T5] Charged Radiant Essence | 5 | imbue | 86 | False |  |
+| [T5] Life Soup | 5 | brew | 71 | False | healHP: 16 |
+| [T5] Octopus | 5 | cook | 86 | False | healHP: 32 |
+| [T5] Scaled Plates | 5 | craft | 86 | False |  |
+| [T5] Serene Potion | 5 | brew | 86 | False | potionStyle: spirit |
+| [T5] Titanium Bar | 5 | smith | 86 | False |  |
+| [T6] Charged Blazing Essence | 6 | imbue | 153 | False |  |
+| [T6] Dragonhide Plates | 6 | craft | 153 | False |  |
+| [T6] Life Soup | 6 | brew | 127 | False | healHP: 18 |
+| [T6] Manta | 6 | cook | 153 | False | healHP: 36 |
+| [T6] Platinum Bar | 6 | smith | 153 | False |  |
+| [T7] Charged Prismatic Essence | 7 | imbue | 276 | False |  |
+| [T7] Chitin Plates | 7 | craft | 276 | False |  |
+| [T7] Iridium Bar | 7 | smith | 276 | False |  |
+| [T7] Life Soup | 7 | brew | 230 | False | healHP: 20 |
+| [T7] Stinger | 7 | cook | 276 | False | healHP: 40 |
+| [T8] Charged Astral Essence | 8 | imbue | 497 | False |  |
+| [T8] Jelly | 8 | cook | 497 | False | healHP: 44 |
+| [T8] Life Soup | 8 | brew | 414 | False | healHP: 22 |
+| [T8] Moonweave Cloth | 8 | craft | 497 | False |  |
+| [T8] Tranquil Potion | 8 | brew | 497 | False | potionStyle: spirit |
+| [T8] Tungsten Bar | 8 | smith | 497 | False |  |
+| [T9] Charged Celestial Essence | 9 | imbue | 893 | False |  |
+| [T9] Life Soup | 9 | brew | 744 | False | healHP: 24 |
+| [T9] Obsidian Bar | 9 | smith | 893 | False |  |
+| [T9] Shark | 9 | cook | 893 | False | healHP: 48 |
+| [T9] Starspun Cloth | 9 | craft | 893 | False |  |
+| [T10] Charged Divine Essence | 10 | imbue | 1607 | False |  |
+| [T10] Life Soup | 10 | brew | 1339 | False | healHP: 26 |
+| [T10] Starfallen Bar | 10 | smith | 1607 | False |  |
+| [T10] Voidcloth Weave | 10 | craft | 1607 | False |  |
+| [T10] Whale | 10 | cook | 1607 | False | healHP: 52 |
+
+### Potions
+
+50 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| [T0] Hawk Potion | 0 | brew |  | False | potionStyle: ranged |
+| [T0] Mystic Potion | 0 | brew |  | False | potionStyle: magic |
+| [T0] Shell Potion | 0 | brew |  | False | potionStyle: defensive |
+| [T0] Skirmish Potion | 0 | brew |  | False | potionStyle: melee |
+| [T1] Hawk Potion | 1 | brew |  | False | potionStyle: ranged |
+| [T1] Mystic Potion | 1 | brew |  | False | potionStyle: magic |
+| [T1] Shell Potion | 1 | brew |  | False | potionStyle: defensive |
+| [T1] Skirmish Potion | 1 | brew |  | False | potionStyle: melee |
+| [T2] Hawk Potion | 2 | brew |  | False | potionStyle: ranged |
+| [T2] Mystic Potion | 2 | brew |  | False | potionStyle: magic |
+| [T2] Potion of Discovery | 2 | brew | 21 | False | potionStyle: discovery |
+| [T2] Shell Potion | 2 | brew |  | False | potionStyle: defensive |
+| [T2] Skirmish Potion | 2 | brew |  | False | potionStyle: melee |
+| [T3] Hawk Potion | 3 | brew |  | False | potionStyle: ranged |
+| [T3] Mystic Potion | 3 | brew |  | False | potionStyle: magic |
+| [T3] Shell Potion | 3 | brew |  | False | potionStyle: defensive |
+| [T3] Skirmish Potion | 3 | brew |  | False | potionStyle: melee |
+| [T3] Swift Potion | 3 | brew |  | False | potionStyle: movement |
+| [T4] Arcane Potion | 4 | brew |  | False | potionStyle: magic |
+| [T4] Barrier Potion | 4 | brew |  | False | potionStyle: defensive |
+| [T4] Battle Potion | 4 | brew |  | False | potionStyle: melee |
+| [T4] Eagle Potion | 4 | brew |  | False | potionStyle: ranged |
+| [T5] Arcane Potion | 5 | brew |  | False | potionStyle: magic |
+| [T5] Barrier Potion | 5 | brew |  | False | potionStyle: defensive |
+| [T5] Battle Potion | 5 | brew |  | False | potionStyle: melee |
+| [T5] Eagle Potion | 5 | brew |  | False | potionStyle: ranged |
+| [T5] Potion of Discovery | 5 | brew | 130 | False | potionStyle: discovery |
+| [T6] Arcane Potion | 6 | brew |  | False | potionStyle: magic |
+| [T6] Barrier Potion | 6 | brew |  | False | potionStyle: defensive |
+| [T6] Battle Potion | 6 | brew |  | False | potionStyle: melee |
+| [T6] Eagle Potion | 6 | brew |  | False | potionStyle: ranged |
+| [T6] Fleet Potion | 6 | brew |  | False | potionStyle: movement |
+| [T7] Arcane Potion | 7 | brew |  | False | potionStyle: magic |
+| [T7] Barrier Potion | 7 | brew |  | False | potionStyle: defensive |
+| [T7] Battle Potion | 7 | brew |  | False | potionStyle: melee |
+| [T7] Eagle Potion | 7 | brew |  | False | potionStyle: ranged |
+| [T8] Condor Potion | 8 | brew |  | False | potionStyle: ranged |
+| [T8] Cosmic Potion | 8 | brew |  | False | potionStyle: magic |
+| [T8] Fortress Potion | 8 | brew |  | False | potionStyle: defensive |
+| [T8] Potion of Discovery | 8 | brew | 869 | False | potionStyle: discovery |
+| [T8] War Potion | 8 | brew |  | False | potionStyle: melee |
+| [T9] Condor Potion | 9 | brew |  | False | potionStyle: ranged |
+| [T9] Cosmic Potion | 9 | brew |  | False | potionStyle: magic |
+| [T9] Fortress Potion | 9 | brew |  | False | potionStyle: defensive |
+| [T9] Haste Potion | 9 | brew |  | False | potionStyle: movement |
+| [T9] War Potion | 9 | brew |  | False | potionStyle: melee |
+| [T10] Condor Potion | 10 | brew |  | False | potionStyle: ranged |
+| [T10] Cosmic Potion | 10 | brew |  | False | potionStyle: magic |
+| [T10] Fortress Potion | 10 | brew |  | False | potionStyle: defensive |
+| [T10] War Potion | 10 | brew |  | False | potionStyle: melee |
+
+### Unfinished Potions
+
+15 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| (Unf) Arcane Potion |  | brew |  | False | potionStyle: magic |
+| (Unf) Barrier Potion |  | brew |  | False | potionStyle: defensive |
+| (Unf) Battle Potion |  | brew |  | False | potionStyle: melee |
+| (Unf) Condor Potion |  | brew |  | False | potionStyle: ranged |
+| (Unf) Cosmic Potion |  | brew |  | False | potionStyle: magic |
+| (Unf) Eagle Potion |  | brew |  | False | potionStyle: ranged |
+| (Unf) Fleet Potion |  | brew |  | False | potionStyle: movement |
+| (Unf) Fortress Potion |  | brew |  | False | potionStyle: defensive |
+| (Unf) Haste Potion |  | brew |  | False | potionStyle: movement |
+| (Unf) Hawk Potion |  | brew |  | False | potionStyle: ranged |
+| (Unf) Mystic Potion |  | brew |  | False | potionStyle: magic |
+| (Unf) Shell Potion |  | brew |  | False | potionStyle: defensive |
+| (Unf) Skirmish Potion |  | brew |  | False | potionStyle: melee |
+| (Unf) Swift Potion |  | brew |  | False | potionStyle: movement |
+| (Unf) War Potion |  | brew |  | False | potionStyle: melee |
+
+### Consumables
+
+11 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| [T1] Faulty Crystal | 0 |  |  |  | consumableType: teleport |
+| [T1] Small Combat Lamp | 0 |  |  |  | consumableType: combat_lamp |
+| [T1] Small Lamp | 0 |  |  |  | consumableType: lamp; xpMultiplier: 100 |
+| [T2] Medium Combat Lamp | 1 |  |  |  | consumableType: combat_lamp |
+| [T2] Medium Lamp | 1 |  |  |  | consumableType: lamp; xpMultiplier: 250 |
+| [T2] Stable Crystal | 1 |  |  |  | consumableType: teleport |
+| [T3] Large Combat Lamp | 2 |  |  |  | consumableType: combat_lamp |
+| [T3] Large Lamp | 2 |  |  |  | consumableType: lamp; xpMultiplier: 500 |
+| [T3] Perfect Crystal | 2 |  |  |  | consumableType: teleport |
+| [T4] Massive Combat Lamp | 3 |  |  |  | consumableType: combat_lamp |
+| [T4] Massive Lamp | 3 |  |  |  | consumableType: lamp; xpMultiplier: 1000 |
+
+### Gems
+
+5 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| [T1] Feeble Gem | 0 |  |  | True |  |
+| [T2] Dire Gem | 1 |  |  | True |  |
+| [T3] Savage Gem | 2 |  |  | True |  |
+| [T4] Fell Gem | 3 |  |  | True |  |
+| [T5] Ancient Gem | 4 |  |  | True |  |
+
+### Chests
+
+11 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| [T0] Treasure Chest | 0 |  | 100 | True |  |
+| [T1] Treasure Chest | 1 |  | 200 | True |  |
+| [T2] Treasure Chest | 2 |  | 300 | True |  |
+| [T3] Treasure Chest | 3 |  | 400 | True |  |
+| [T4] Treasure Chest | 4 |  | 500 | True |  |
+| [T5] Treasure Chest | 5 |  | 600 | True |  |
+| [T6] Treasure Chest | 6 |  | 700 | True |  |
+| [T7] Treasure Chest | 7 |  | 800 | True |  |
+| [T8] Treasure Chest | 8 |  | 900 | True |  |
+| [T9] Treasure Chest | 9 |  | 1000 | True |  |
+| [T10] Treasure Chest | 10 |  | 1100 | True |  |
+
+### Currency
+
+3 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| Bloodcoins | 0 |  | 0 | True |  |
+| Gold | 0 |  | 1 | True |  |
+| Scrap Coins | 0 |  | 1 | True |  |
+
+### Misc
+
+3 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| [T0] Barding Notes | 0 |  | 2 | False |  |
+| [T0] Jar of Dirt | 0 |  | 2 | False |  |
+| [T0] Jar of Sweat | 0 |  | 1 | False |  |
+
+### Virtual (scrap/internal)
+
+12 items.
+
+| Name | Tier | Skill | Value | Stackable | Notes |
+|---|---|---|---|---|---|
+| Scrap Bar | 0 |  | 1 | False |  |
+| Scrap Charged Essence | 0 |  | 1 | False |  |
+| Scrap Cooked Fish | 0 |  | 1 | False |  |
+| Scrap Essence | 0 |  | 1 | False |  |
+| Scrap Fish | 0 |  | 1 | False |  |
+| Scrap Herb | 0 |  | 1 | False |  |
+| Scrap Hide | 0 |  | 1 | False |  |
+| Scrap Leather | 0 |  | 1 | False |  |
+| Scrap Loot | 0 |  | 1 | False |  |
+| Scrap Notes | 0 |  | 1 | False |  |
+| Scrap Ore | 0 |  | 1 | False |  |
+| Scrap Potion | 0 |  | 1 | False |  |
+
+## Quests
+
+180 quests. Step dialogue/flavor text omitted for brevity — step
+`type` + target node covers the mechanical requirement. Full text lives at
+`https://scapewatch.com/shared/data/quests.json` if ever needed verbatim.
+
+| Quest | Level Reqs | Quest Reqs | Steps | XP Rewards | Item Rewards |
+|---|---|---|---|---|---|
+| The Longha Trade Route | Discover 1, Barter 1 |  | 3x visit | Discover +1650, Barter +1650, Alms +1200 | Gold x250, [T0] Leather Strips x15, 10 reroll credits |
+| The First Dig | Forage 25, Discover 25 |  | 4x visit | Forage +4500, Alms +4500 | [T2] Silk x25, Gold x4000, 50 reroll credits |
+| The Veil Threshold | Invoke 50, Discover 55, Slay 52 | ruincamp_first_dig | 4x visit, 1x kill | Invoke +53000, Discover +53000, Alms +53000 | [T2] Medium Combat Lamp x1, [T5] Charged Radiant Essence x15, Gold x60000, 90 reroll credits |
+| The Stone Empress Seal | Invoke 70, Discover 80, Slay 96 | veilbridge_threshold | 9x visit, 1x kill | Invoke +510000, Discover +510000, Alms +510000 | [T4] Massive Combat Lamp x2, [T3] Large Lamp x1, [T2] Stable Crystal x2, 70 reroll credits |
+| Ancient Evil Unbound | Slay 99, Invoke 80, Imbue 50, Discover 99 | ancient_stone_empress_seal | 13x visit, 3x kill | Invoke +360000, Discover +360000, Alms +360000 | [T4] Massive Combat Lamp x3, [T4] Massive Lamp x2, [T3] Perfect Crystal x5, [T10] Divine Essence x5, 115 reroll credits |
+| Drypocket Rift Split | Invoke 35, Imbue 30, Slay 44 |  | 3x visit, 1x kill | Invoke +14000, Imbue +14000, Alms +14000 | [T2] Medium Combat Lamp x1, [T3] Charged Bright Essence x25, Gold x8000, 75 reroll credits |
+| Glowrock Summoner Circle | Invoke 65, Imbue 50, Slay 70 | drypocket_rift_split | 4x visit, 2x kill | Invoke +93000, Imbue +93000, Alms +93000 | [T2] Medium Combat Lamp x1, [T3] Large Combat Lamp x1, [T5] Charged Radiant Essence x30, [T2] Stable Crystal x2, Gold x60000, 100 reroll credits |
+| The Ancient Pact Broken | Invoke 90, Imbue 50, Discover 80, Slay 94 | glowrock_summoner_circle | 10x visit, 3x kill | Invoke +425000, Imbue +425000, Alms +425000 | [T3] Large Combat Lamp x1, [T4] Massive Combat Lamp x2, [T4] Massive Lamp x1, [T3] Perfect Crystal x3, [T7] Charged Prismatic Essence x20, Gold x800000, 80 reroll credits |
+| Frostgate First Thaw | Discover 15 |  | 3x visit | Discover +1900, Alms +1900 | [T0] Leather x25, Gold x600, 20 reroll credits |
+| Icecap Pack Hunt | Craft 1, Slay 46, Discover 35 | frostgate_first_thaw | 3x visit, 1x kill | Craft +28500, Alms +28500 | [T2] Medium Combat Lamp x1, [T4] Fur x15, Gold x3500, 60 reroll credits |
+| Farnorth Glacier Run | Discover 60, Imbue 1, Cook 1 | icecap_pack_hunt | 6x visit | Discover +82000, Cook +82000, Alms +82000 | [T2] Stable Crystal x2, [T3] Large Lamp x1, [T4] Fur x40, Gold x25000, 65 reroll credits |
+| The Polar Summit | Discover 85, Forage 1, Vigor 1, Imbue 1, Slay 72 | farnorth_glacier_run | 10x visit, 2x kill | Discover +137000, Forage +137000, Vigor +137000, Alms +137000 | [T2] Medium Combat Lamp x2, [T3] Large Combat Lamp x2, [T4] Massive Lamp x1, [T3] Perfect Crystal x3, Gold x500000, 80 reroll credits |
+| The Wanderrest Camp | Slay 20 |  | 2x visit, 1x kill | Vigor +4200, Alms +4200 | [T1] Small Combat Lamp x1, Gold x400, [T0] Leather x20, 45 reroll credits |
+| The Sootstep Raid | Slay 45 | wanderrest_goblin_camp | 4x visit, 1x kill | Vigor +31500, Forage +31500, Alms +31500 | [T2] Medium Combat Lamp x2, Gold x20000, [T3] Hide x20, 40 reroll credits |
+| Warlord of the Wastes | Slay 75, Forage 50, Mine 50 | sootstep_orc_raid | 5x visit, 2x kill | Forage +185000, Mine +185000, Alms +185000 | [T2] Medium Combat Lamp x2, [T3] Large Combat Lamp x2, Gold x200000, [T5] Scales x15, 140 reroll credits |
+| The Missing Skiff | Fish 20 |  | 3x visit | Fish +3600, Alms +3600 | [T1] Raw Perch x30, Gold x500, 50 reroll credits |
+| Shadeshore Deep Run | Fish 60, Cook 1, Forage 50 | cropshore_missing_skiff | 5x visit | Fish +123000, Cook +123000, Alms +123000 | [T6] Raw Manta x25, [T6] Manta x15, Gold x8000, 80 reroll credits |
+| Woodwater Tidal Chase | Fish 75, Cook 1, Forage 50 | shadeshore_deep_run | 8x visit | Fish +139000, Cook +139000, Alms +139000 | [T7] Raw Stinger x20, [T7] Stinger x15, Gold x40000, 130 reroll credits |
+| The World Fish | Fish 90, Cook 80, Vigor 1, Discover 1 | woodwater_tidal_chase | 13x visit | Fish +435000, Cook +435000, Alms +435000 | [T10] Raw Whale x10, [T10] Whale x10, [T9] Raw Shark x15, [T9] Shark x15, Gold x500000, 75 reroll credits |
+| The Blighted Orchard | Farm 50, Cook 1 |  | 4x visit | Farm +44500, Cook +44500, Alms +44500 | [T2] Calm Bloom x25, [T3] Swift Stem x25, [T2] Calm Potion x10, Gold x1500, 80 reroll credits |
+| The Pinegap Archive | Farm 60 | tidefield_blighted_orchard | 6x visit | Farm +51000, Cook +51000, Alms +51000 | [T5] Serene Bloom x30, [T6] Fleet Stem x30, [T5] Serene Potion x15, [T6] Fleet Potion x10, [T2] Medium Lamp x1, 60 reroll credits |
+| The Lakeside Elixir | Farm 85, Brew 30, Slay 60 | pinegap_herbal_archive | 10x visit, 1x kill | Farm +225000, Brew +225000, Alms +225000 | [T2] Medium Combat Lamp x2, [T8] Tranquil Bloom x40, [T9] Haste Stem x30, [T8] Tranquil Potion x15, [T9] Haste Potion x10, [T3] Large Lamp x1, [T2] Stable Crystal x2, 140 reroll credits |
+| The Strange Seam | Mine 25, Smith 20 |  | 4x visit | Mine +7300, Smith +7300, Alms +7300 | [T2] Iron Ore x40, [T2] Iron Bar x20, Gold x800, 25 reroll credits |
+| The Forgotten Foundry | Smith 50, Discover 20, Mine 55 | gilshore_strange_seam | 5x visit | Smith +63000, Discover +63000, Alms +63000 | [T5] Titanium Ore x25, [T5] Titanium Bar x15, Gold x8000, 100 reroll credits |
+| The Master's Blueprint | Mine 80, Smith 50, Slay 80 | riverwatch_forgotten_foundry | 8x visit, 2x kill | Mine +158000, Smith +158000, Alms +158000 | [T3] Large Combat Lamp x2, [T8] Tungsten Bar x10, Gold x120000, 135 reroll credits |
+| The Starfallen Vein | Mine 95, Smith 95, Slay 92 | ironice_master_blueprint | 13x visit, 1x kill | Mine +365000, Smith +365000, Alms +365000 | [T4] Massive Combat Lamp x2, [T10] Starfallen Ore x20, [T10] Starfallen Bar x5, Gold x1500000, 55 reroll credits |
+| Longha Alley Smugglers | Plunder 10 |  | 5x visit | Plunder +3900, Barter +3900, Alms +3900 | Gold x1500, [T0] Leather x30, 25 reroll credits |
+| Shortha Runners | Plunder 40, Slay 39 | longha_syndicate_smugglers | 6x visit, 1x kill | Plunder +30500, Alms +30500 | [T2] Medium Combat Lamp x2, Gold x25000, [T2] Silk x20, 65 reroll credits |
+| The Redhelm Lieutenant | Plunder 70, Craft 70, Brew 60, Slay 76 | shortha_syndicate_runners | 6x visit, 2x kill | Plunder +112000, Craft +112000, Alms +112000 | [T3] Large Combat Lamp x2, [T3] Large Lamp x1, [T2] Stable Crystal x3, 70 reroll credits |
+| The Kingpin | Plunder 90, Craft 70, Slay 98 | redhelm_syndicate_lieutenant | 11x visit, 3x kill | Plunder +430000, Craft +430000, Alms +430000 | [T3] Large Combat Lamp x1, [T4] Massive Combat Lamp x2, [T4] Massive Lamp x2, [T3] Perfect Crystal x5, Gold x2000000, 105 reroll credits |
+| Caravan Defense | Farm 1, Slay 32, Barter 25 | longha_trade_route | 3x visit, 1x kill | Barter +15000, Alms +15000 | [T2] Medium Combat Lamp x1, Gold x1200, [T1] Linen x25, 35 reroll credits |
+| The Merchant Prince's Pact | Barter 55, Discover 1, Plunder 1 | caravan_defense | 5x visit | Barter +49500, Discover +49500, Alms +49500 | Gold x50000, [T2] Silk x20, [T3] Bright Essence x15, 90 reroll credits |
+| The World Market Charter | Barter 80, Plunder 80, Slay 76 | merchant_prince_pact | 8x visit, 2x kill | Barter +137000, Plunder +137000, Alms +137000 | [T3] Large Combat Lamp x2, Gold x750000, [T8] Moonweave x12, [T4] Glowing Essence x15, 115 reroll credits |
+| The Ridgemill Rising | Slay 40 |  | 3x visit, 1x kill | Forage +18500, Alms +18500 | [T2] Medium Combat Lamp x1, Gold x8000, [T3] Bright Essence x20, 30 reroll credits |
+| The Glowrock Lich | Slay 70 | ridgemill_skeleton_rising | 4x visit, 2x kill | Imbue +200000, Alms +200000 | [T2] Medium Combat Lamp x1, [T3] Large Combat Lamp x1, Gold x80000, [T3] Charged Bright Essence x15, [T7] Treasure Chest x1, 110 reroll credits |
+| The Winteredge Lord | Slay 89 | glowrock_savage_lich_pursuit | 9x visit, 2x kill | Discover +171000, Bard +171000, Alms +171000 | [T4] Massive Combat Lamp x2, [T3] Large Combat Lamp x2, Gold x600000, [T8] Moonweave x10, 150 reroll credits |
+| The Lost Verse | Bard 25 |  | 4x visit | Bard +6100, Discover +6100, Alms +6100 | Gold x1500, [T1] Linen x25, 50 reroll credits |
+| Summit and Storm | Bard 55 | highroot_lost_verse | 5x visit | Bard +43500, Alms +43500 | Gold x30000, [T2] Silk x20, [T3] Swift Potion x10, 55 reroll credits |
+| The Grand Performance | Bard 85, Slay 78, Brew 60, Cook 60 | peakwatch_summit_anthem | 10x visit, 1x kill | Bard +305000, Alms +305000 | [T3] Large Combat Lamp x2, [T3] Large Lamp x1, [T8] Moonweave x12, Gold x600000, 70 reroll credits |
+| The Grove's Gone Quiet | Forage 30 |  | 4x visit | Forage +14500, Craft +14500, Alms +14500 | [T0] Leather x30, [T0] Skirmish Root x20, 45 reroll credits |
+| The Canopy Song | Forage 50, Bard 50 | pinewrap_grove_quiet | 5x visit | Forage +43500, Bard +43500, Alms +43500 | [T2] Silk x20, [T2] Calm Bloom x15, [T2] Medium Lamp x1, 50 reroll credits |
+| The Root Council | Forage 70, Craft 70 | highroot_canopy_song | 6x visit | Forage +82000, Craft +82000, Alms +82000 | [T3] Hide x25, [T3] Tanned Hide x15, [T3] Large Lamp x1, 55 reroll credits |
+| The Worldtree Heart | Forage 95, Farm 90, Craft 80, Slay 90 | stillbark_root_council | 20x visit, 1x kill | Forage +355000, Farm +355000, Craft +355000, Alms +355000 | [T4] Massive Combat Lamp x2, [T4] Massive Lamp x1, [T10] Voidcloth x8, [T9] Starspun x8, 120 reroll credits |
+| The Lost Net | Fish 1 |  | 2x visit | Fish +650, Alms +650 | [T1] Raw Perch x20, Gold x100, 10 reroll credits |
+| Burnt Supper | Cook 1 |  | 3x visit | Cook +1100, Alms +1100 | [T0] Shrimp x30, Gold x250, 10 reroll credits |
+| Quarry Samples | Mine 1 |  | 3x visit | Mine +800, Alms +800 | [T0] Copper Ore x25, [T1] Tin Ore x25, 10 reroll credits |
+| Apprentice Gone | Smith 1 |  | 3x visit | Smith +1200, Alms +1200 | [T0] Copper Bar x15, [T1] Tin Bar x10, 5 reroll credits |
+| Herb Run | Forage 1 |  | 2x visit | Forage +450, Alms +450 | [T0] Hawk Seed x15, [T0] Skirmish Root x10, 5 reroll credits |
+| Studio Order | Craft 1 |  | 3x visit | Craft +1300, Alms +1300 | [T0] Leather Strips x15, [T1] Linen x20, 5 reroll credits |
+| The Broken Gate | Farm 1 |  | 2x visit | Farm +575, Alms +575 | [T0] Hawk Seed x15, [T0] Shell Leaf x10, 10 reroll credits |
+| The Lifted Purse | Plunder 1 |  | 2x visit | Plunder +775, Alms +775 | Gold x200, [T0] Leather x10, 10 reroll credits |
+| Stall Haggle | Barter 1 |  | 2x visit | Barter +600, Alms +600 | Gold x400, [T1] Linen x10, 10 reroll credits |
+| The Lost Map | Discover 1 |  | 2x visit | Discover +675, Alms +675 | Gold x350, [T0] Leather x15, 10 reroll credits |
+| The Long Haul | Vigor 1 |  | 2x visit | Vigor +650, Alms +650 | Gold x600, [T0] Jar of Sweat x5, 15 reroll credits |
+| Cropshore Skiff Charts | Fish 25 |  | 4x visit | Fish +6600, Alms +6600 | [T2] Raw Crab x30, Gold x400, 25 reroll credits |
+| Sandscale Burnt Supper | Cook 20 |  | 4x visit | Cook +9100, Alms +9100 | [T2] Crab x40, Gold x350, 25 reroll credits |
+| Snowthorn Caved Shaft | Mine 30 |  | 4x visit | Mine +10500, Alms +10500 | [T2] Iron Ore x40, Gold x600, 50 reroll credits |
+| Duneridge Split Anvil | Smith 30 |  | 4x visit | Smith +14000, Alms +14000 | [T2] Iron Bar x25, Gold x700, 30 reroll credits |
+| Pinewrap Pelt Quota | Forage 30 |  | 4x visit | Forage +12000, Alms +12000 | [T3] Hide x25, Gold x600, 25 reroll credits |
+| Duneridge Silk Run | Craft 20 |  | 4x visit | Craft +8000, Alms +8000 | [T2] Silk Thread x30, Gold x400, 35 reroll credits |
+| Drypocket Drained Crystal | Invoke 30 |  | 4x visit | Invoke +9300, Alms +9300 | [T3] Bright Essence x25, Gold x600, 55 reroll credits |
+| Sandscale Conduit Overcharge | Imbue 25 |  | 4x visit | Imbue +5400, Alms +5400 | [T2] Charged Pale Essence x20, Gold x500, 45 reroll credits |
+| Tidefield Vineyard Rot | Farm 50 |  | 4x visit | Farm +56000, Alms +56000 | [T3] Swift Stem x25, Gold x1500, 75 reroll credits |
+| Farmhold Sour Batch | Brew 25 |  | 4x visit | Brew +5100, Alms +5100 | [T2] Calm Potion x15, Gold x500, 30 reroll credits |
+| Kindleholm Lifted Coat | Plunder 25 |  | 4x visit | Plunder +6800, Alms +6800 | [T2] Silk x20, Scrap Coins x800, 20 reroll credits |
+| Reefrun Short Change | Barter 20 |  | 4x visit | Barter +4000, Alms +4000 | Gold x1200, Scrap Coins x25, 20 reroll credits |
+| Stillport Lost Verse | Bard 20 |  | 4x visit | Bard +4900, Alms +4900 | Gold x900, [T1] Linen x25, 25 reroll credits |
+| Pebblehill Drift Marker | Discover 25 |  | 4x visit | Discover +5300, Alms +5300 | Gold x600, [T0] Leather x25, 30 reroll credits |
+| Pinegap Lost Runner | Vigor 30 |  | 4x visit | Vigor +8700, Alms +8700 | [T0] Jar of Sweat x15, Gold x700, 25 reroll credits |
+| Frostgate Pantry Bones | Slay 26 |  | 3x visit, 1x kill | Cook +6100, Alms +6100 | [T1] Small Combat Lamp x2, Gold x700, 50 reroll credits |
+| Wanderrest Lake Rat | Slay 31 |  | 3x visit, 1x kill | Fish +17000, Alms +17000 | [T2] Medium Combat Lamp x1, Gold x900, [T3] Hide x15, 40 reroll credits |
+| Ridgemill Grove Bones | Slay 36 |  | 3x visit, 1x kill | Forage +8400, Alms +8400 | [T2] Medium Combat Lamp x2, Gold x1100, [T2] Charged Pale Essence x12, 40 reroll credits |
+| Sandscale Lake Run | Fish 40 |  | 4x visit | Fish +26000, Alms +26000 | [T3] Raw Lobster x30, [T4] Raw Squid x15, 60 reroll credits |
+| Glowrock Bakery Rush | Cook 42 |  | 5x visit | Cook +23500, Alms +23500 | [T3] Lobster x25, Gold x4000, 65 reroll credits |
+| Ironice Smithy Order | Smith 40, Mine 20 |  | 4x visit | Smith +34000, Mine +34000, Alms +34000 | [T4] Mithril Bar x20, [T4] Mithril Ore x30, 55 reroll credits |
+| Snowthorn Deep Shaft | Mine 44 |  | 5x visit | Mine +20500, Alms +20500 | [T4] Mithril Ore x40, [T3] Aluminum Ore x20, 75 reroll credits |
+| Pinewrap Wilds Walker | Forage 42 |  | 4x visit | Forage +23500, Alms +23500 | [T3] Hide x25, [T4] Fur x20, 30 reroll credits |
+| Duneridge Studio Commission | Craft 45 |  | 5x visit | Craft +18000, Alms +18000 | [T3] Tanned Hide x25, [T4] Cured Fur x15, 35 reroll credits |
+| Lastlight Obelisk Charge | Invoke 40 |  | 4x visit | Invoke +19000, Alms +19000 | [T3] Bright Essence x30, [T3] Charged Bright Essence x15, 50 reroll credits |
+| Veilbridge Arc Repair | Imbue 40 |  | 4x visit | Imbue +26000, Alms +26000 | [T3] Charged Bright Essence x20, [T4] Charged Glowing Essence x10, 55 reroll credits |
+| Ridgemill Battle Root Order | Farm 40 |  | 5x visit | Farm +38000, Alms +38000 | [T4] Battle Root x30, [T3] Hide x15, 30 reroll credits |
+| Battlefrost Brewery Warmer | Brew 40 |  | 4x visit | Brew +30000, Alms +30000 | [T5] Serene Potion x15, [T2] Calm Bloom x25, 55 reroll credits |
+| Icelock Hideout Clearance | Plunder 40 |  | 5x visit | Plunder +37500, Alms +37500 | Gold x5000, [T2] Silk x20, 65 reroll credits |
+| Riverwatch Market Audit | Barter 40 |  | 4x visit | Barter +33000, Alms +33000 | Gold x6000, [T2] Silk x15, 25 reroll credits |
+| Dustclaw Inn Residency | Bard 43 |  | 5x visit | Bard +28000, Alms +28000 | Gold x5000, [T2] Calm Potion x15, 45 reroll credits |
+| Drypocket Survey Drift | Discover 40 |  | 4x visit | Discover +32500, Alms +32500 | [T1] Faulty Crystal x3, Gold x3000, 45 reroll credits |
+| Sootstep Trail Runner | Vigor 41 |  | 5x visit | Vigor +23500, Alms +23500 | [T0] Jar of Sweat x15, Gold x4000, 55 reroll credits |
+| Icecap Gnoll Thinning | Slay 46 |  | 3x visit, 1x kill | Alms +35500 | [T2] Medium Combat Lamp x2, [T4] Fur x20, 35 reroll credits |
+| Glowrock Lich Warding | Slay 48, Imbue 40 |  | 4x visit, 1x kill | Imbue +22500, Alms +22500 | [T2] Medium Combat Lamp x2, [T4] Charged Glowing Essence x15, 60 reroll credits |
+| Sandscale Lake Run | Fish 50, Cook 20 |  | 5x visit | Fish +42500, Cook +42500, Alms +42500 | [T3] Raw Lobster x40, [T3] Lobster x30, 80 reroll credits |
+| The Lastlight Banquet | Cook 52 |  | 5x visit | Cook +37000, Alms +37000 | [T5] Octopus x40, [T3] Raw Lobster x30, 45 reroll credits |
+| Snowthorn Lower Seam | Mine 54, Smith 50 |  | 5x visit | Mine +43500, Smith +43500, Alms +43500 | [T5] Titanium Ore x25, [T5] Titanium Bar x10, 55 reroll credits |
+| Dustclaw Foundry Order | Smith 56, Mine 50 |  | 5x visit | Smith +65000, Mine +65000, Alms +65000 | [T5] Titanium Bar x15, [T6] Platinum Ore x10, 30 reroll credits |
+| Pinewrap Wilds Cull | Forage 50, Craft 50 |  | 5x visit | Forage +31500, Craft +31500, Alms +31500 | [T5] Scales x25, [T5] Scaled Plates x10, 45 reroll credits |
+| Pinewrap Workshop Order | Craft 53, Forage 50 |  | 5x visit | Craft +32000, Forage +32000, Alms +32000 | [T5] Scaled Plates x15, [T6] Dragonhide x20, 30 reroll credits |
+| Veilbridge Rift Survey | Invoke 51 |  | 5x visit | Invoke +32000, Alms +32000 | [T5] Radiant Essence x25, [T5] Charged Radiant Essence x10, 45 reroll credits |
+| Veilbridge Arc Tuning | Imbue 55 |  | 5x visit | Imbue +48000, Alms +48000 | [T5] Charged Radiant Essence x15, [T5] Radiant Essence x20, 40 reroll credits |
+| The Stillbark Orchard Frost | Farm 50 |  | 5x visit | Farm +73000, Alms +73000 | [T5] Serene Bloom x20, [T3] Swift Stem x15, 40 reroll credits |
+| Dustclaw Apothecary Stock | Brew 58 |  | 5x visit | Brew +81000, Alms +81000 | [T2] Calm Bloom x15, [T2] Calm Potion x10, 45 reroll credits |
+| Sandport Sting Setup | Plunder 52 |  | 5x visit | Plunder +67000, Alms +67000 | Gold x25000, 85 reroll credits |
+| Riverwatch Market Audit | Barter 51 |  | 5x visit | Barter +59000, Alms +59000 | Gold x22000, 30 reroll credits |
+| Glowrock Court Recital | Bard 53 |  | 5x visit | Bard +31500, Alms +31500 | Gold x30000, [T1] Small Lamp x15, 85 reroll credits |
+| The Highroot Expedition | Discover 55 |  | 5x visit | Discover +66000, Alms +66000 | Gold x35000, [T4] Fur x15, 70 reroll credits |
+| Sandscale Valley Drill | Vigor 50 |  | 5x visit | Vigor +45000, Alms +45000 | [T0] Jar of Sweat x50, [T6] Fleet Potion x5, 70 reroll credits |
+| The Icelock Thaw | Slay 51 |  | 4x visit, 1x kill | Plunder +67000, Alms +67000 | [T2] Medium Combat Lamp x2, Gold x15000, 55 reroll credits |
+| Veilbridge Mushroom Clearance | Slay 52, Fish 50 |  | 4x visit, 1x kill | Fish +39000, Alms +39000 | [T2] Medium Combat Lamp x2, Gold x18000, 50 reroll credits |
+| The Battlefrost Golem Breach | Slay 58 |  | 4x visit, 1x kill | Smith +43000, Alms +43000 | [T2] Medium Combat Lamp x3, Gold x22000, [T4] Mithril Bar x1, 45 reroll credits |
+| Stillbark Deep Haul | Fish 60 |  | 5x visit | Fish +120000, Alms +120000 | [T6] Raw Manta x20, Gold x18000, 65 reroll credits |
+| Snowthorn Mithril Shaft | Mine 62 |  | 5x visit | Mine +53000, Alms +53000 | [T4] Mithril Ore x25, [T3] Aluminum Bar x15, 40 reroll credits |
+| Pinewrap Wild Canopy | Forage 60 |  | 5x visit | Forage +77000, Alms +77000 | [T6] Dragonhide x12, [T5] Scales x18, 45 reroll credits |
+| The Stillbark Obelisk Silence | Invoke 65 |  | 5x visit | Invoke +97000, Alms +97000 | [T6] Blazing Essence x18, [T6] Charged Blazing Essence x8, 80 reroll credits |
+| Stillbark Orchard Blight | Farm 60 |  | 5x visit | Farm +120000, Invoke +120000, Alms +120000 | [T6] Fleet Stem x15, [T5] Serene Bloom x20, 50 reroll credits |
+| Sandport Underground Lift | Plunder 65, Barter 50 |  | 5x visit | Plunder +59000, Barter +59000, Alms +59000 | Gold x35000, [T2] Stable Crystal x25, 75 reroll credits |
+| The Highroot Court Recital | Bard 62 |  | 5x visit | Bard +68000, Alms +68000 | Gold x12000, [T7] Chitin x5, 85 reroll credits |
+| The Timberchill Expedition Map | Discover 64, Forage 20 |  | 5x visit | Discover +100000, Vigor +100000, Alms +100000 | [T4] Fur x20, Gold x15000, 70 reroll credits |
+| Drypocket Pit Circuit | Vigor 60 |  | 5x visit | Vigor +90000, Alms +90000 | [T0] Jar of Sweat x8, Gold x9000, 95 reroll credits |
+| The Glowrock Feast Order | Cook 60 |  | 5x visit | Cook +48500, Alms +48500 | [T6] Manta x25, Gold x10000, 50 reroll credits |
+| Riverwatch Foundry Pour | Smith 60 |  | 5x visit | Smith +80000, Alms +80000 | [T6] Platinum Bar x8, [T5] Titanium Bar x2, Gold x15000, 35 reroll credits |
+| Pinewrap Workshop Run | Craft 60 |  | 5x visit | Craft +112000, Forage +112000, Alms +112000 | [T6] Dragonhide Plates x10, [T6] Dragonhide x14, Gold x12000, 60 reroll credits |
+| Veilbridge Arc Rebind | Imbue 60, Invoke 60 |  | 5x visit | Imbue +96000, Invoke +96000, Alms +96000 | [T6] Charged Blazing Essence x10, [T6] Blazing Essence x8, Gold x12000, 50 reroll credits |
+| Battlefrost Brewery Batch | Brew 60 |  | 5x visit | Brew +63000, Cook +63000, Alms +63000 | [T8] Tranquil Potion x15, [T6] Fleet Potion x12, 75 reroll credits |
+| Riverwatch Market Audit | Barter 60 |  | 5x visit | Barter +87000, Cook +87000, Alms +87000 | Gold x30000, 100 reroll credits |
+| Grimstone Savage Planting | Slay 60, Mine 80 |  | 4x visit, 1x kill | Mine +198000, Imbue +198000, Alms +198000 | [T2] Medium Combat Lamp x2, [T6] Platinum Ore x8, Gold x12000, 90 reroll credits |
+| Highroot Lizard Hunt | Slay 63 |  | 4x visit, 1x kill | Forage +106000, Alms +106000 | [T3] Large Combat Lamp x1, [T6] Dragonhide x12, Gold x14000, 65 reroll credits |
+| The Drypocket Beholder | Slay 65 |  | 5x visit, 1x kill | Invoke +119000, Alms +119000 | [T3] Large Combat Lamp x2, [T5] Radiant Essence x10, 70 reroll credits |
+| The Stillbark Gorgon Road | Slay 67 |  | 4x visit, 1x kill | Invoke +130000, Alms +130000 | [T3] Large Combat Lamp x2, [T2] Stable Crystal x10, 85 reroll credits |
+| The Glowrock Chapel Lich | Slay 66 |  | 4x visit, 1x kill | Imbue +86000, Alms +86000 | [T3] Large Combat Lamp x2, [T5] Charged Radiant Essence x5, [T5] Radiant Essence x8, 45 reroll credits |
+| The Lastlight Vampire Dusk | Slay 69, Fish 60 |  | 5x visit, 1x kill | Invoke +70000, Imbue +70000, Alms +70000 | [T3] Large Combat Lamp x2, [T9] Raw Shark x6, [T6] Treasure Chest x8, 45 reroll credits |
+| The Driftmast Silence | Invoke 70 |  | 7x visit | Invoke +205000, Imbue +205000, Alms +205000 | [T7] Prismatic Essence x30, [T7] Charged Prismatic Essence x15, Gold x60000, 75 reroll credits |
+| The Grimstone Ledge | Mine 80 |  | 8x visit | Mine +265000, Smith +265000, Alms +265000 | [T9] Obsidian Ore x25, [T9] Obsidian Bar x10, Gold x200000, 95 reroll credits |
+| The Timberchill Expedition | Discover 70 |  | 6x visit | Discover +97000, Bard +97000, Alms +97000 | [T1] Faulty Crystal x3, [T2] Stable Crystal x1, [T4] Fur x20, 95 reroll credits |
+| The Veilbridge Circuit | Imbue 70, Invoke 70 |  | 7x visit | Imbue +163000, Invoke +163000, Alms +163000 | [T3] Charged Bright Essence x20, [T7] Prismatic Essence x10, Gold x75000, 105 reroll credits |
+| The Stillbark Blight | Farm 70 |  | 7x visit | Farm +165000, Forage +165000, Alms +165000 | [T8] War Root x15, [T8] Fortress Leaf x15, [T8] Tranquil Bloom x10, 110 reroll credits |
+| The Glowrock Anthem | Bard 70 |  | 6x visit | Bard +235000, Cook +235000, Alms +235000 | Gold x60000, [T3] Lobster x40, [T9] Haste Potion x5, 45 reroll credits |
+| The Ridgetop Run | Vigor 70 |  | 6x visit | Vigor +183000, Discover +183000, Alms +183000 | [T9] Haste Potion x10, [T6] Fleet Potion x10, Gold x40000, 80 reroll credits |
+| The Lastlight Bake | Cook 70 |  | 6x visit | Cook +185000, Brew +185000, Alms +185000 | [T6] Manta x50, [T5] Octopus x30, Gold x50000, 95 reroll credits |
+| The Sandscale Wreck | Fish 70, Slay 78 |  | 6x visit, 1x kill | Fish +83000, Cook +83000, Alms +83000 | [T3] Large Combat Lamp x2, [T6] Raw Manta x40, Gold x120000, 95 reroll credits |
+| The Pinewrap Raid | Forage 70, Slay 74 |  | 6x visit, 1x kill | Forage +200000, Craft +200000, Alms +200000 | [T3] Large Combat Lamp x2, [T7] Chitin x20, Gold x90000, 45 reroll credits |
+| The Battlefrost Seal | Smith 50, Imbue 50, Slay 70 |  | 5x visit, 1x kill | Smith +95000, Imbue +95000, Alms +95000 | [T3] Large Combat Lamp x2, [T8] Tungsten Bar x8, [T7] Charged Prismatic Essence x10, 50 reroll credits |
+| The Snowthorn Pack | Mine 50, Slay 72 |  | 5x visit, 1x kill | Mine +103000, Farm +103000, Alms +103000 | [T3] Large Combat Lamp x2, [T7] Iridium Ore x25, Gold x70000, 40 reroll credits |
+| The Pinegap Burglary | Craft 20, Slay 76 |  | 6x visit, 1x kill | Craft +180000, Plunder +180000, Alms +180000 | [T3] Large Combat Lamp x2, Gold x100000, 95 reroll credits |
+| The Icelock Breach | Discover 50, Slay 70 |  | 5x visit, 1x kill | Discover +225000, Plunder +225000, Alms +225000 | [T3] Large Combat Lamp x2, [T2] Stable Crystal x2, Gold x55000, 70 reroll credits |
+| The Highroot Sting | Plunder 70, Slay 63 |  | 6x visit, 1x kill | Plunder +95000, Bard +95000, Alms +95000 | [T3] Large Combat Lamp x1, Gold x80000, [T8] Moonweave x12, 95 reroll credits |
+| The Ledge Collapse | Mine 80, Imbue 80 |  | 7x visit | Mine +330000, Imbue +330000, Alms +330000 | [T8] Tungsten Bar x12, [T7] Charged Prismatic Essence x10, Gold x400000, 80 reroll credits |
+| Ice Break Run | Fish 80, Imbue 80 |  | 8x visit | Fish +290000, Imbue +290000, Alms +290000 | [T10] Raw Whale x15, [T8] Charged Astral Essence x12, Gold x380000, 65 reroll credits |
+| The Highroot Raid | Slay 80, Mine 80, Forage 80 |  | 8x visit, 2x kill | Mine +168000, Forage +168000, Alms +168000 | [T3] Large Combat Lamp x3, [T8] Moonweave x12, [T8] Treasure Chest x10, Gold x450000, 90 reroll credits |
+| The Deep Grove | Forage 80, Craft 80 |  | 9x visit | Forage +270000, Craft +270000, Alms +270000 | [T9] Starspun x8, [T8] Moonweave x12, Gold x380000, 100 reroll credits |
+| The Long Supply | Slay 80, Discover 80, Fish 60, Cook 80 |  | 9x visit, 2x kill | Discover +245000, Cook +245000, Alms +245000 | [T3] Large Combat Lamp x3, [T8] Treasure Chest x8, [T10] Raw Whale x10, Gold x500000, 115 reroll credits |
+| The Rift Seal | Invoke 90, Imbue 80 |  | 11x visit | Invoke +480000, Imbue +480000, Alms +480000 | [T9] Charged Celestial Essence x26, [T3] Bright Essence x6, Gold x1200000, 70 reroll credits |
+| The Ancient Lizardman | Slay 90, Forage 80, Mine 80, Bard 90 | highroot_lizardman_raid | 10x visit, 1x kill | Forage +450000, Bard +450000, Alms +450000 | [T4] Massive Combat Lamp x3, [T10] Voidcloth x10, [T9] Starspun x12, Gold x1500000, 90 reroll credits |
+| A Polite Farewell | Invoke 95, Slay 98 | winteredge_polite_audience | 6x visit, 2x kill | Invoke +185000, Discover +185000, Bard +185000, Alms +185000 | [T4] Massive Combat Lamp x4, Gold x500000, [T8] Moonweave x15, [T3] Perfect Crystal x3, 125 reroll credits |
+| Archrest Cartograph Expedition | Discover 50 |  | 5x visit | Discover +30000, Bard +30000, Alms +30000 | Gold x7000, [T3] Large Lamp x1, 30 reroll credits |
+| The Salt-Stained Map | Fish 60, Forage 50 |  | 6x visit | Fish +67000, Forage +67000, Alms +67000 | Gold x8000, [T2] Stable Crystal x2, [T2] Medium Lamp x1, 65 reroll credits |
+| The Cook's Five Pans | Cook 50 |  | 5x visit | Cook +55000, Alms +55000 | Gold x6000, [T2] Medium Lamp x1, 30 reroll credits |
+| The Smaller Racket | Plunder 55 | longha_fence_new_tip | 5x visit | Plunder +46000, Farm +46000, Fish +46000, Alms +46000 | Gold x15000, [T3] Raw Lobster x20, [T2] Medium Lamp x1, 100 reroll credits |
+| Fernstead Feast Competition | Cook 25 |  | 4x visit | Cook +5600, Barter +5600, Alms +5600 | Gold x500, [T2] Crab x10, 20 reroll credits |
+| The Forager's Long Path | Forage 40 |  | 5x visit | Forage +22000, Alms +22000 | Gold x1, [T4] Fur x15, 30 reroll credits |
+| Gallowfrost Miners' Banquet | Cook 45 |  | 5x visit | Cook +19000, Mine +19000, Alms +19000 | Gold x4000, [T4] Squid x10, 40 reroll credits |
+| Giantkeep Pinnacle View | Discover 70, Vigor 80 |  | 6x visit | Discover +138000, Vigor +138000, Alms +138000 | Gold x12000, [T3] Large Lamp x1, [T2] Stable Crystal x2, 105 reroll credits |
+| The Goose Problem | Farm 1 |  | 3x visit | Farm +525, Alms +525 | [T0] Skirmish Root x20, Gold x50, 15 reroll credits |
+| Icemast Ice Fishing Master | Fish 55 |  | 5x visit | Fish +61000, Cook +61000, Alms +61000 | Gold x6000, [T5] Raw Octopus x15, 55 reroll credits |
+| Icevein Frozen Seam | Mine 60 |  | 5x visit | Mine +109000, Discover +109000, Alms +109000 | Gold x7000, [T6] Platinum Ore x20, 45 reroll credits |
+| The Wagon Wheel | Bard 10 |  | 3x visit | Bard +2100, Alms +2100 | Gold x500, 10 reroll credits |
+| Littlecamp Deep Hollows | Forage 50, Discover 50 |  | 5x visit | Forage +28000, Discover +28000, Alms +28000 | Gold x4000, [T6] Dragonhide x8, 30 reroll credits |
+| The Fence's New Tip | Plunder 30 |  | 4x visit | Plunder +16500, Fish +16500, Alms +16500 | Gold x1500, [T3] Raw Lobster x10, 40 reroll credits |
+| The Vanishing Letters | Barter 55, Bard 40, Plunder 20 |  | 6x visit | Barter +34000, Bard +34000, Plunder +34000, Alms +34000 | Gold x5000, [T2] Stable Crystal x2, 55 reroll credits |
+| The Master Bard's Circuit | Bard 65 |  | 6x visit | Bard +129000, Alms +129000 | Gold x15000, [T3] Large Lamp x1, 85 reroll credits |
+| Merryholm Obelisk Resonance | Invoke 60 |  | 5x visit | Invoke +135000, Imbue +135000, Alms +135000 | Gold x7000, [T6] Blazing Essence x30, 60 reroll credits |
+| The Pinegap Cellar | Brew 40, Discover 40, Farm 40 |  | 5x visit | Brew +28000, Discover +28000, Farm +28000, Alms +28000 | Gold x2000, [T2] Stable Crystal x1, [T2] Calm Bloom x3, 55 reroll credits |
+| The Pickled Eels | Brew 20, Cook 20 |  | 3x visit | Brew +5800, Cook +5800, Alms +5800 | [T2] Calm Potion x5, Gold x500, 35 reroll credits |
+| The Nephew | Plunder 65, Slay 74 | shortha_nephew_missing | 5x visit, 1x kill | Plunder +135000, Alms +135000 | [T3] Large Combat Lamp x1, Gold x40000, 60 reroll credits |
+| Seasonfort Craft Fair | Craft 35 |  | 4x visit | Craft +18500, Forage +18500, Alms +18500 | Gold x2500, [T3] Tanned Hide x15, 20 reroll credits |
+| The Captain's Nephew | Discover 40 |  | 4x visit | Discover +30500, Vigor +30500, Bard +30500, Alms +30500 | Gold x5000, [T2] Silk x20, 30 reroll credits |
+| The Silent Imbue Circuit | Imbue 55 |  | 5x visit | Imbue +60000, Alms +60000 | Gold x18000, [T6] Charged Blazing Essence x5, 70 reroll credits |
+| Splitstone Wild Feast | Cook 20 |  | 4x visit | Cook +5000, Forage +5000, Alms +5000 | Gold x300, [T2] Crab x8, 30 reroll credits |
+| Echoes Under Stillbark | Forage 70, Invoke 65 |  | 7x visit | Forage +184000, Invoke +184000, Farm +184000, Alms +184000 | Gold x15000, [T3] Perfect Crystal x1, [T3] Large Lamp x1, 75 reroll credits |
+| The Long Brew | Brew 60 |  | 5x visit | Brew +75000, Alms +75000 | Gold x20000, [T9] Haste Potion x1, 40 reroll credits |
+| The Trader's Long Road | Barter 50 |  | 5x visit | Barter +21500, Alms +21500 | Gold x14000, 60 reroll credits |
+| The Wax Seal Inquiry | Plunder 20, Slay 39 |  | 5x visit, 1x kill | Plunder +14500, Alms +14500 | [T2] Medium Combat Lamp x1, Gold x1000, 35 reroll credits |
+| A Polite Audience | Discover 80, Cook 80 |  | 5x visit | Vigor +235000, Discover +235000, Cook +235000, Alms +235000 | Gold x80000, [T3] Perfect Crystal x5, [T3] Large Lamp x1, [T6] Treasure Chest x1, 140 reroll credits |
+
+### Quest Steps (detail)
+
+Collapsed by quest — visit/kill/collect targets only, no dialogue.
+
+**The Longha Trade Route** (`longha_trade_route`)
+1. [visit] Speak to the Longha trade master (longha_bank)
+2. [visit] Establish trade at the Longha Market (longha_market)
+3. [visit] Report to the trade master (longha_bank)
+
+**The First Dig** (`ruincamp_first_dig`)
+1. [visit] Meet the archaeologist at Ruincamp Bank (ruincamp_bank)
+2. [visit] Clear spoil from the dig (ruincamp_wilds)
+3. [visit] Descend into the chamber (ruincamp_pit)
+4. [visit] Return to the archaeologist (ruincamp_bank)
+
+**The Veil Threshold** (`veilbridge_threshold`)
+1. [visit] Speak to the Ruincamp arcanist (ruincamp_bank)
+2. [visit] Plot the crossing at the cartograph (ruincamp_cartograph)
+3. [visit] Open the rift at the bridge (veilbridge_rift)
+4. [kill] Cut down the fungus at the threshold (savage_mushroom)
+5. [visit] Report back to the arcanist (ruincamp_bank)
+
+**The Stone Empress Seal** (`ancient_stone_empress_seal`)
+1. [visit] Speak to the Ruincamp keeper (ruincamp_bank)
+2. [visit] Confirm the chamber route at the cartograph (ruincamp_cartograph)
+3. [visit] Draw the first anchor at the rift (veilbridge_rift)
+4. [visit] Cross the watcher line (ancient_beholder)
+5. [visit] Reach the chamber door (ancient_gorgon)
+6. [kill] Put down the gorgon (ancient_gorgon)
+7. [visit] Re-tie the seal at the rift (veilbridge_rift)
+8. [visit] Set the seal at the door (ancient_gorgon)
+9. [visit] Log the resealing at the cartograph (ruincamp_cartograph)
+10. [visit] Bring the seal back to the keeper (ruincamp_bank)
+
+**Ancient Evil Unbound** (`ancient_evil_unbound`)
+1. [visit] Meet the seal keeper at Ruincamp (ruincamp_bank)
+2. [visit] Confirm the chamber line at the cartograph (ruincamp_cartograph)
+3. [visit] Set the first anchor at the rift (veilbridge_rift)
+4. [visit] Charge the second anchor at the font (glowrock_font)
+5. [visit] Cross the outer ring (ancient_lizardman)
+6. [kill] Cut down the first guardian (ancient_lizardman)
+7. [visit] Press to the second ring (ancient_demon)
+8. [kill] Break the second guardian (ancient_demon)
+9. [visit] Approach the inner court (ancient_vampire)
+10. [visit] Re-set the first anchor (veilbridge_rift)
+11. [visit] Enter the chamber (ancient_lich)
+12. [kill] End the lich-king (ancient_lich)
+13. [visit] Close the binding at the font (glowrock_font)
+14. [visit] Mark the chamber closed (ruincamp_cartograph)
+15. [visit] Release the anchors at the rift (veilbridge_rift)
+16. [visit] Report bindings to the gate captain (veilbridge_bank)
+
+**Drypocket Rift Split** (`drypocket_rift_split`)
+1. [visit] Meet the ward-tender at Drypocket Bank (drypocket_bank)
+2. [visit] Inspect the split at the crystal (drypocket_crystal)
+3. [kill] Put down the bargain debtor (dire_imp)
+4. [visit] Re-pour the ward at the font (drypocket_font)
+
+**Glowrock Summoner Circle** (`glowrock_summoner_circle`)
+1. [visit] Meet the ward-tender at Glowrock Bank (glowrock_bank)
+2. [visit] Find the binding circle in the court (glowrock_court)
+3. [visit] Trace the summoning at the Veilbridge Rift (veilbridge_rift)
+4. [kill] Silence the first signed debtor (dire_imp)
+5. [kill] Break the circle's enforcer (fell_lesser_demon)
+6. [visit] Burn the seals at the font (glowrock_font)
+
+**The Ancient Pact Broken** (`ancient_demon_pact_broken`)
+1. [visit] Check the Drypocket ward (drypocket_font)
+2. [visit] Meet the bard at the Sootstep campfire (sootstep_campfire)
+3. [visit] Stage at Sootstep Bank (sootstep_bank)
+4. [visit] Cut the binding sigil (sootstep_sigil)
+5. [visit] Channel the rift origin (sootstep_crystal)
+6. [kill] Cut down a herald (fell_lesser_demon)
+7. [visit] Recover the original pact (sootstep_venture)
+8. [visit] Confirm the terms with the old ward-tender (sootstep_campfire)
+9. [kill] Cut down the contract enforcer (fell_greater_demon)
+10. [visit] Cut the banishing sigil (sootstep_sigil)
+11. [visit] Bind the pact to a haft (sootstep_workbench)
+12. [kill] End the ancient demon (ancient_demon)
+13. [visit] Re-pour the Drypocket ward (drypocket_font)
+
+**Frostgate First Thaw** (`frostgate_first_thaw`)
+1. [visit] Meet the surveyor at Frostgate Bank (frostgate_bank)
+2. [visit] Plant the first marker at the survey (frostgate_survey)
+3. [visit] Bring the readings back to the surveyor (frostgate_bank)
+
+**Icecap Pack Hunt** (`icecap_pack_hunt`)
+1. [visit] Report to the camp at Icecap Bank (icecap_bank)
+2. [visit] Fit the spears at the workbench (icecap_workbench)
+3. [kill] Drop the lead gnoll (dire_gnoll)
+4. [visit] Bring the pelt back to the camp (icecap_bank)
+
+**Farnorth Glacier Run** (`farnorth_glacier_run`)
+1. [visit] Break camp at Icecap Bank (icecap_bank)
+2. [visit] Cross to Farnorth Bank (farnorth_bank)
+3. [visit] Charge the route sigils at the font (farnorth_font)
+4. [visit] Scout to the Timberchill expedition (timberchill_expedition)
+5. [visit] Cook the night meal at the spit (farnorth_spit)
+6. [visit] Bring the maps to Farnorth Bank (farnorth_bank)
+
+**The Polar Summit** (`timberchill_polar_summit`)
+1. [visit] Final resupply at Farnorth Bank (farnorth_bank)
+2. [visit] Reach the Timberchill base camp (timberchill_bank)
+3. [visit] Drill the rope team at the yard (timberchill_yard)
+4. [visit] Cut hardy moss at the patch (timberchill_patch)
+5. [visit] Survey the lower ridge (timberchill_expedition)
+6. [kill] Break the lower pack (savage_gnoll)
+7. [visit] Stop at Farnorth Bank for fuel (farnorth_bank)
+8. [visit] Re-imbue the sigil chain (farnorth_font)
+9. [visit] Pick the summit line (timberchill_expedition)
+10. [kill] Drive off the upper pack (fell_gnoll)
+11. [visit] Rope up for the summit push (timberchill_yard)
+12. [visit] Bring the cartographer down (timberchill_bank)
+
+**The Wanderrest Camp** (`wanderrest_goblin_camp`)
+1. [visit] Meet the militia sergeant at Wanderrest Bank (wanderrest_bank)
+2. [visit] Follow the trail west (wanderrest_trail)
+3. [kill] Burn the camp and drop the sentry (feeble_goblin)
+
+**The Sootstep Raid** (`sootstep_orc_raid`)
+1. [visit] Brief with the watch at Sootstep Bank (sootstep_bank)
+2. [visit] Track the raiders along the trail (sootstep_trail)
+3. [visit] Set the ambush in the grove (sootstep_grove)
+4. [kill] Drop the raid captain (dire_orc)
+5. [visit] Report back to the watch captain (sootstep_bank)
+
+**Warlord of the Wastes** (`warlord_of_the_wastes`)
+1. [visit] Compare notes with the Wanderrest sergeant (wanderrest_bank)
+2. [visit] Scout the Wanderrest forward den (wanderrest_den)
+3. [kill] Cut down the goblin lieutenant (savage_goblin)
+4. [visit] Cross to Sootstep and meet the watch (sootstep_bank)
+5. [visit] Approach the crater stronghold (sootstep_crater)
+6. [kill] End the warlord (fell_orc)
+7. [visit] Return to Wanderrest with the banner (wanderrest_bank)
+
+**The Missing Skiff** (`cropshore_missing_skiff`)
+1. [visit] Speak to the harbormaster at Cropshore (cropshore_bank)
+2. [visit] Walk the seaside for wreckage (cropshore_seaside)
+3. [visit] Bring the oar to the harbormaster (cropshore_bank)
+
+**Shadeshore Deep Run** (`shadeshore_deep_run`)
+1. [visit] Report to the Shadeshore harbormaster (shadeshore_bank)
+2. [visit] Run the deep lines off Shadeshore (shadeshore_coast)
+3. [visit] Cook the strange catch on the spit (shadeshore_spit)
+4. [visit] Show the cook to the den's tracker (shadeshore_den)
+5. [visit] Return the report to the harbormaster (shadeshore_bank)
+
+**Woodwater Tidal Chase** (`woodwater_tidal_chase`)
+1. [visit] Meet the Woodwater harbormaster (woodwater_bank)
+2. [visit] Cast for sign at the seaside (woodwater_seaside)
+3. [visit] Walk the coast trail west (woodwater_trail)
+4. [visit] Set a longer line off Shadeshore (shadeshore_coast)
+5. [visit] Cook bait at the spit (shadeshore_spit)
+6. [visit] Watch the water from the den (shadeshore_den)
+7. [visit] Race back to the Woodwater dock (woodwater_seaside)
+8. [visit] Report the chase to the harbormaster (woodwater_bank)
+
+**The World Fish** (`winteredge_world_fish`)
+1. [visit] Plan the hunt at Winteredge (winteredge_bank)
+2. [visit] Haul gear up the coast trail (winteredge_trail)
+3. [visit] Rig the heavy lines at the coast (winteredge_coast)
+4. [visit] Scout the abyss shelf (winteredge_venture)
+5. [visit] Set the second line at the coast (winteredge_coast)
+6. [visit] Wait out the night at the campfire (winteredge_campfire)
+7. [visit] Pull the world-fish to the rocks (winteredge_coast)
+8. [visit] Weigh the catch at Winteredge (winteredge_bank)
+9. [visit] Butcher and cook the first cuts (winteredge_kitchen)
+10. [visit] Deliver the Woodwater share (woodwater_bank)
+11. [visit] Deliver the Shadeshore share (shadeshore_bank)
+12. [visit] Deliver the Cropshore share (cropshore_bank)
+13. [visit] Close the hunt at Winteredge (winteredge_bank)
+
+**The Blighted Orchard** (`tidefield_blighted_orchard`)
+1. [visit] Meet the orchard keeper (tidefield_orchard)
+2. [visit] Cut samples from the vineyard rows (tidefield_vineyard)
+3. [visit] Boil the samples at the spit (tidefield_spit)
+4. [visit] Bring the findings to the orchard keeper (tidefield_orchard)
+
+**The Pinegap Archive** (`pinegap_herbal_archive`)
+1. [visit] Ask after the archive at Pinegap Bank (pinegap_bank)
+2. [visit] Find the archivist above the workbench (pinegap_workbench)
+3. [visit] Pick fresh cuttings from the plot (pinegap_plot)
+4. [visit] Test the half-recipe at the hearth (pinegap_hearth)
+5. [visit] Copy the brewer's annotated pages (pinegap_workbench)
+6. [visit] Pack out for Sandscale (pinegap_bank)
+
+**The Lakeside Elixir** (`sandscale_lakeside_elixir`)
+1. [visit] Find the brewer's notes at Sandscale Bank (sandscale_bank)
+2. [visit] Cut war root from the wilds (sandscale_wilds)
+3. [visit] Wade the shallows for tranquil bloom (sandscale_lake)
+4. [kill] Cut down the bloom-guard (savage_plant)
+5. [visit] Reduce the lake plants at the cauldron (sandscale_cauldron)
+6. [visit] Pack the reduction for Lastlight (sandscale_bank)
+7. [visit] Check in at Lastlight Bank (lastlight_bank)
+8. [visit] Meet the brewer at the cauldron (lastlight_cauldron)
+9. [visit] Temper the wash at the arc (lastlight_arc)
+10. [visit] Bottle the finished wash (lastlight_cauldron)
+11. [visit] Deliver the wash to the orchard keeper (tidefield_orchard)
+
+**The Strange Seam** (`gilshore_strange_seam`)
+1. [visit] Meet the prospector at the quarry (gilshore_quarry)
+2. [visit] Check the survey records (gilshore_survey)
+3. [visit] Test the sample at the anvil (gilshore_anvil)
+4. [visit] Bring the verdict back to the prospector (gilshore_quarry)
+
+**The Forgotten Foundry** (`riverwatch_forgotten_foundry`)
+1. [visit] Ask after old foundry records (riverwatch_market)
+2. [visit] Walk the archive shelves (riverwatch_prospect)
+3. [visit] Cut foundry firewood from the meadow (riverwatch_meadow)
+4. [visit] Light the foundry forge (riverwatch_foundry)
+5. [visit] Report the fire is lit (riverwatch_market)
+
+**The Master's Blueprint** (`ironice_master_blueprint`)
+1. [visit] Get vault clearance in Ironice (ironice_bank)
+2. [visit] Cut the vault key from quarry stone (ironice_quarry)
+3. [visit] Brace yourself in the yard (ironice_yard)
+4. [visit] Sharpen tools at the smithy (ironice_smithy)
+5. [visit] Pack rations for the descent (ironice_kitchen)
+6. [visit] Enter the vault through the quarry shaft (ironice_quarry)
+7. [kill] Put down the first warden (fell_ghost)
+8. [kill] Put down the inner warden (fell_lizardman)
+9. [visit] Bring the blueprint to the smithy (ironice_smithy)
+10. [visit] Log the blueprint with the banker (ironice_bank)
+
+**The Starfallen Vein** (`starfallen_vein_strike`)
+1. [visit] Stage supplies at Snowthorn (snowthorn_bank)
+2. [visit] Sink the approach shaft (snowthorn_shaft)
+3. [visit] Test the approach vein (snowthorn_vein)
+4. [visit] Cross over to Grimstone (grimstone_bank)
+5. [visit] Take the high ledge and the sentinel (grimstone_ledge)
+6. [visit] Charge a strike sigil at the arc (grimstone_arc)
+7. [kill] End the inner sentinel (ancient_beholder)
+8. [visit] Strike the starfallen vein (grimstone_ledge)
+9. [visit] Bank the haul in Grimstone (grimstone_bank)
+10. [visit] Smelt the first starfallen ore (riverwatch_foundry)
+11. [visit] Cool the bar in the river field (riverwatch_field)
+12. [visit] Finish the first starfallen bar (riverwatch_foundry)
+13. [visit] Register the bar at the market (riverwatch_market)
+14. [visit] Bring the bar to the prospector (gilshore_quarry)
+
+**Longha Alley Smugglers** (`longha_syndicate_smugglers`)
+1. [visit] Meet the fence at Longha Bank (longha_bank)
+2. [visit] Tail the courier in the alley (longha_alley)
+3. [visit] Watch the handoff at the market (longha_market)
+4. [visit] Trace the lockbox to the stash (longha_racket)
+5. [visit] Bring the ledgers to the fence (longha_bank)
+
+**Shortha Runners** (`shortha_syndicate_runners`)
+1. [visit] Show the fence the wax seal (longha_bank)
+2. [visit] Cross to Shortha southbank (shortha_southbank)
+3. [visit] Ambush the runner in the alley (shortha_alley)
+4. [visit] Set the sting at the warehouse (shortha_sting)
+5. [kill] Put down the muscle (dire_orc)
+6. [visit] Bust the hideout (shortha_hideout)
+7. [visit] Report back to the captain (shortha_southbank)
+
+**The Redhelm Lieutenant** (`redhelm_syndicate_lieutenant`)
+1. [visit] Find the lieutenant's broker (redhelm_bank)
+2. [visit] Forge the courier seal (redhelm_workshop)
+3. [visit] Buy a sleeping draught (redhelm_apothecary)
+4. [visit] Slip into the lieutenant's office (redhelm_hideout)
+5. [kill] Silence the office guard (fell_imp)
+6. [visit] Doctor the ledgers (redhelm_workshop)
+7. [kill] Confront the lieutenant (fell_orc)
+8. [visit] Hand the books to the fence (longha_bank)
+
+**The Kingpin** (`syndicate_kingpin`)
+1. [visit] Plan the raid with the fence (longha_bank)
+2. [visit] Breach the Longha cell (longha_underground)
+3. [kill] Drop the Longha captain (fell_orc)
+4. [visit] Resupply at Longha Bank (longha_bank)
+5. [visit] Meet the Shortha captain (shortha_southbank)
+6. [visit] Breach the Shortha cell (shortha_underground)
+7. [kill] Cut down the Shortha enforcer (fell_greater_demon)
+8. [visit] Cross to the north dock (shortha_northbank)
+9. [visit] Make contact in Redhelm (redhelm_bank)
+10. [visit] Clear the Redhelm cell (redhelm_hideout)
+11. [visit] Track him through the workshop (redhelm_workshop)
+12. [kill] Face the Kingpin (ancient_vampire)
+13. [visit] Burn the syndicate roster (longha_syndicate)
+14. [visit] Return to the fence (longha_bank)
+
+**Caravan Defense** (`caravan_defense`)
+1. [visit] Meet the wagonmaster at Cropshore Bank (cropshore_bank)
+2. [visit] Load the grain at Cropshore Field (cropshore_field)
+3. [kill] Drop the ambusher on the road (dire_goblin)
+4. [visit] Deliver the caravan to Longha Bank (longha_bank)
+
+**The Merchant Prince's Pact** (`merchant_prince_pact`)
+1. [visit] Present yourself at Sandport Bank (sandport_bank)
+2. [visit] Meet the prince at his private shop (sandport_shops)
+3. [visit] Track the lost warehouse (sandport_expedition)
+4. [visit] Recover the prince's cargo (sandport_underground)
+5. [visit] Return the pact to the prince (sandport_shops)
+
+**The World Market Charter** (`world_market_charter`)
+1. [visit] Open the charter at Longha Market (longha_market)
+2. [visit] Collect the Sandport seal (sandport_shops)
+3. [visit] Collect the Shortha seal (shortha_market)
+4. [visit] Collect the Redhelm seal (redhelm_stalls)
+5. [visit] Convene at Redhelm Bank (redhelm_bank)
+6. [kill] Break the ambush on the return road (fell_orc)
+7. [visit] Trace the saboteurs to a cell (longha_syndicate)
+8. [kill] Put down the cell enforcer (fell_imp)
+9. [visit] Stand the signing at Longha Court (longha_court)
+10. [visit] Open the market at Longha Market (longha_market)
+
+**The Ridgemill Rising** (`ridgemill_skeleton_rising`)
+1. [visit] Meet the reeve at Ridgemill Bank (ridgemill_bank)
+2. [visit] Search the grove for the source (ridgemill_grove)
+3. [kill] Put down the dire skeleton (dire_skeleton)
+4. [visit] Report back to the reeve (ridgemill_bank)
+
+**The Glowrock Lich** (`glowrock_savage_lich_pursuit`)
+1. [visit] Find the magistrate at Glowrock Bank (glowrock_bank)
+2. [visit] Ask the bards what they've heard (glowrock_court)
+3. [visit] Interview the baker who saw him (glowrock_bakery)
+4. [kill] Cut down the apprentice (dire_lich)
+5. [visit] Read the residue at the font (glowrock_font)
+6. [kill] End the savage lich (savage_lich)
+
+**The Winteredge Lord** (`winteredge_fell_vampire_lord`)
+1. [visit] Meet the harbormaster at Winteredge Bank (winteredge_bank)
+2. [visit] Hear out the innkeeper (winteredge_kitchen)
+3. [visit] Inspect the drained livestock (winteredge_plot)
+4. [visit] Scout the estate grounds (winteredge_venture)
+5. [visit] Follow the trail to the gate (winteredge_trail)
+6. [visit] Collect the priest's seal (winteredge_bank)
+7. [kill] Cut down the thrall at the door (savage_vampire)
+8. [visit] Rest at the campfire until dawn (winteredge_campfire)
+9. [visit] Walk the drive at first light (winteredge_trail)
+10. [visit] Cross the manor to the sitting room (winteredge_venture)
+11. [kill] End the fell vampire lord (fell_vampire)
+
+**The Lost Verse** (`highroot_lost_verse`)
+1. [visit] Meet the bard at Highroot Bank (highroot_bank)
+2. [visit] Search the expedition for the fragment (highroot_expedition)
+3. [visit] Test the meter at Highroot Court (highroot_court)
+4. [visit] Sing the verse back to the bard (highroot_bank)
+
+**Summit and Storm** (`peakwatch_summit_anthem`)
+1. [visit] Begin the anthem at Peakwatch (peakwatch_bank)
+2. [visit] Rehearse the anthem at the Peakwatch Tavern (peakwatch_tavern)
+3. [visit] Stage for the Icecap leg (icecap_bank)
+4. [visit] Sing the storm verse at Icecap (icecap_campfire)
+5. [visit] Close the anthem at Icecap (icecap_bank)
+
+**The Grand Performance** (`shiverhaven_grand_performance`)
+1. [visit] Meet the bard at Shiverhaven Bank (shiverhaven_bank)
+2. [visit] Buy throat tonic at the apothecary (shiverhaven_apothecary)
+3. [visit] Pick up the green room rider (shiverhaven_bakery)
+4. [visit] Rehearse the first three verses (shiverhaven_amphitheatre)
+5. [visit] Have the chimes tuned at the anvil (shiverhaven_anvil)
+6. [visit] Rehearse the last three verses (shiverhaven_amphitheatre)
+7. [visit] Check the back exits before the show (shiverhaven_alley)
+8. [visit] Walk to the amphitheatre with the bard (shiverhaven_bank)
+9. [visit] Perform the full anthem (shiverhaven_amphitheatre)
+10. [kill] Face what woke (fell_ghost)
+11. [visit] Return to the bard (shiverhaven_bank)
+
+**The Grove's Gone Quiet** (`pinewrap_grove_quiet`)
+1. [visit] Meet the forager at Pinewrap Bank (pinewrap_bank)
+2. [visit] Walk the wilds with the forager (pinewrap_wilds)
+3. [visit] Take the sample to the workshop (pinewrap_workshop)
+4. [visit] Bring the finding back to the forager (pinewrap_bank)
+
+**The Canopy Song** (`highroot_canopy_song`)
+1. [visit] Find the bard at Highroot Bank (highroot_bank)
+2. [visit] Gather canopy specimens at the grove (highroot_grove)
+3. [visit] Set up the harmonic at the court (highroot_court)
+4. [visit] Re-measure under the western canopy (highroot_grove)
+5. [visit] Bring the notes back to the bank (highroot_bank)
+
+**The Root Council** (`stillbark_root_council`)
+1. [visit] Present the notes at Stillbark Bank (stillbark_bank)
+2. [visit] Address the council at the obelisk (stillbark_obelisk)
+3. [visit] Cut offerings at the Breakwood grove (breakwood_grove)
+4. [visit] Shape the offering at the workshop (pinewrap_workshop)
+5. [visit] Present the offering at the orchard (stillbark_orchard)
+6. [visit] Confirm the agreement at the bank (stillbark_bank)
+
+**The Worldtree Heart** (`worldtree_heart`)
+1. [visit] Plan the Worldtree pilgrimage at Stillbark (stillbark_bank)
+2. [visit] Sample the Stillbark Orchard (stillbark_orchard)
+3. [visit] Read the Stillbark Obelisk (stillbark_obelisk)
+4. [visit] Pack for the Pinewrap leg (stillbark_bank)
+5. [visit] Arrive at Pinewrap (pinewrap_bank)
+6. [visit] Forage the Pinewrap Wilds (pinewrap_wilds)
+7. [visit] Carve the Pinewrap totem (pinewrap_workshop)
+8. [visit] Stage for the Highroot ascent (pinewrap_bank)
+9. [visit] Arrive at Highroot (highroot_bank)
+10. [visit] Hunt the heart in the Highroot Grove (highroot_grove)
+11. [visit] Brief the council at Highroot Court (highroot_court)
+12. [kill] Slay the Ancient Lizardman (ancient_lizardman)
+13. [visit] Retrieve the heart from the grove (highroot_grove)
+14. [visit] Stage the descent (highroot_bank)
+15. [visit] Pass through Pinewrap (pinewrap_bank)
+16. [visit] Plant a sapling in the Wilds (pinewrap_wilds)
+17. [visit] Pass through Pinewrap again (pinewrap_bank)
+18. [visit] Arrive home at Stillbark (stillbark_bank)
+19. [visit] Plant the heart in the Stillbark Orchard (stillbark_orchard)
+20. [visit] Read the obelisk again (stillbark_obelisk)
+21. [visit] Report to the keeper (stillbark_bank)
+
+**The Lost Net** (`cropshore_lost_net`)
+1. [visit] Meet the fisher at Cropshore Bank (cropshore_bank)
+2. [visit] Work the net at Cropshore Seaside (cropshore_seaside)
+
+**Burnt Supper** (`kindleholm_burnt_supper`)
+1. [visit] Talk to the cook at Kindleholm Inn (kindleholm_inn)
+2. [visit] Cook a fresh batch at the hearth (kindleholm_hearth)
+3. [visit] Bring the supper to the inn (kindleholm_inn)
+
+**Quarry Samples** (`gilshore_quarry_samples`)
+1. [visit] Find the foreman at Gilshore Bank (gilshore_bank)
+2. [visit] Cut samples at the quarry (gilshore_quarry)
+3. [visit] Drop the samples with the foreman (gilshore_bank)
+
+**Apprentice Gone** (`grainrock_apprentice_gone`)
+1. [visit] Talk to the smith at Grainrock Bank (grainrock_bank)
+2. [visit] Finish the bars at the anvil (grainrock_anvil)
+3. [visit] Hand the bars to the smith (grainrock_bank)
+
+**Herb Run** (`pebblehill_herb_run`)
+1. [visit] Visit the granny at Pebblehill Bank (pebblehill_bank)
+2. [visit] Pick the herbs from the thicket (pebblehill_thicket)
+
+**Studio Order** (`sandport_studio_order`)
+1. [visit] Meet the crafter at Sandport Bank (sandport_bank)
+2. [visit] Stitch the straps at the studio (sandport_studio)
+3. [visit] Deliver the strap sets (sandport_bank)
+
+**The Broken Gate** (`hillfarm_broken_gate`)
+1. [visit] Talk to the gardener at Hillfarm Bank (hillfarm_bank)
+2. [visit] Replant the rows at the garden (hillfarm_garden)
+
+**The Lifted Purse** (`reefrun_lifted_purse`)
+1. [visit] See the fence at Reefrun Bank (reefrun_bank)
+2. [visit] Work the alley for the dipper (reefrun_alley)
+
+**Stall Haggle** (`reefrun_stall_haggle`)
+1. [visit] Meet the stallkeeper at Reefrun Bank (reefrun_bank)
+2. [visit] Haggle at the Reefrun Stalls (reefrun_stalls)
+
+**The Lost Map** (`wanderrest_lost_map`)
+1. [visit] Find the surveyor at Wanderrest Bank (wanderrest_bank)
+2. [visit] Search the Wanderrest survey post (wanderrest_survey)
+
+**The Long Haul** (`farmhold_long_haul`)
+1. [visit] See the carter at Farmhold Bank (farmhold_bank)
+2. [visit] Walk the grain down the valley (farmhold_valley)
+
+**Cropshore Skiff Charts** (`cropshore_skiff_charts`)
+1. [visit] Find the skipper at Cropshore Bank (cropshore_bank)
+2. [visit] Walk the seaside and mark the run (cropshore_seaside)
+3. [visit] Cut the field on the way back (cropshore_field)
+4. [visit] Hand the slate to the skipper (cropshore_bank)
+
+**Sandscale Burnt Supper** (`sandscale_spit_burnt_supper`)
+1. [visit] Meet the cook at Sandscale Bank (sandscale_bank)
+2. [visit] Pull fresh crab from the pool (sandscale_pool)
+3. [visit] Cook the catch on the spit (sandscale_spit)
+4. [visit] Run supper back to the cook (sandscale_bank)
+
+**Snowthorn Caved Shaft** (`snowthorn_vein_caved_shaft`)
+1. [visit] Meet the foreman at Snowthorn Bank (snowthorn_bank)
+2. [visit] Sample the new seam at the vein (snowthorn_vein)
+3. [visit] Check the deep shaft for water (snowthorn_shaft)
+4. [visit] Report back to the foreman (snowthorn_bank)
+
+**Duneridge Split Anvil** (`duneridge_smithy_split_anvil`)
+1. [visit] Find the smith at Duneridge Bank (duneridge_bank)
+2. [visit] Strip ore from the vein (duneridge_vein)
+3. [visit] Smelt the bars at the smithy (duneridge_smithy)
+4. [visit] Stack the bars at the bank (duneridge_bank)
+
+**Pinewrap Pelt Quota** (`pinewrap_wilds_pelt_quota`)
+1. [visit] Meet the tanner at Pinewrap Bank (pinewrap_bank)
+2. [visit] Work the wilds for hides (pinewrap_wilds)
+3. [visit] Cure the haul at the workshop (pinewrap_workshop)
+4. [visit] Return to the tanner (pinewrap_bank)
+
+**Duneridge Silk Run** (`duneridge_studio_silk_run`)
+1. [visit] Speak to the tailor at Duneridge Bank (duneridge_bank)
+2. [visit] Cut silk from the patch (duneridge_patch)
+3. [visit] Spin the sashes at the studio (duneridge_studio)
+4. [visit] Bring the sashes back (duneridge_bank)
+
+**Drypocket Drained Crystal** (`drypocket_crystal_drained`)
+1. [visit] Meet the scholar at Drypocket Bank (drypocket_bank)
+2. [visit] Test the crystal in the field (drypocket_crystal)
+3. [visit] Refill from the font (drypocket_font)
+4. [visit] Tell the scholar what you found (drypocket_bank)
+
+**Sandscale Conduit Overcharge** (`sandscale_conduit_overcharge`)
+1. [visit] Meet the keeper at Sandscale Bank (sandscale_bank)
+2. [visit] Tap the conduit and channel it off (sandscale_conduit)
+3. [visit] Dump the charge at Drypocket Font (drypocket_font)
+4. [visit] Report the readings to Drypocket (drypocket_bank)
+
+**Tidefield Vineyard Rot** (`tidefield_vineyard_rot`)
+1. [visit] Speak to the grower at Tidefield Bank (tidefield_bank)
+2. [visit] Cut clean stems in the orchard (tidefield_orchard)
+3. [visit] Graft the stems onto the vineyard (tidefield_vineyard)
+4. [visit] Return to the grower (tidefield_bank)
+
+**Farmhold Sour Batch** (`farmhold_brewery_sour_batch`)
+1. [visit] Meet the brewer at Farmhold Bank (farmhold_bank)
+2. [visit] Pick fresh blooms at the plot (farmhold_plot)
+3. [visit] Run the new batch in the brewery (farmhold_brewery)
+4. [visit] Hand a sample to the brewer (farmhold_bank)
+
+**Kindleholm Lifted Coat** (`kindleholm_hideout_lifted_coat`)
+1. [visit] Find the fence at Kindleholm Bank (kindleholm_bank)
+2. [visit] Ask quiet questions at the inn (kindleholm_inn)
+3. [visit] Lean on the lifter at the hideout (kindleholm_hideout)
+4. [visit] Drop the lifted coat at Glowrock (glowrock_bank)
+
+**Reefrun Short Change** (`reefrun_stalls_short_change`)
+1. [visit] Talk to the stallholder at Reefrun Bank (reefrun_bank)
+2. [visit] Work a shift at the stalls (reefrun_stalls)
+3. [visit] Trail the regular to the alley (reefrun_alley)
+4. [visit] Hand the punch to the stallholder (reefrun_bank)
+
+**Stillport Lost Verse** (`stillport_theatre_lost_verse`)
+1. [visit] Meet the player at Stillport Bank (stillport_bank)
+2. [visit] Warm up at the hearth (stillport_hearth)
+3. [visit] Run the song at the theatre (stillport_theatre)
+4. [visit] Settle up with the player (stillport_bank)
+
+**Pebblehill Drift Marker** (`pebblehill_survey_drift_marker`)
+1. [visit] Meet the surveyor at Pebblehill Bank (pebblehill_bank)
+2. [visit] Walk the survey line (pebblehill_survey)
+3. [visit] Mark the boundary at the thicket (pebblehill_thicket)
+4. [visit] Bring the notes to the surveyor (pebblehill_bank)
+
+**Pinegap Lost Runner** (`pinegap_trail_lost_runner`)
+1. [visit] Talk to the bench at Pinegap Bank (pinegap_bank)
+2. [visit] Run the full trail loop (pinegap_trail)
+3. [visit] Cut a brace from the plot (pinegap_plot)
+4. [visit] Walk Jorvik back to the bench (pinegap_bank)
+
+**Frostgate Pantry Bones** (`frostgate_kitchen_skeleton_pantry`)
+1. [visit] Speak to the cook at Frostgate Bank (frostgate_bank)
+2. [visit] Search the kitchen and pantry (frostgate_kitchen)
+3. [kill] Put down the skeleton in the cellar (feeble_skeleton)
+4. [visit] Tell the cook the pantry's clear (frostgate_bank)
+
+**Wanderrest Lake Rat** (`wanderrest_lake_dire_rat`)
+1. [visit] Find the boatwright at Wanderrest Bank (wanderrest_bank)
+2. [visit] Sweep the lake shore for the rat (wanderrest_lake)
+3. [kill] Kill the dire rat in its den (dire_rat)
+4. [visit] Show the boatwright the head (wanderrest_bank)
+
+**Ridgemill Grove Bones** (`ridgemill_grove_dire_skeleton`)
+1. [visit] Meet the warden at Ridgemill Bank (ridgemill_bank)
+2. [visit] Track the bones through the grove (ridgemill_grove)
+3. [kill] Bring down the dire skeleton (dire_skeleton)
+4. [visit] Tell the warden the ring is clear (ridgemill_bank)
+
+**Sandscale Lake Run** (`sandscale_lake_run`)
+1. [visit] Meet the fisher at Sandscale Bank (sandscale_bank)
+2. [visit] Work the deep lake lines (sandscale_lake)
+3. [visit] Salt the catch at the spit (sandscale_spit)
+4. [visit] Deliver the crates to the fisher (sandscale_bank)
+
+**Glowrock Bakery Rush** (`glowrock_bakery_rush`)
+1. [visit] Meet the head baker at Glowrock Bank (glowrock_bank)
+2. [visit] Bake the pie crusts and fillings (glowrock_bakery)
+3. [visit] Deliver the trays to the wedding court (glowrock_court)
+4. [visit] Clean down the ovens (glowrock_bakery)
+5. [visit] Collect pay at the bank (glowrock_bank)
+
+**Ironice Smithy Order** (`ironice_smithy_order`)
+1. [visit] Pick up the order at Ironice Bank (ironice_bank)
+2. [visit] Strip a vein at the Ironice quarry (ironice_quarry)
+3. [visit] Smelt and forge the mithril bars (ironice_smithy)
+4. [visit] Hand the bars to the quartermaster (ironice_bank)
+
+**Snowthorn Deep Shaft** (`snowthorn_deep_shaft`)
+1. [visit] Meet the shaft boss at Snowthorn Bank (snowthorn_bank)
+2. [visit] Work the upper vein for what's left (snowthorn_vein)
+3. [visit] Clear and work the deep shaft (snowthorn_shaft)
+4. [visit] Eat with the crew at the spit (snowthorn_spit)
+5. [visit] Return the haul to the boss (snowthorn_bank)
+
+**Pinewrap Wilds Walker** (`pinewrap_wilds_walker`)
+1. [visit] Meet the herbalist at Pinewrap Bank (pinewrap_bank)
+2. [visit] Work the deep Pinewrap wilds (pinewrap_wilds)
+3. [visit] Process the haul at the workshop (pinewrap_workshop)
+4. [visit] Deliver to the herbalist (pinewrap_bank)
+
+**Duneridge Studio Commission** (`duneridge_studio_commission`)
+1. [visit] Meet the crafter at Duneridge Bank (duneridge_bank)
+2. [visit] Gather leather at the patch (duneridge_patch)
+3. [visit] Stitch the commission at the studio (duneridge_studio)
+4. [visit] Rivet plates at the Duneridge smithy (duneridge_smithy)
+5. [visit] Close out the commission (duneridge_bank)
+
+**Lastlight Obelisk Charge** (`lastlight_obelisk_charge`)
+1. [visit] Meet the scholar at Lastlight Bank (lastlight_bank)
+2. [visit] Draw bright essence at the obelisk (lastlight_obelisk)
+3. [visit] Channel the essence at the arc (lastlight_arc)
+4. [visit] Return to the scholar (lastlight_bank)
+
+**Veilbridge Arc Repair** (`veilbridge_arc_repair`)
+1. [visit] Meet the arc warden at Veilbridge Bank (veilbridge_bank)
+2. [visit] Charge the font (veilbridge_font)
+3. [visit] Reset the arc (veilbridge_arc)
+4. [visit] Report the line back to live (veilbridge_bank)
+
+**Ridgemill Battle Root Order** (`ridgemill_battle_root_order`)
+1. [visit] Meet the grower at Ridgemill Bank (ridgemill_bank)
+2. [visit] Harvest battle root at the garden (ridgemill_garden)
+3. [visit] Cut bark for the brewer at the grove (ridgemill_grove)
+4. [visit] Cure roots over the spit (ridgemill_spit)
+5. [visit] Hand the order to the grower (ridgemill_bank)
+
+**Battlefrost Brewery Warmer** (`battlefrost_brewery_warmer`)
+1. [visit] Meet the brewer at Battlefrost Bank (battlefrost_bank)
+2. [visit] Brew the serene batch (battlefrost_brewery)
+3. [visit] Seal the bottles at the hearth (battlefrost_hearth)
+4. [visit] Deliver the crate to the brewer (battlefrost_bank)
+
+**Icelock Hideout Clearance** (`icelock_hideout_clearance`)
+1. [visit] Take the job at Icelock Bank (icelock_bank)
+2. [visit] Scout from the survey ridge (icelock_survey)
+3. [visit] Crack the hideout (icelock_hideout)
+4. [visit] Cover the trail at the cauldron (icelock_cauldron)
+5. [visit] Split with the fence (icelock_bank)
+
+**Riverwatch Market Audit** (`riverwatch_market_audit`)
+1. [visit] Meet the clerk at Riverwatch Bank (riverwatch_bank)
+2. [visit] Trade across the Riverwatch market (riverwatch_market)
+3. [visit] Compare prices against the meadow gatherers (riverwatch_meadow)
+4. [visit] Hand the book to the clerk (riverwatch_bank)
+
+**Dustclaw Inn Residency** (`dustclaw_inn_residency`)
+1. [visit] Meet the innkeeper at Dustclaw Bank (dustclaw_bank)
+2. [visit] Play the residency at the inn (dustclaw_inn)
+3. [visit] Pick up new strings at the stalls (dustclaw_stalls)
+4. [visit] Drop a sleep tonic at the apothecary (dustclaw_apothecary)
+5. [visit] Close the residency at the bank (dustclaw_bank)
+
+**Drypocket Survey Drift** (`drypocket_survey_drift`)
+1. [visit] Meet the surveyor at Drypocket Bank (drypocket_bank)
+2. [visit] Resurvey the Drypocket high ground (drypocket_survey)
+3. [visit] Cross the wilds for the long sightline (drypocket_wilds)
+4. [visit] Submit the corrections (drypocket_bank)
+
+**Sootstep Trail Runner** (`sootstep_trail_runner`)
+1. [visit] Take the post bag at Sootstep Bank (sootstep_bank)
+2. [visit] Run the trail circuit (sootstep_trail)
+3. [visit] Deliver to the grove camp (sootstep_grove)
+4. [visit] Rest at the spit (sootstep_spit)
+5. [visit] Drop the empty bag at the bank (sootstep_bank)
+
+**Icecap Gnoll Thinning** (`icecap_gnoll_thinning`)
+1. [visit] Meet the trapper at Icecap Bank (icecap_bank)
+2. [visit] Warm up at the Icecap campfire (icecap_campfire)
+3. [kill] Drop a dire gnoll from the pack (dire_gnoll)
+4. [visit] Return to the trapper (icecap_bank)
+
+**Glowrock Lich Warding** (`glowrock_lich_warding`)
+1. [visit] Meet the font keeper at Glowrock Bank (glowrock_bank)
+2. [visit] Reinforce the ward at the Glowrock font (glowrock_font)
+3. [visit] Borrow a salt blade from the court (glowrock_court)
+4. [kill] Put the lich back down (dire_lich)
+5. [visit] Return the blade to the font keeper (glowrock_bank)
+
+**Sandscale Lake Run** (`sandscale_lake_master_run`)
+1. [visit] Take the order at Sandscale Bank (sandscale_bank)
+2. [visit] Work the sea line (sandscale_sea)
+3. [visit] Pull from the lake (sandscale_lake)
+4. [visit] Run the haul over the spit (sandscale_spit)
+5. [visit] Settle the order at Sandscale Bank (sandscale_bank)
+
+**The Lastlight Banquet** (`lastlight_banquet`)
+1. [visit] Sign on at Lastlight Bank (lastlight_bank)
+2. [visit] Collect the night-shift order from the mine (lastlight_mine)
+3. [visit] Run the bakery (lastlight_bakery)
+4. [visit] Set the cauldron stew (lastlight_cauldron)
+5. [visit] Close the kitchen at Lastlight Bank (lastlight_bank)
+
+**Snowthorn Lower Seam** (`snowthorn_starfallen_seam`)
+1. [visit] Speak to the foreman at Snowthorn Bank (snowthorn_bank)
+2. [visit] Pull the deep shaft loads (snowthorn_shaft)
+3. [visit] Compare against the surface vein (snowthorn_vein)
+4. [visit] Test a sample at Ironice Smithy (ironice_smithy)
+5. [visit] Hand the report to Snowthorn Bank (snowthorn_bank)
+
+**Dustclaw Foundry Order** (`dustclaw_foundry_order`)
+1. [visit] Take the order at Dustclaw Bank (dustclaw_bank)
+2. [visit] Pull the missing ore from the mine (dustclaw_mine)
+3. [visit] Run the foundry to fill the order (dustclaw_foundry)
+4. [visit] Stamp the bars at the workshop (dustclaw_workshop)
+5. [visit] Close the order at Dustclaw Bank (dustclaw_bank)
+
+**Pinewrap Wilds Cull** (`pinewrap_wilds_cull`)
+1. [visit] Take the cull list at Pinewrap Bank (pinewrap_bank)
+2. [visit] Cull the first patch in the wilds (pinewrap_wilds)
+3. [visit] Bundle the haul at the workshop (pinewrap_workshop)
+4. [visit] Cull the second patch in the wilds (pinewrap_wilds)
+5. [visit] Settle the cull at Pinewrap Bank (pinewrap_bank)
+
+**Pinewrap Workshop Order** (`pinewrap_workshop_order`)
+1. [visit] Sign the late order at Pinewrap Bank (pinewrap_bank)
+2. [visit] Cut the order at the workshop (pinewrap_workshop)
+3. [visit] Pull the missing hides from the wilds (pinewrap_wilds)
+4. [visit] Finish the order at the workshop (pinewrap_workshop)
+5. [visit] Close the order at Pinewrap Bank (pinewrap_bank)
+
+**Veilbridge Rift Survey** (`veilbridge_rift_survey`)
+1. [visit] Sign on with scholars at Veilbridge Bank (veilbridge_bank)
+2. [visit] Read the fragment station (veilbridge_fragment)
+3. [visit] Count the rift's main pulse (veilbridge_rift)
+4. [visit] Compare against the conduit (veilbridge_conduit)
+5. [visit] Deliver the survey to Veilbridge Bank (veilbridge_bank)
+
+**Veilbridge Arc Tuning** (`veilbridge_arc_tuning`)
+1. [visit] Take the tuning order at Veilbridge Bank (veilbridge_bank)
+2. [visit] Set the base note at the font (veilbridge_font)
+3. [visit] Match the middle note at the conduit (veilbridge_conduit)
+4. [visit] Tune the high note at the arc (veilbridge_arc)
+5. [visit] Report the tuning at Veilbridge Bank (veilbridge_bank)
+
+**The Stillbark Orchard Frost** (`stillbark_orchard_frost`)
+1. [visit] Meet the orchard keeper at Stillbark Bank (stillbark_bank)
+2. [visit] Work the orchard rows (stillbark_orchard)
+3. [visit] Bring back salt water from the sea (stillbark_sea)
+4. [visit] Treat the surviving roots in the orchard (stillbark_orchard)
+5. [visit] Settle with the keeper at Stillbark Bank (stillbark_bank)
+
+**Dustclaw Apothecary Stock** (`dustclaw_apothecary_stock`)
+1. [visit] Take the stock list at Dustclaw Bank (dustclaw_bank)
+2. [visit] Gather pool-side herbs (dustclaw_pool)
+3. [visit] Brew through the apothecary stock list (dustclaw_apothecary)
+4. [visit] Price the stock at the stalls (dustclaw_stalls)
+5. [visit] Close the brew job at Dustclaw Bank (dustclaw_bank)
+
+**Sandport Sting Setup** (`sandport_sting_setup`)
+1. [visit] Meet the fence at Sandport Bank (sandport_bank)
+2. [visit] Set the sting in the underground (sandport_underground)
+3. [visit] Mark the boat at the inlet (sandport_inlet)
+4. [visit] Plant the false ledger at the studio (sandport_studio)
+5. [visit] Deliver the names to Sandport Bank (sandport_bank)
+
+**Riverwatch Market Audit** (`riverwatch_market_inventory`)
+1. [visit] Take the audit job at Riverwatch Bank (riverwatch_bank)
+2. [visit] Walk the market stalls (riverwatch_market)
+3. [visit] Check the prospector's tally (riverwatch_prospect)
+4. [visit] Confirm the foundry receipts (riverwatch_foundry)
+5. [visit] Hand the audit to Riverwatch Bank (riverwatch_bank)
+
+**Glowrock Court Recital** (`glowrock_court_recital`)
+1. [visit] Sign on at Glowrock Bank (glowrock_bank)
+2. [visit] Sit the first night at the court (glowrock_court)
+3. [visit] Eat the cast meal at the bakery (glowrock_bakery)
+4. [visit] Close the last night at the court (glowrock_court)
+5. [visit] Collect the court pay at Glowrock Bank (glowrock_bank)
+
+**The Highroot Expedition** (`highroot_expedition_brief`)
+1. [visit] Brief at Highroot Bank (highroot_bank)
+2. [visit] Survey the upper trail (highroot_trail)
+3. [visit] Read the highroot expedition records (highroot_expedition)
+4. [visit] Check the grove against the field map (highroot_grove)
+5. [visit] File the map at Highroot Bank (highroot_bank)
+
+**Sandscale Valley Drill** (`sandscale_valley_drill`)
+1. [visit] Report to the Sandscale drill master (sandscale_bank)
+2. [visit] Run the valley loop (sandscale_valley)
+3. [visit] Take the wilds path under load (sandscale_wilds)
+4. [visit] Close with a second valley pass (sandscale_valley)
+5. [visit] Report the standing four at Sandscale Bank (sandscale_bank)
+
+**The Icelock Thaw** (`icelock_zombie_thaw`)
+1. [visit] Meet the hideout runner at Icelock Bank (icelock_bank)
+2. [visit] Get the survivor's account at the hideout (icelock_hideout)
+3. [visit] Track it from the survey ridge (icelock_survey)
+4. [kill] Put down the savage zombie (savage_zombie)
+5. [visit] Close the contract at Icelock Bank (icelock_bank)
+
+**Veilbridge Mushroom Clearance** (`veilbridge_mushroom_clearance`)
+1. [visit] Take the clearance order at Veilbridge Bank (veilbridge_bank)
+2. [visit] Approach the shore line under the bridge (veilbridge_shore)
+3. [kill] Cut the savage mushroom down (savage_mushroom)
+4. [visit] Confirm the fragment hasn't shifted (veilbridge_fragment)
+5. [visit] Close the clearance at Veilbridge Bank (veilbridge_bank)
+
+**The Battlefrost Golem Breach** (`battlefrost_golem_breach`)
+1. [visit] Meet the captain at Battlefrost Bank (battlefrost_bank)
+2. [visit] Cross the breached yard (battlefrost_yard)
+3. [kill] Put down the savage golem (savage_golem)
+4. [visit] Warn the smithy crew (battlefrost_smithy)
+5. [visit] Close the contract at Battlefrost Bank (battlefrost_bank)
+
+**Stillbark Deep Haul** (`stillbark_deep_haul`)
+1. [visit] Meet the dock master at Stillbark Bank (stillbark_bank)
+2. [visit] Fish the Stillbark Sea (stillbark_sea)
+3. [visit] Trade scales at the Stillbark Anvil (stillbark_anvil)
+4. [visit] Bless the catch at the Stillbark Obelisk (stillbark_obelisk)
+5. [visit] Deliver the catch to the dock master (stillbark_bank)
+
+**Snowthorn Mithril Shaft** (`snowthorn_obsidian_shaft`)
+1. [visit] Meet the foreman at Snowthorn Bank (snowthorn_bank)
+2. [visit] Sample the upper vein (snowthorn_vein)
+3. [visit] Descend to the deep shaft (snowthorn_shaft)
+4. [visit] Eat and rest at the Snowthorn Spit (snowthorn_spit)
+5. [visit] Report to the foreman (snowthorn_bank)
+
+**Pinewrap Wild Canopy** (`pinewrap_wild_canopy`)
+1. [visit] Meet the forager at Pinewrap Bank (pinewrap_bank)
+2. [visit] Climb the Pinewrap Wilds canopy (pinewrap_wilds)
+3. [visit] Press samples at the Pinewrap Workshop (pinewrap_workshop)
+4. [visit] Pull replacement bark from the wilds (pinewrap_wilds)
+5. [visit] Hand the catalogue to the forager (pinewrap_bank)
+
+**The Stillbark Obelisk Silence** (`stillbark_obelisk_silence`)
+1. [visit] Meet the invoker at Stillbark Bank (stillbark_bank)
+2. [visit] Read the Stillbark Obelisk (stillbark_obelisk)
+3. [visit] Cross to the Stillbark Orchard (stillbark_orchard)
+4. [visit] Check the Stillbark Sea line (stillbark_sea)
+5. [visit] Report to the invoker (stillbark_bank)
+
+**Stillbark Orchard Blight** (`stillbark_orchard_blight`)
+1. [visit] Meet the grower at Stillbark Bank (stillbark_bank)
+2. [visit] Inspect the brown rows (stillbark_orchard)
+3. [visit] Test the soil at the Stillbark Obelisk (stillbark_obelisk)
+4. [visit] Replant the affected rows (stillbark_orchard)
+5. [visit] Report to the grower (stillbark_bank)
+
+**Sandport Underground Lift** (`sandport_underground_lift`)
+1. [visit] Meet the handler at Sandport Bank (sandport_bank)
+2. [visit] Slip into the Sandport Underground (sandport_underground)
+3. [visit] Stash the crates at the brewery (sandport_brewery)
+4. [visit] Pass the chalk mark at the shops (sandport_shops)
+5. [visit] Return to the handler (sandport_bank)
+
+**The Highroot Court Recital** (`highroot_court_recital`)
+1. [visit] Meet the court master at Highroot Bank (highroot_bank)
+2. [visit] Rehearse at the Highroot Court (highroot_court)
+3. [visit] Borrow a verse from the grove keeper (highroot_grove)
+4. [visit] Perform the full recital (highroot_court)
+5. [visit] Collect payment from the court master (highroot_bank)
+
+**The Timberchill Expedition Map** (`timberchill_expedition_map`)
+1. [visit] Meet the cartographer at Timberchill Bank (timberchill_bank)
+2. [visit] Run the Timberchill expedition route (timberchill_expedition)
+3. [visit] Gather route herbs at the Timberchill Patch (timberchill_patch)
+4. [visit] Pack down at the Timberchill Yard (timberchill_yard)
+5. [visit] Deliver maps and notes to the cartographer (timberchill_bank)
+
+**Drypocket Pit Circuit** (`drypocket_pit_circuit`)
+1. [visit] Meet the pit master at Drypocket Bank (drypocket_bank)
+2. [visit] Run the Drypocket Pit circuit (drypocket_pit)
+3. [visit] Cut replacement boards at the workbench (drypocket_workbench)
+4. [visit] Refit the circuit (drypocket_pit)
+5. [visit] Report to the pit master (drypocket_bank)
+
+**The Glowrock Feast Order** (`glowrock_feast_order`)
+1. [visit] Meet the head baker at Glowrock Bank (glowrock_bank)
+2. [visit] Hold the oven through service (glowrock_bakery)
+3. [visit] Deliver the feast to the court (glowrock_court)
+4. [visit] Bless the leftovers at the font (glowrock_font)
+5. [visit] Get paid by the head baker (glowrock_bank)
+
+**Riverwatch Foundry Pour** (`riverwatch_foundry_pour`)
+1. [visit] Meet the foundry master at Riverwatch Bank (riverwatch_bank)
+2. [visit] Run the heavy pour (riverwatch_foundry)
+3. [visit] Eat at the foundry kitchen (riverwatch_kitchen)
+4. [visit] Deliver the bars to the market (riverwatch_market)
+5. [visit] Settle with the foundry master (riverwatch_bank)
+
+**Pinewrap Workshop Run** (`pinewrap_workshop_run`)
+1. [visit] Meet the crafter at Pinewrap Bank (pinewrap_bank)
+2. [visit] Cut the missing pieces (pinewrap_workshop)
+3. [visit] Pull replacement hide from the wilds (pinewrap_wilds)
+4. [visit] Finish the order with the crafter (pinewrap_workshop)
+5. [visit] Collect the share from the crafter (pinewrap_bank)
+
+**Veilbridge Arc Rebind** (`veilbridge_arc_rebind`)
+1. [visit] Meet the binder at Veilbridge Bank (veilbridge_bank)
+2. [visit] Read the rift's resonance (veilbridge_rift)
+3. [visit] Channel through the conduit (veilbridge_conduit)
+4. [visit] Rebind the Veilbridge Arc (veilbridge_arc)
+5. [visit] Sign off with the binder (veilbridge_bank)
+
+**Battlefrost Brewery Batch** (`battlefrost_brewery_batch`)
+1. [visit] Meet the brewer at Battlefrost Bank (battlefrost_bank)
+2. [visit] Run the batch at the brewery (battlefrost_brewery)
+3. [visit] Reduce the syrup at the hearth (battlefrost_hearth)
+4. [visit] Stack the crates in the yard (battlefrost_yard)
+5. [visit] Settle up with the brewer (battlefrost_bank)
+
+**Riverwatch Market Audit** (`riverwatch_grand_audit`)
+1. [visit] Meet the clerk at Riverwatch Bank (riverwatch_bank)
+2. [visit] Audit the broker books at the market (riverwatch_market)
+3. [visit] Confront the broker at the kitchen (riverwatch_kitchen)
+4. [visit] Refile the corrected books (riverwatch_market)
+5. [visit] Collect payment from the clerk (riverwatch_bank)
+
+**Grimstone Savage Planting** (`grimstone_savage_planting`)
+1. [visit] Meet the mine boss at Grimstone Bank (grimstone_bank)
+2. [visit] Reach the ledge (grimstone_ledge)
+3. [kill] Cut down the savage plant (savage_plant)
+4. [visit] Cleanse the sap at the Grimstone Arc (grimstone_arc)
+5. [visit] Report to the mine boss (grimstone_bank)
+
+**Highroot Lizard Hunt** (`highroot_lizard_hunt`)
+1. [visit] Meet the trail master at Highroot Bank (highroot_bank)
+2. [visit] Pick up the trail (highroot_trail)
+3. [visit] Track him through the grove (highroot_grove)
+4. [kill] End the savage lizardman (savage_lizardman)
+5. [visit] Report to the trail master (highroot_bank)
+
+**The Drypocket Beholder** (`drypocket_beholder_eye`)
+1. [visit] Meet the senior scholar at Drypocket Bank (drypocket_bank)
+2. [visit] Approach the Drypocket Crystal (drypocket_crystal)
+3. [visit] Track it into the wilds (drypocket_wilds)
+4. [kill] Slay the savage beholder (savage_beholder)
+5. [visit] Wash at the Drypocket Font (drypocket_font)
+6. [visit] Return to the scholar (drypocket_bank)
+
+**The Stillbark Gorgon Road** (`stillbark_gorgon_road`)
+1. [visit] Meet the roadwarden at Stillbark Bank (stillbark_bank)
+2. [visit] Walk the south road past the orchard (stillbark_orchard)
+3. [visit] Coat your blade at the obelisk (stillbark_obelisk)
+4. [kill] Slay the savage gorgon (savage_gorgon)
+5. [visit] Report to the roadwarden (stillbark_bank)
+
+**The Glowrock Chapel Lich** (`glowrock_savage_lich_chapel`)
+1. [visit] Meet the chapel warden at Glowrock Bank (glowrock_bank)
+2. [visit] Ask after the apprentices at the court (glowrock_court)
+3. [visit] Bless your weapon at the font (glowrock_font)
+4. [kill] End the savage lich (savage_lich)
+5. [visit] Report to the chapel warden (glowrock_bank)
+
+**The Lastlight Vampire Dusk** (`lastlight_vampire_dusk`)
+1. [visit] Meet the watchmaster at Lastlight Bank (lastlight_bank)
+2. [visit] Walk the coast at dusk (lastlight_coast)
+3. [visit] Stop at the Lastlight Obelisk for silver (lastlight_obelisk)
+4. [kill] End the savage vampire (savage_vampire)
+5. [visit] Burn the remains at the arc (lastlight_arc)
+6. [visit] Return to the watchmaster (lastlight_bank)
+
+**The Driftmast Silence** (`driftmast_obelisk_silence`)
+1. [visit] Meet the keeper at Driftmast Bank (driftmast_bank)
+2. [visit] Read the obelisk's residue (driftmast_obelisk)
+3. [visit] Show the keeper the missing sigils (driftmast_bank)
+4. [visit] Compare the marks at Battlefrost (battlefrost_fragment)
+5. [visit] Channel the missing sigils through the arc (veilbridge_arc)
+6. [visit] Recut the sigils into the obelisk (driftmast_obelisk)
+7. [visit] Tell the keeper the hum is back (driftmast_bank)
+
+**The Grimstone Ledge** (`grimstone_ledge_obsidian`)
+1. [visit] Find the foreman at Grimstone Bank (grimstone_bank)
+2. [visit] Inspect the cracked seam (grimstone_ledge)
+3. [visit] Borrow the arc's tempering field (grimstone_arc)
+4. [visit] Reset the chisel at Ironice (ironice_smithy)
+5. [visit] Work the seam with the new chisel (grimstone_ledge)
+6. [visit] Haul the run to Snowthorn for stockpile (snowthorn_shaft)
+7. [visit] Walk the seam end to end (grimstone_ledge)
+8. [visit] Settle up with the foreman (grimstone_bank)
+
+**The Timberchill Expedition** (`timberchill_lost_expedition`)
+1. [visit] Speak to the cartographer at Timberchill Bank (timberchill_bank)
+2. [visit] Pick up the trail at the camp (timberchill_expedition)
+3. [visit] Ask after them at the Farnorth Inn (farnorth_inn)
+4. [visit] Match the notebook to the patch (timberchill_patch)
+5. [visit] Catch the returning pair at the camp (timberchill_expedition)
+6. [visit] Bring the maps and the two back (timberchill_bank)
+
+**The Veilbridge Circuit** (`veilbridge_charged_circuit`)
+1. [visit] Meet the conduit master at Veilbridge Bank (veilbridge_bank)
+2. [visit] Trace the draw at the conduit line (veilbridge_conduit)
+3. [visit] Check the arc for backflow (veilbridge_arc)
+4. [visit] Read the rift's pull (veilbridge_rift)
+5. [visit] Set a counter-sigil at the fragment (veilbridge_fragment)
+6. [visit] Reset the font on the clean side (veilbridge_font)
+7. [visit] Report the tap to the conduit master (veilbridge_bank)
+
+**The Stillbark Blight** (`stillbark_orchard_fungal_rot`)
+1. [visit] Speak with the grovekeeper at Stillbark Bank (stillbark_bank)
+2. [visit] Walk the blighted rows (stillbark_orchard)
+3. [visit] Check the irrigation cut at the sea (stillbark_sea)
+4. [visit] Set a cleansing sigil at the obelisk (stillbark_obelisk)
+5. [visit] Treat the marked trees (stillbark_orchard)
+6. [visit] Hunt for the source in Pinewrap wilds (pinewrap_wilds)
+7. [visit] Report the dump site to the grovekeeper (stillbark_bank)
+
+**The Glowrock Anthem** (`glowrock_anthem_practice`)
+1. [visit] Meet the conductor at Glowrock Bank (glowrock_bank)
+2. [visit] Hear the choir run the harmony (glowrock_court)
+3. [visit] Borrow the Highroot range singer (highroot_court)
+4. [visit] Rerun the harmony with the singer (glowrock_court)
+5. [visit] Feed the choir from the bakery (glowrock_bakery)
+6. [visit] Tell the conductor the anthem is whole (glowrock_bank)
+
+**The Ridgetop Run** (`ridgetop_summit_run`)
+1. [visit] Meet the trail boss at Ridgetop Bank (ridgetop_bank)
+2. [visit] Run the lower trail at pace (ridgetop_trail)
+3. [visit] Cross the hollows without stopping (ridgetop_hollows)
+4. [visit] Touch the summit cairn (ridgetop_summit)
+5. [visit] Descend through the venture route (ridgetop_venture)
+6. [visit] Report the time to the trail boss (ridgetop_bank)
+
+**The Lastlight Bake** (`lastlight_bakery_run`)
+1. [visit] Find the head baker at Lastlight Bank (lastlight_bank)
+2. [visit] Start the bread run at the bakery (lastlight_bakery)
+3. [visit] Charge a warming sigil at the obelisk (lastlight_obelisk)
+4. [visit] Fire the third oven for the feast (lastlight_bakery)
+5. [visit] Finish the sauces at the cauldron (lastlight_cauldron)
+6. [visit] Settle accounts with the head baker (lastlight_bank)
+
+**The Sandscale Wreck** (`sandscale_wreck_haunt`)
+1. [visit] Meet the guildmaster at Sandscale Bank (sandscale_bank)
+2. [visit] Cast the deep line over the wreck (sandscale_sea)
+3. [visit] Charge a beacon at the conduit (sandscale_conduit)
+4. [visit] Drop the beacon over the wreck (sandscale_sea)
+5. [kill] Put down the wreck-walker (fell_ghost)
+6. [visit] Cook the first clean catch (sandscale_spit)
+7. [visit] Report to the guildmaster (sandscale_bank)
+
+**The Pinewrap Raid** (`pinewrap_orc_raid`)
+1. [visit] Meet the grovewarden at Pinewrap Bank (pinewrap_bank)
+2. [visit] Find the picker's last cut (pinewrap_wilds)
+3. [visit] Trade for a bow at the workshop (pinewrap_workshop)
+4. [visit] Track the raiders to Ridgetop den (ridgetop_den)
+5. [kill] Drop the raid leader (fell_orc)
+6. [visit] Burn the raid camp in the hollows (ridgetop_hollows)
+7. [visit] Report the raid at Ridgetop Bank (ridgetop_bank)
+
+**The Battlefrost Seal** (`battlefrost_demon_seal`)
+1. [visit] Meet the smith at Battlefrost Bank (battlefrost_bank)
+2. [visit] Forge a fresh seal-plate at the smithy (battlefrost_smithy)
+3. [visit] Imbue the seal at Windhollow Conduit (windhollow_conduit)
+4. [visit] Set the new seal at the fragment (battlefrost_fragment)
+5. [kill] Put the demon down at the fragment (fell_lesser_demon)
+6. [visit] Tell the smith the seal is shut (battlefrost_bank)
+
+**The Snowthorn Pack** (`snowthorn_gnoll_pack`)
+1. [visit] Meet the shaft boss at Snowthorn Bank (snowthorn_bank)
+2. [visit] Check the played-out vein for sign (snowthorn_vein)
+3. [visit] Bottle them in the shaft entry (snowthorn_shaft)
+4. [kill] Take the pack leader (fell_gnoll)
+5. [visit] Burn the den scraps at the surface (snowthorn_plot)
+6. [visit] Settle with the shaft boss (snowthorn_bank)
+
+**The Pinegap Burglary** (`pinegap_imp_burglary`)
+1. [visit] Speak to the constable at Pinegap Bank (pinegap_bank)
+2. [visit] Check the latest hit at the workbench (pinegap_workbench)
+3. [visit] Trace the alley back to their roost (pinegap_alley)
+4. [visit] Charge a binding circle at the crystal (pinegap_crystal)
+5. [visit] Lay the binding at the boarded shop (pinegap_alley)
+6. [kill] Cut down the head imp (fell_imp)
+7. [visit] Hand the recovered tools to the constable (pinegap_bank)
+
+**The Icelock Breach** (`icelock_rift_breach`)
+1. [visit] Meet the surveyor at Icelock Bank (icelock_bank)
+2. [visit] Read the breach at the survey ground (icelock_survey)
+3. [visit] Borrow a binding charge from the hideout (icelock_hideout)
+4. [visit] Brew a steadying draught at the cauldron (icelock_cauldron)
+5. [kill] Close with the demon in the hollow (fell_lesser_demon)
+6. [visit] Trip the binding charge at the rift (icelock_survey)
+
+**The Highroot Sting** (`highroot_sting_lizard`)
+1. [visit] Find the sting handler at Highroot Bank (highroot_bank)
+2. [visit] Watch the handoff at the sting (highroot_sting)
+3. [visit] Follow the chalk down the trail (highroot_trail)
+4. [visit] Drop the lookout in the grove (highroot_grove)
+5. [kill] Cut the crew leader at the cave (savage_lizardman)
+6. [visit] Tip the warden through the court (highroot_court)
+7. [visit] Settle with the sting handler (highroot_bank)
+
+**The Ledge Collapse** (`grimstone_ledge_collapse`)
+1. [visit] Meet the foreman at Grimstone Bank (grimstone_bank)
+2. [visit] Reach the collapse face (grimstone_ledge)
+3. [visit] Set a holding sigil at the arc (grimstone_arc)
+4. [visit] Brace the second cut (grimstone_ledge)
+5. [visit] Refresh the sigil at the arc (grimstone_arc)
+6. [visit] Pull the miners and strip the seam (grimstone_ledge)
+7. [visit] Settle up with the foreman (grimstone_bank)
+
+**Ice Break Run** (`sandscale_ice_break_run`)
+1. [visit] Meet the harbour master at Sandscale Bank (sandscale_bank)
+2. [visit] Pull the first net at Sandscale Sea (sandscale_sea)
+3. [visit] Set a warming conduit on the catch (sandscale_conduit)
+4. [visit] Pull the ice-locked nets at Sandscale Lake (sandscale_lake)
+5. [visit] Refresh the conduit on the second haul (sandscale_conduit)
+6. [visit] Pull the last net before the ice (sandscale_sea)
+7. [visit] Stabilise the full haul at the conduit (sandscale_conduit)
+8. [visit] Report the net and take your share (sandscale_bank)
+
+**The Highroot Raid** (`highroot_lizardman_raid`)
+1. [visit] Speak to the quartermaster at Highroot Bank (highroot_bank)
+2. [visit] Track the warband through the grove (highroot_grove)
+3. [visit] Clear the ambush at the mine cut (highroot_mine)
+4. [kill] Cut down a Fell Lizardman (fell_lizardman)
+5. [visit] Burn the cached supplies in the grove (highroot_grove)
+6. [kill] Put down the second pack (fell_lizardman)
+7. [visit] Check the coast road for the runaway (highroot_seaside)
+8. [visit] Recover what the warband took (highroot_mine)
+9. [visit] Set the road wards in the grove (highroot_grove)
+10. [visit] Report the road clear to the quartermaster (highroot_bank)
+
+**The Deep Grove** (`pinewrap_deep_grove`)
+1. [visit] Take the route ledger at Pinewrap Bank (pinewrap_bank)
+2. [visit] Pick up the route at the wilds (pinewrap_wilds)
+3. [visit] Restock cord at the workshop (pinewrap_workshop)
+4. [visit] Clear the choked stand in the wilds (pinewrap_wilds)
+5. [visit] Match the marker at the workshop (pinewrap_workshop)
+6. [visit] Check her last piece into the bank (pinewrap_bank)
+7. [visit] Set the next season's markers (pinewrap_wilds)
+8. [visit] Pack her tools properly (pinewrap_workshop)
+9. [visit] Hand the cloak to the clerk (pinewrap_bank)
+
+**The Long Supply** (`winteredge_long_supply`)
+1. [visit] Pick up the supply roster at Glowrock (glowrock_bank)
+2. [visit] Scout the road from the venture office (winteredge_venture)
+3. [visit] Land behind them at the coast (winteredge_coast)
+4. [kill] Break the river bend camp (fell_lizardman)
+5. [visit] Drop off the first batch at Glowrock (glowrock_bank)
+6. [visit] Plan the high cut approach (winteredge_venture)
+7. [kill] Take the high cut camp (fell_lizardman)
+8. [visit] Eat at the Winteredge kitchen (winteredge_kitchen)
+9. [visit] Pay the fisher who took you around (winteredge_coast)
+10. [visit] File the road report at venture office (winteredge_venture)
+11. [visit] Close out at Glowrock (glowrock_bank)
+
+**The Rift Seal** (`veilbridge_rift_seal`)
+1. [visit] Get the rift readings (veilbridge_bank)
+2. [visit] Read the Veilbridge Rift (veilbridge_rift)
+3. [visit] Tune the Veilbridge Conduit (veilbridge_conduit)
+4. [visit] Stage for Driftmast (veilbridge_bank)
+5. [visit] Arrive at Driftmast (driftmast_bank)
+6. [visit] Match the Driftmast Obelisk (driftmast_obelisk)
+7. [visit] Stage for the second pass (driftmast_bank)
+8. [visit] Return to Veilbridge (veilbridge_bank)
+9. [visit] Seal the Veilbridge Rift (veilbridge_rift)
+10. [visit] Lock the conduit (veilbridge_conduit)
+11. [visit] Close out the seal report (veilbridge_bank)
+
+**The Ancient Lizardman** (`highroot_ancient_lizardman_hunt`)
+1. [visit] Speak to the warden at Highroot Bank (highroot_bank)
+2. [visit] Hear the canopy songs at the court (highroot_court)
+3. [visit] Pick up the trail in the grove (highroot_grove)
+4. [visit] Cut the high path through the mine (highroot_mine)
+5. [visit] Brief at the Highroot Court (highroot_court)
+6. [visit] Hang the charm in the grove (highroot_grove)
+7. [kill] Drive the lizardman onto the trail (ancient_lizardman)
+8. [visit] Burn the body on the trail (highroot_trail)
+9. [visit] Tell the bards the song is finished (highroot_court)
+10. [visit] Recover at the Highroot Grove (highroot_grove)
+11. [visit] Close the contract with the warden (highroot_bank)
+
+**A Polite Farewell** (`ancient_polite_farewell`)
+1. [visit] Plan the release with the harbormaster (winteredge_bank)
+2. [visit] Trace the binding's anchor (winteredge_venture)
+3. [visit] Climb the ridge together (winteredge_trail)
+4. [kill] End the bound guardian (ancient_lizardman)
+5. [visit] Rest below the chamber mouth (winteredge_campfire)
+6. [kill] Answer the ancient's debt (ancient_vampire)
+7. [visit] Seal the chamber behind you (winteredge_venture)
+8. [visit] Walk him back to the harbor (winteredge_bank)
+
+**Archrest Cartograph Expedition** (`archrest_cartograph_expedition`)
+1. [visit] Meet the cartographer at the bank (archrest_bank)
+2. [visit] Sketch the ridge stones (archrest_survey)
+3. [visit] Trade notes at the tavern (archrest_tavern)
+4. [visit] Plot the high cartograph (archrest_cartograph)
+5. [visit] File the finished map (archrest_bank)
+
+**The Salt-Stained Map** (`coastal_salt_map`)
+1. [visit] Examine the map at Cropshore (cropshore_bank)
+2. [visit] Match the first number at the seaside (cropshore_seaside)
+3. [visit] Match the second number at Woodwater (woodwater_seaside)
+4. [visit] Match the third number at Shadeshore (shadeshore_coast)
+5. [visit] Search the cartographer's last camp (shadeshore_den)
+6. [visit] Bring the second chart to the clerk (cropshore_bank)
+
+**The Cook's Five Pans** (`cooks_seven_pans`)
+1. [visit] Take the judge's list at Farmhold (farmhold_hearth)
+2. [visit] Plate the stew at Fernstead (fernstead_hearth)
+3. [visit] Roast the bird at Giantkeep (giantkeep_hearth)
+4. [visit] Bake the flatbread at Duneridge (duneridge_hearth)
+5. [visit] Serve the last dish at Battlefrost (battlefrost_hearth)
+
+**The Smaller Racket** (`cropshore_smaller_racket`)
+1. [visit] Meet the fence's contact (cropshore_bank)
+2. [visit] Cut off the morning barge (cropshore_seaside)
+3. [visit] Hit the field warehouse (cropshore_field)
+4. [visit] Hand the ledger to the clerk (cropshore_bank)
+5. [visit] Finish the last two at the wharf (cropshore_seaside)
+
+**Fernstead Feast Competition** (`fernstead_feast_competition`)
+1. [visit] Meet the cook at the bank (fernstead_bank)
+2. [visit] Buy crab at the stalls (fernstead_stalls)
+3. [visit] Run the crab to the hearth (fernstead_hearth)
+4. [visit] Settle up after the judging (fernstead_bank)
+
+**The Forager's Long Path** (`foragers_long_path`)
+1. [visit] Start at Breakwood Grove (breakwood_grove)
+2. [visit] Walk Fernstead Thicket (fernstead_thicket)
+3. [visit] Walk Pebblehill Thicket (pebblehill_thicket)
+4. [visit] Walk Drypocket Thicket (drypocket_thicket)
+5. [visit] Close the path at Riverwatch (riverwatch_meadow)
+
+**Gallowfrost Miners' Banquet** (`gallowfrost_miners_banquet`)
+1. [visit] Meet the camp cook (gallowfrost_bank)
+2. [visit] Start the long roast (gallowfrost_kitchen)
+3. [visit] Beg salt off the foreman (gallowfrost_vein)
+4. [visit] Carve the squid course (gallowfrost_kitchen)
+5. [visit] Hand off the takings (gallowfrost_bank)
+
+**Giantkeep Pinnacle View** (`giantkeep_pinnacle_view`)
+1. [visit] Take the route from the cartographer (giantkeep_bank)
+2. [visit] Sight the approach line (giantkeep_cartograph)
+3. [visit] Pack rations for the climb (giantkeep_hearth)
+4. [visit] Re-sight from the saddle (giantkeep_cartograph)
+5. [visit] Stand on the pinnacle (giantkeep_pinnacle)
+6. [visit] Hand the sheet to the cartographer (giantkeep_bank)
+
+**The Goose Problem** (`hillfarm_goose_problem`)
+1. [visit] Meet the farmer at Hillfarm Bank (hillfarm_bank)
+2. [visit] Bait the geese at the garden (hillfarm_garden)
+3. [visit] Find the hidden nest in the greenhouse (hillfarm_greenhouse)
+
+**Icemast Ice Fishing Master** (`icemast_ice_fishing_master`)
+1. [visit] Meet the old fisher at the bank (icemast_bank)
+2. [visit] Cut the first hole at the lake (icemast_lake)
+3. [visit] Smoke the first catch (icemast_kitchen)
+4. [visit] Cut the deeper hole (icemast_lake)
+5. [visit] Settle the apprenticeship (icemast_bank)
+
+**Icevein Frozen Seam** (`icevein_frozen_seam`)
+1. [visit] Hear the miner's report (icevein_bank)
+2. [visit] Read the prospector's notes (icevein_prospect)
+3. [visit] Strike the strange seam (icevein_mine)
+4. [visit] Compare against clean ore (icevein_vein)
+5. [visit] Seal the sample in the vault (icevein_bank)
+
+**The Wagon Wheel** (`kindleholm_wagon_wheel`)
+1. [visit] Hear out the courier (kindleholm_bank)
+2. [visit] Ask around the inn (kindleholm_inn)
+3. [visit] Tell the courier what you found (kindleholm_bank)
+
+**Littlecamp Deep Hollows** (`littlecamp_deep_hollows`)
+1. [visit] Hear the forager's report (littlecamp_bank)
+2. [visit] Mark the approach route (littlecamp_cartograph)
+3. [visit] Survey the inner hollows (littlecamp_hollows)
+4. [visit] Test the outer patch (littlecamp_patch)
+5. [visit] Bag the molted scraps (littlecamp_hollows)
+
+**The Fence's New Tip** (`longha_fence_new_tip`)
+1. [visit] Hear out the fence (longha_bank)
+2. [visit] Walk the old route in Longha (longha_alley)
+3. [visit] Reach Cropshore Bank (cropshore_bank)
+4. [visit] Watch the docks at dusk (cropshore_seaside)
+
+**The Vanishing Letters** (`longha_vanishing_letters`)
+1. [visit] Meet the postmaster at the bank (longha_bank)
+2. [visit] Ask the market clerks (longha_market)
+3. [visit] Trace the cart's route through the shops (longha_shops)
+4. [visit] Ask the court scribes who reads mail (longha_court)
+5. [visit] Watch the dye shop's back door (longha_alley)
+6. [visit] Report to the postmaster (longha_bank)
+
+**The Master Bard's Circuit** (`master_bards_circuit`)
+1. [visit] Open the circuit at Longha Court (longha_court)
+2. [visit] Perform at Shortha Court (shortha_court)
+3. [visit] Perform at Highroot Court (highroot_court)
+4. [visit] Perform at Glowrock Court (glowrock_court)
+5. [visit] Perform at Sandport Theatre (sandport_theatre)
+6. [visit] Close the circuit at Stillport (stillport_theatre)
+
+**Merryholm Obelisk Resonance** (`merryholm_obelisk_resonance`)
+1. [visit] Hear the keeper's worry (merryholm_bank)
+2. [visit] Listen at the obelisk (merryholm_obelisk)
+3. [visit] Read the conduit flow (merryholm_conduit)
+4. [visit] Strike the resonance test (merryholm_obelisk)
+5. [visit] File the keeper's findings (merryholm_bank)
+
+**The Pinegap Cellar** (`pinegap_brewer_killer`)
+1. [visit] Meet the constable at the bank (pinegap_bank)
+2. [visit] Read the ground outside the cellar (pinegap_prospect)
+3. [visit] Check her herb plot for tampering (pinegap_plot)
+4. [visit] Match the slip at Longha Brewery (longha_brewery)
+5. [visit] Bring the constable the name (pinegap_bank)
+
+**The Pickled Eels** (`pinegap_pickled_eels`)
+1. [visit] Meet the brewer at Pinegap Bank (pinegap_bank)
+2. [visit] Boil down the brine at the hearth (pinegap_hearth)
+3. [visit] Dispose properly at the Archrest still (archrest_cauldron)
+
+**The Nephew** (`redhelm_nephew_recovery`)
+1. [visit] Ask around Redhelm Bank (redhelm_bank)
+2. [visit] Buy his name from the stalls (redhelm_stalls)
+3. [visit] Find the forger's bench (redhelm_workshop)
+4. [visit] Reach the crew's hideout (redhelm_hideout)
+5. [kill] Put down the crew boss (fell_orc)
+6. [visit] Walk the boy back to the bank (redhelm_bank)
+
+**Seasonfort Craft Fair** (`seasonfort_craft_fair`)
+1. [visit] Take the courier's badge (seasonfort_bank)
+2. [visit] Pick up the order roll (seasonfort_studio)
+3. [visit] Fetch raw hide from the patch (seasonfort_patch)
+4. [visit] Deliver to the studio master (seasonfort_studio)
+
+**The Captain's Nephew** (`shortha_nephew_missing`)
+1. [visit] Speak with the captain alone (shortha_southbank)
+2. [visit] Ask where he was last seen (shortha_alley)
+3. [visit] Walk the road he took (shortha_valley)
+4. [visit] Reach the Redhelm campfire (redhelm_campfire)
+
+**The Silent Imbue Circuit** (`silent_imbue_circuit`)
+1. [visit] Start at Veilbridge Conduit (veilbridge_conduit)
+2. [visit] Tune the Windhollow conduit (windhollow_conduit)
+3. [visit] Tune the Sandscale conduit (sandscale_conduit)
+4. [visit] Tune the Merryholm conduit (merryholm_conduit)
+5. [visit] Close the circuit at Farmhold (farmhold_conduit)
+
+**Splitstone Wild Feast** (`splitstone_wild_feast`)
+1. [visit] Take the camp cook's list (splitstone_bank)
+2. [visit] Pull herbs from the patch (splitstone_patch)
+3. [visit] Hand the herbs to the spit (splitstone_spit)
+4. [visit] Bring the singer to the fire (splitstone_campfire)
+
+**Echoes Under Stillbark** (`stillbark_tomb_echoes`)
+1. [visit] Hear the warden at Stillbark Bank (stillbark_bank)
+2. [visit] Examine the orchard above the tomb (stillbark_orchard)
+3. [visit] Ask the foragers what changed (breakwood_grove)
+4. [visit] Find where the roots ended up (breakwood_mine)
+5. [visit] Read the obelisk near the seal (stillbark_obelisk)
+6. [visit] Cut a true root from the orchard (stillbark_orchard)
+7. [visit] Reseal the tomb with the warden (stillbark_bank)
+
+**The Long Brew** (`the_long_brew`)
+1. [visit] Meet the master at Longha Brewery (longha_brewery)
+2. [visit] Brew a batch at Shortha (shortha_brewery)
+3. [visit] Brew a batch at Farmhold (farmhold_brewery)
+4. [visit] Brew a batch at Battlefrost (battlefrost_brewery)
+5. [visit] Close the test at Sandport (sandport_brewery)
+
+**The Trader's Long Road** (`traders_long_road`)
+1. [visit] Open the ledger at Shortha (shortha_stalls)
+2. [visit] Close the deal at Redhelm (redhelm_stalls)
+3. [visit] Close the deal at Longha Shops (longha_shops)
+4. [visit] Close the deal at Sandport Shops (sandport_shops)
+5. [visit] Close the ledger at the Northern Shops (northern_shops)
+
+**The Wax Seal Inquiry** (`wax_seal_inquiry`)
+1. [visit] Take the inquiry at Longha Bank (longha_bank)
+2. [visit] Lift the broken seal in the alley (longha_alley)
+3. [visit] Ask the Shortha dockmaster (shortha_southbank)
+4. [visit] Press the Shortha fence (shortha_alley)
+5. [visit] Confront the chandler (redhelm_prospect)
+6. [kill] Drop the chandler's muscle (dire_orc)
+
+**A Polite Audience** (`winteredge_polite_audience`)
+1. [visit] Hear the harbormaster's message (winteredge_bank)
+2. [visit] Walk the estate drive again (winteredge_trail)
+3. [visit] Meet him in the sitting room (winteredge_venture)
+4. [visit] Read the contract over tea (winteredge_kitchen)
+5. [visit] Return to the harbormaster (winteredge_bank)
+
+## World Map
+
+555 nodes total. Raw x/y coordinates and pathfinding data omitted
+(meaningless without the in-game map image) — this lists node names, types,
+and what's available at each, grouped by nearest bank hub where applicable.
+
+| Node Type | Count |
+|---|---|
+| skill | 416 |
+| combat | 62 |
+| bank | 60 |
+| gauntlet | 10 |
+| raid | 7 |
+
+### Bank Hubs
+
+60 banks.
+
+Archrest Bank, Battlefrost Bank, Breakwood Bank, Cropshore Bank, Driftmast Bank, Drypocket Bank, Duneridge Bank, Dustclaw Bank, Farmhold Bank, Farnorth Bank, Fernstead Bank, Frostgate Bank, Gallowfrost Bank, Giantkeep Bank, Gilshore Bank, Glowrock Bank, Grainrock Bank, Grimstone Bank, Highroot Bank, Hillfarm Bank, Icecap Bank, Icelock Bank, Icemast Bank, Icevein Bank, Ironice Bank, Kindleholm Bank, Lastlight Bank, Littlecamp Bank, Longha Bank, Merryholm Bank, Peakwatch Bank, Pebblehill Bank, Pinegap Bank, Pinewrap Bank, Redhelm Bank, Reefrun Bank, Ridgemill Bank, Ridgetop Bank, Riverwatch Bank, Ruincamp Bank, Sandport Bank, Sandscale Bank, Seasonfort Bank, Shadeshore Bank, Shiverhaven Bank, Shortha Northbank, Shortha Southbank, Snowthorn Bank, Sootstep Bank, Splitstone Bank, Stillbark Bank, Stillport Bank, Tidefield Bank, Timberchill Bank, Veilbridge Bank, Wanderrest Bank, Windhollow Bank, Winteredge Bank, Woodgap Bank, Woodwater Bank
+
+### Skill Nodes (by nearest bank)
+
+416 gathering nodes.
+
+**Archrest Bank**
+- Archrest Cartograph — Discover T5–T10
+- Archrest Cauldron — Brew T0–T3
+- Archrest Survey — Discover T0–T5
+- Archrest Tavern — Bard T0–T5
+
+**Battlefrost Bank**
+- Battlefrost Brewery — Brew T0–T6
+- Battlefrost Fragment — Invoke T0–T2
+- Battlefrost Hearth — Cook T0–T5
+- Battlefrost Sigil — Imbue T0–T2
+- Battlefrost Smithy — Smith T0–T5
+- Battlefrost Tavern — Bard T0–T5
+- Battlefrost Workbench — Craft T0–T2
+- Battlefrost Yard — Vigor T0–T2
+
+**Breakwood Bank**
+- Breakwood Grove — Forage T0–T8
+- Breakwood Mine — Mine T0–T8
+- Breakwood Yard — Vigor T0–T2
+
+**Cropshore Bank**
+- Cropshore Field — Farm T0–T5
+- Cropshore Seaside — Fish T0–T8
+
+**Driftmast Bank**
+- Driftmast Obelisk — Invoke T0–T10
+
+**Drypocket Bank**
+- Drypocket Alley — Plunder T0–T2
+- Drypocket Crystal — Invoke T0–T5
+- Drypocket Font — Imbue T0–T5
+- Drypocket Pit — Vigor T0–T8
+- Drypocket Spit — Cook T0–T2
+- Drypocket Stream — Fish T0–T2
+- Drypocket Survey — Discover T0–T5
+- Drypocket Thicket — Forage T0–T5
+- Drypocket Vein — Mine T0–T5
+- Drypocket Wilds — Forage T0–T10
+- Drypocket Workbench — Craft T0–T2
+
+**Duneridge Bank**
+- Duneridge Campfire — Bard T0–T2
+- Duneridge Crystal — Invoke T0–T5
+- Duneridge Hearth — Cook T0–T5
+- Duneridge Patch — Forage T0–T2
+- Duneridge Rift — Invoke T0–T8
+- Duneridge Smithy — Smith T0–T5
+- Duneridge Sting — Plunder T0–T8
+- Duneridge Studio — Craft T0–T5
+- Duneridge Vein — Mine T0–T5
+- Longha Syndicate — Plunder T8–T10
+- Syndicate Atelier — Craft T0–T10
+
+**Dustclaw Bank**
+- Dustclaw Apothecary — Brew T0–T9
+- Dustclaw Font — Imbue T0–T5
+- Dustclaw Foundry — Smith T0–T10
+- Dustclaw Fragment — Invoke T0–T2
+- Dustclaw Hideout — Plunder T0–T5
+- Dustclaw Inn — Bard T0–T5
+- Dustclaw Kitchen — Cook T0–T8
+- Dustclaw Mine — Mine T0–T8
+- Dustclaw Pool — Fish T0–T5
+- Dustclaw Stalls — Barter T0–T4
+- Dustclaw Workshop — Craft T0–T8
+
+**Farmhold Bank**
+- Farmhold Brewery — Brew T0–T6
+- Farmhold Conduit — Imbue T0–T8
+- Farmhold Conservatory — Farm T8–T9
+- Farmhold Hearth — Cook T0–T5
+- Farmhold Plot — Farm T0–T2
+- Farmhold Seaside — Fish T0–T8
+- Farmhold Survey — Discover T0–T5
+- Farmhold Valley — Vigor T0–T10
+- Shortha Valley — Vigor T0–T10
+
+**Farnorth Bank**
+- Farnorth Font — Imbue T0–T5
+- Farnorth Inn — Bard T0–T5
+- Farnorth Spit — Cook T0–T2
+
+**Fernstead Bank**
+- Fernstead Alley — Plunder T0–T2
+- Fernstead Cauldron — Brew T0–T3
+- Fernstead Field — Farm T0–T5
+- Fernstead Hearth — Cook T0–T5
+- Fernstead Stalls — Barter T0–T4
+- Fernstead Thicket — Forage T0–T5
+- Fernstead Trail — Vigor T0–T5
+
+**Frostgate Bank**
+- Frostgate Alley — Plunder T0–T2
+- Frostgate Anvil — Smith T0–T2
+- Frostgate Campfire — Bard T0–T2
+- Frostgate Cauldron — Brew T0–T3
+- Frostgate Fragment — Invoke T0–T2
+- Frostgate Greenhouse — Farm T0–T8
+- Frostgate Inn — Bard T0–T5
+- Frostgate Kitchen — Cook T0–T8
+- Frostgate Prospect — Discover T0–T2
+- Frostgate Shaft — Mine T0–T10
+- Frostgate Sigil — Imbue T0–T2
+- Frostgate Survey — Discover T0–T5
+- Frostgate Workbench — Craft T0–T2
+- Frostgate Yard — Vigor T0–T2
+
+**Gallowfrost Bank**
+- Gallowfrost Kitchen — Cook T0–T8
+- Gallowfrost Prospect — Discover T0–T2
+- Gallowfrost Vein — Mine T0–T5
+
+**Giantkeep Bank**
+- Giantkeep Alley — Plunder T0–T2
+- Giantkeep Cartograph — Discover T5–T10
+- Giantkeep Field — Farm T0–T5
+- Giantkeep Forge — Smith T0–T8
+- Giantkeep Hearth — Cook T0–T5
+- Giantkeep Orchard — Farm T0–T9
+- Giantkeep Pinnacle — Vigor T8–T10
+- Giantkeep Seaside — Fish T0–T8
+
+**Gilshore Bank**
+- Gilshore Anvil — Smith T0–T2
+- Gilshore Arc — Imbue T0–T10
+- Gilshore Font — Imbue T0–T5
+- Gilshore Grove — Forage T0–T8
+- Gilshore Orchard — Farm T0–T9
+- Gilshore Plot — Farm T0–T2
+- Gilshore Quarry — Mine T0–T2
+- Gilshore Rift — Invoke T0–T8
+- Gilshore Seaside — Fish T0–T8
+- Gilshore Survey — Discover T0–T5
+- Gilshore Trail — Vigor T0–T5
+- Gilshore Workbench — Craft T0–T2
+
+**Glowrock Bank**
+- Glowrock Bakery — Cook T0–T10
+- Glowrock Court — Bard T0–T10
+- Glowrock Font — Imbue T0–T5
+- Kindleholm Hideout — Plunder T0–T5
+- Winteredge Venture — Discover T0–T10
+
+**Grainrock Bank**
+- Grainrock Anvil — Smith T0–T2
+- Grainrock Field — Farm T0–T5
+- Grainrock Hearth — Cook T0–T5
+- Grainrock Trail — Vigor T0–T5
+
+**Grimstone Bank**
+- Grimstone Arc — Imbue T0–T10
+- Grimstone Ledge — Mine T8–T10
+
+**Highroot Bank**
+- Highroot Court — Bard T0–T10
+- Highroot Crystal — Invoke T0–T5
+- Highroot Expedition — Discover T0–T8
+- Highroot Font — Imbue T0–T5
+- Highroot Fragment — Invoke T0–T2
+- Highroot Grove — Forage T0–T8
+- Highroot Mine — Mine T0–T8
+- Highroot Pool — Fish T0–T5
+- Highroot Prospect — Discover T0–T2
+- Highroot Seaside — Fish T0–T8
+- Highroot Spit — Cook T0–T2
+- Highroot Sting — Plunder T0–T8
+- Highroot Trail — Vigor T0–T5
+- Littlecamp Patch — Forage T0–T2
+
+**Hillfarm Bank**
+- Hillfarm Cauldron — Brew T0–T3
+- Hillfarm Garden — Farm T0–T5
+- Hillfarm Greenhouse — Farm T0–T8
+
+**Icecap Bank**
+- Icecap Campfire — Bard T0–T2
+- Icecap Workbench — Craft T0–T2
+- Northern Shops — Barter T5–T9
+
+**Icelock Bank**
+- Icelock Cauldron — Brew T0–T3
+- Icelock Hideout — Plunder T0–T5
+- Icelock Survey — Discover T0–T5
+
+**Icemast Bank**
+- Icemast Hideout — Plunder T0–T5
+- Icemast Kitchen — Cook T0–T8
+- Icemast Lake — Fish T0–T8
+- Icemast Prospect — Discover T0–T2
+
+**Icevein Bank**
+- Icevein Anvil — Smith T0–T2
+- Icevein Hearth — Cook T0–T5
+- Icevein Mine — Mine T0–T8
+- Icevein Prospect — Discover T0–T2
+- Icevein Stream — Fish T0–T2
+- Icevein Vein — Mine T0–T5
+- Icevein Workbench — Craft T0–T2
+- Icevein Yard — Vigor T0–T2
+- Redhelm Prospect — Discover T0–T2
+
+**Ironice Bank**
+- Ironice Kitchen — Cook T0–T8
+- Ironice Quarry — Mine T0–T2
+- Ironice Smithy — Smith T0–T5
+- Ironice Yard — Vigor T0–T2
+
+**Kindleholm Bank**
+- Kindleholm Fragment — Invoke T0–T2
+- Kindleholm Hearth — Cook T0–T5
+- Kindleholm Inn — Bard T0–T5
+- Kindleholm Sigil — Imbue T0–T2
+
+**Lastlight Bank**
+- Lastlight Alley — Plunder T0–T2
+- Lastlight Anvil — Smith T0–T2
+- Lastlight Arc — Imbue T0–T10
+- Lastlight Bakery — Cook T0–T10
+- Lastlight Campfire — Bard T0–T2
+- Lastlight Cauldron — Brew T0–T3
+- Lastlight Coast — Fish T6–T10
+- Lastlight Mine — Mine T0–T8
+- Lastlight Obelisk — Invoke T0–T10
+- Lastlight Survey — Discover T0–T5
+
+**Littlecamp Bank**
+- Littlecamp Atelier — Craft T0–T10
+- Littlecamp Cartograph — Discover T5–T10
+- Littlecamp Crater — Mine T5–T10
+- Littlecamp Font — Imbue T0–T5
+- Littlecamp Hideout — Plunder T0–T5
+- Littlecamp Hollows — Forage T5–T10
+- Littlecamp Tavern — Bard T0–T5
+
+**Longha Bank**
+- Longha Alley — Plunder T0–T2
+- Longha Amphitheatre — Bard T8–T10
+- Longha Apothecary — Brew T0–T9
+- Longha Atelier — Craft T0–T10
+- Longha Bakery — Cook T0–T10
+- Longha Brewery — Brew T0–T6
+- Longha Court — Bard T0–T10
+- Longha Foundry — Smith T0–T10
+- Longha Heist — Plunder T5–T8
+- Longha Kitchen — Cook T0–T8
+- Longha Market — Barter T0–T10
+- Longha Opera — Bard T5–T10
+- Longha Seaside — Fish T0–T8
+- Longha Studio — Craft T0–T5
+- Longha Theatre — Bard T0–T8
+- Longha Workshop — Craft T0–T8
+
+**Merryholm Bank**
+- Merryholm Bakery — Cook T0–T10
+- Merryholm Conduit — Imbue T0–T8
+- Merryholm Obelisk — Invoke T0–T10
+- Merryholm Racket — Plunder T0–T5
+
+**Peakwatch Bank**
+- Peakwatch Cauldron — Brew T0–T3
+- Peakwatch Tavern — Bard T0–T5
+
+**Pebblehill Bank**
+- Longha Hearth — Cook T0–T5
+- Longha Racket — Plunder T0–T5
+- Longha Shops — Barter T5–T9
+- Longha Underground — Plunder T0–T10
+- Pebblehill Anvil — Smith T0–T2
+- Pebblehill Field — Farm T0–T5
+- Pebblehill Patch — Forage T0–T2
+- Pebblehill Survey — Discover T0–T5
+- Pebblehill Thicket — Forage T0–T5
+
+**Pinegap Bank**
+- Northern Underground — Plunder T0–T10
+- Pinegap Alley — Plunder T0–T2
+- Pinegap Anvil — Smith T0–T2
+- Pinegap Crystal — Invoke T0–T5
+- Pinegap Hearth — Cook T0–T5
+- Pinegap Plot — Farm T0–T2
+- Pinegap Prospect — Discover T0–T2
+- Pinegap Trail — Vigor T0–T5
+- Pinegap Workbench — Craft T0–T2
+
+**Pinewrap Bank**
+- Pinewrap Wilds — Forage T0–T10
+- Pinewrap Workshop — Craft T0–T8
+
+**Redhelm Bank**
+- Redhelm Apothecary — Brew T0–T9
+- Redhelm Bakery — Cook T0–T10
+- Redhelm Campfire — Bard T0–T2
+- Redhelm Fragment — Invoke T0–T2
+- Redhelm Greenhouse — Farm T0–T8
+- Redhelm Hideout — Plunder T0–T5
+- Redhelm Stalls — Barter T0–T4
+- Redhelm Vein — Mine T0–T5
+- Redhelm Workshop — Craft T0–T8
+
+**Reefrun Bank**
+- Reefrun Alley — Plunder T0–T2
+- Reefrun Pool — Fish T0–T5
+- Reefrun Shore — Fish T5–T10
+- Reefrun Stalls — Barter T0–T4
+- Reefrun Valley — Vigor T0–T10
+- Reefrun Vineyard — Farm T5–T8
+- Reefrun Wilds — Forage T0–T10
+
+**Ridgemill Bank**
+- Ridgemill Garden — Farm T0–T5
+- Ridgemill Grove — Forage T0–T8
+- Ridgemill Spit — Cook T0–T2
+- Ridgeside Outcrop — Mine T5–T8
+- Ridgeside Plot — Farm T0–T2
+- Ridgeside Vein — Mine T0–T5
+- Ridgeside Venture — Discover T0–T10
+
+**Ridgetop Bank**
+- Ridgetop Alley — Plunder T0–T2
+- Ridgetop Anvil — Smith T0–T2
+- Ridgetop Arc — Imbue T0–T10
+- Ridgetop Den — Forage T5–T8
+- Ridgetop Hollows — Forage T5–T10
+- Ridgetop Mine — Mine T0–T8
+- Ridgetop Opera — Bard T5–T10
+- Ridgetop Rift — Invoke T0–T8
+- Ridgetop Spit — Cook T0–T2
+- Ridgetop Summit — Vigor T5–T10
+- Ridgetop Survey — Discover T0–T5
+- Ridgetop Trail — Vigor T0–T5
+- Ridgetop Venture — Discover T0–T10
+
+**Riverwatch Bank**
+- Riverwatch Field — Farm T0–T5
+- Riverwatch Foundry — Smith T0–T10
+- Riverwatch Kitchen — Cook T0–T8
+- Riverwatch Market — Barter T0–T10
+- Riverwatch Meadow — Forage T0–T5
+- Riverwatch Prospect — Discover T0–T2
+
+**Ruincamp Bank**
+- Ruincamp Anvil — Smith T0–T2
+- Ruincamp Campfire — Bard T0–T2
+- Ruincamp Cartograph — Discover T5–T10
+- Ruincamp Coast — Fish T6–T10
+- Ruincamp Crater — Mine T5–T10
+- Ruincamp Pit — Vigor T0–T8
+- Ruincamp Seaside — Fish T0–T8
+- Ruincamp Sigil — Imbue T0–T2
+- Ruincamp Spit — Cook T0–T2
+- Ruincamp Sting — Plunder T0–T8
+- Ruincamp Trail — Vigor T0–T5
+- Ruincamp Wilds — Forage T0–T10
+- Ruincamp Workbench — Craft T0–T2
+
+**Sandport Bank**
+- Sandport Bakery — Cook T0–T10
+- Sandport Brewery — Brew T0–T6
+- Sandport Den — Forage T5–T8
+- Sandport Expedition — Discover T0–T8
+- Sandport Inlet — Fish T0–T5
+- Sandport Mine — Mine T0–T8
+- Sandport Shops — Barter T5–T9
+- Sandport Sigil — Imbue T0–T2
+- Sandport Smithy — Smith T0–T5
+- Sandport Stream — Fish T0–T2
+- Sandport Studio — Craft T0–T5
+- Sandport Theatre — Bard T0–T8
+- Sandport Underground — Plunder T0–T10
+- Sandport Valley — Vigor T0–T10
+
+**Sandscale Bank**
+- Sandscale Cauldron — Brew T0–T3
+- Sandscale Conduit — Imbue T0–T8
+- Sandscale Lake — Fish T0–T8
+- Sandscale Pool — Fish T0–T5
+- Sandscale Sea — Fish T0–T10
+- Sandscale Spit — Cook T0–T2
+- Sandscale Valley — Vigor T0–T10
+- Sandscale Vein — Mine T0–T5
+- Sandscale Wilds — Forage T0–T10
+
+**Seasonfort Bank**
+- Seasonfort Alley — Plunder T0–T2
+- Seasonfort Patch — Forage T0–T2
+- Seasonfort Studio — Craft T0–T5
+- Seasonfort Trail — Vigor T0–T5
+
+**Shadeshore Bank**
+- Shadeshore Cauldron — Brew T0–T3
+- Shadeshore Coast — Fish T6–T10
+- Shadeshore Den — Forage T5–T8
+- Shadeshore Spit — Cook T0–T2
+
+**Shiverhaven Bank**
+- Shiverhaven Alley — Plunder T0–T2
+- Shiverhaven Amphitheatre — Bard T8–T10
+- Shiverhaven Anvil — Smith T0–T2
+- Shiverhaven Apothecary — Brew T0–T9
+- Shiverhaven Bakery — Cook T0–T10
+
+**Shortha Northbank**
+- Shortha Apothecary — Brew T0–T9
+- Shortha Brewery — Brew T0–T6
+- Shortha Court — Bard T0–T10
+- Shortha Hideout — Plunder T0–T5
+- Shortha Market — Barter T0–T10
+- Shortha Northsea — Fish T0–T10
+- Shortha Rift — Invoke T0–T8
+- Shortha Tavern — Bard T0–T5
+- Shortha Theatre — Bard T0–T8
+- Shortha Workshop — Craft T0–T8
+
+**Shortha Southbank**
+- Shortha Alley — Plunder T0–T2
+- Shortha Atelier — Craft T0–T10
+- Shortha Bakery — Cook T0–T10
+- Shortha Conservatory — Farm T8–T9
+- Shortha Foundry — Smith T0–T10
+- Shortha Heist — Plunder T5–T8
+- Shortha Inn — Bard T0–T5
+- Shortha Kitchen — Cook T0–T8
+- Shortha Southsea — Fish T0–T10
+- Shortha Stalls — Barter T0–T4
+- Shortha Sting — Plunder T0–T8
+- Shortha Syndicate — Plunder T8–T10
+- Shortha Underground — Plunder T0–T10
+- Syndicate Foundry — Smith T0–T10
+
+**Snowthorn Bank**
+- Ridgeside Alley — Plunder T0–T2
+- Ridgeside Summit — Vigor T5–T10
+- Ridgeside Survey — Discover T0–T5
+- Snowthorn Plot — Farm T0–T2
+- Snowthorn Shaft — Mine T0–T10
+- Snowthorn Spit — Cook T0–T2
+- Snowthorn Vein — Mine T0–T5
+
+**Sootstep Bank**
+- Sootstep Campfire — Bard T0–T2
+- Sootstep Coast — Fish T6–T10
+- Sootstep Crater — Mine T5–T10
+- Sootstep Crystal — Invoke T0–T5
+- Sootstep Grove — Forage T0–T8
+- Sootstep Hollows — Forage T5–T10
+- Sootstep Ledge — Mine T8–T10
+- Sootstep Prospect — Discover T0–T2
+- Sootstep Sigil — Imbue T0–T2
+- Sootstep Spit — Cook T0–T2
+- Sootstep Trail — Vigor T0–T5
+- Sootstep Venture — Discover T0–T10
+- Sootstep Workbench — Craft T0–T2
+
+**Splitstone Bank**
+- Splitstone Campfire — Bard T0–T2
+- Splitstone Patch — Forage T0–T2
+- Splitstone Spit — Cook T0–T2
+
+**Stillbark Bank**
+- Stillbark Anvil — Smith T0–T2
+- Stillbark Obelisk — Invoke T0–T10
+- Stillbark Orchard — Farm T0–T9
+- Stillbark Sea — Fish T0–T10
+
+**Stillport Bank**
+- Pirate Market — Barter T0–T10
+- Stillport Hearth — Cook T0–T5
+- Stillport Hideout — Plunder T0–T5
+- Stillport Studio — Craft T0–T5
+- Stillport Theatre — Bard T0–T8
+
+**Tidefield Bank**
+- Tidefield Orchard — Farm T0–T9
+- Tidefield Spit — Cook T0–T2
+- Tidefield Vineyard — Farm T5–T8
+- Tidefield Workshop — Craft T0–T8
+
+**Timberchill Bank**
+- Timberchill Expedition — Discover T0–T8
+- Timberchill Patch — Forage T0–T2
+- Timberchill Yard — Vigor T0–T2
+- Tinderchill Hearth — Cook T0–T5
+
+**Veilbridge Bank**
+- Veilbridge Arc — Imbue T0–T10
+- Veilbridge Conduit — Imbue T0–T8
+- Veilbridge Font — Imbue T0–T5
+- Veilbridge Fragment — Invoke T0–T2
+- Veilbridge Rift — Invoke T0–T8
+- Veilbridge Shore — Fish T5–T10
+
+**Wanderrest Bank**
+- Ridgeside Foundry — Smith T0–T10
+- Ridgeside Hideout — Plunder T0–T5
+- Ridgeside Stalls — Barter T0–T4
+- Wanderrest Arc — Imbue T0–T10
+- Wanderrest Campfire — Bard T0–T2
+- Wanderrest Den — Forage T5–T8
+- Wanderrest Lake — Fish T0–T8
+- Wanderrest Patch — Forage T0–T2
+- Wanderrest Pool — Fish T0–T5
+- Wanderrest Prospect — Discover T0–T2
+- Wanderrest Spit — Cook T0–T2
+- Wanderrest Stream — Fish T0–T2
+- Wanderrest Survey — Discover T0–T5
+- Wanderrest Trail — Vigor T0–T5
+- Wanderrest Vortex — Invoke T5–T10
+
+**Windhollow Bank**
+- Windhollow Conduit — Imbue T0–T8
+- Windhollow Greenhouse — Farm T0–T8
+- Windhollow Obelisk — Invoke T0–T10
+- Windhollow Opera — Bard T5–T10
+- Windhollow Quarry — Mine T0–T2
+- Windhollow Rift — Invoke T0–T8
+- Windhollow Survey — Discover T0–T5
+- Windhollow Thicket — Forage T0–T5
+- Windhollow Vein — Mine T0–T5
+- Windhollow Workbench — Craft T0–T2
+
+**Winteredge Bank**
+- Winteredge Campfire — Bard T0–T2
+- Winteredge Coast — Fish T6–T10
+- Winteredge Kitchen — Cook T0–T8
+- Winteredge Plot — Farm T0–T2
+- Winteredge Trail — Vigor T0–T5
+
+**Woodgap Bank**
+- Woodgap Patch — Forage T0–T2
+- Woodgap Survey — Discover T0–T5
+
+**Woodwater Bank**
+- Woodwater Seaside — Fish T0–T8
+- Woodwater Trail — Vigor T0–T5
+
+### Combat Nodes
+
+62 named mob spawns. Nearest bank in parens.
+
+- Ancient Beholder (near Drypocket Bank)
+- Ancient Demon (near Sootstep Bank)
+- Ancient Gorgon (near Giantkeep Bank)
+- Ancient Lich (near Glowrock Bank)
+- Ancient Lizardman (near Highroot Bank)
+- Ancient Vampire (near Shadeshore Bank)
+- Dire Ent (near Pinewrap Bank)
+- Dire Ghost (near Ruincamp Bank)
+- Dire Gnoll (near Icecap Bank)
+- Dire Goblin (near Wanderrest Bank)
+- Dire Golem (near Battlefrost Bank)
+- Dire Imp (near Duneridge Bank)
+- Dire Lich (near Glowrock Bank)
+- Dire Mushroom (near Veilbridge Bank)
+- Dire Orc (near Sootstep Bank)
+- Dire Plant (near Grimstone Bank)
+- Dire Rat (near Reefrun Bank)
+- Dire Skeleton (near Ridgemill Bank)
+- Dire Zombie (near Driftmast Bank)
+- Feeble Acid Slime (near Farmhold Bank)
+- Feeble Boom Slime (near Duneridge Bank)
+- Feeble Ember Slime (near Sootstep Bank)
+- Feeble Ent (near Pinewrap Bank)
+- Feeble Flame Slime (near Sootstep Bank)
+- Feeble Frost Slime (near Ridgemill Bank)
+- Feeble Goblin (near Wanderrest Bank)
+- Feeble Golem (near Battlefrost Bank)
+- Feeble Imp (near Duneridge Bank)
+- Feeble Mushroom (near Ruincamp Bank)
+- Feeble Plant (near Grimstone Bank)
+- Feeble Rage Slime (near Giantkeep Bank)
+- Feeble Rat (near Reefrun Bank)
+- Feeble Skeleton (near Ridgemill Bank)
+- Feeble Spark Slime (near Ruincamp Bank)
+- Feeble Spike Slime (near Grimstone Bank)
+- Feeble Zombie (near Driftmast Bank)
+- Fell Beholder (near Drypocket Bank)
+- Fell Ghost (near Ruincamp Bank)
+- Fell Gnoll (near Icecap Bank)
+- Fell Gorgon (near Giantkeep Bank)
+- Fell Greater Demon (near Sootstep Bank)
+- Fell Imp (near Duneridge Bank)
+- Fell Lesser Demon (near Sootstep Bank)
+- Fell Lizardman (near Highroot Bank)
+- Fell Orc (near Sootstep Bank)
+- Fell Vampire (near Shadeshore Bank)
+- Savage Beholder (near Drypocket Bank)
+- Savage Ent (near Pinewrap Bank)
+- Savage Ghost (near Ruincamp Bank)
+- Savage Gnoll (near Icecap Bank)
+- Savage Goblin (near Wanderrest Bank)
+- Savage Golem (near Battlefrost Bank)
+- Savage Gorgon (near Giantkeep Bank)
+- Savage Lich (near Glowrock Bank)
+- Savage Lizardman (near Highroot Bank)
+- Savage Mushroom (near Veilbridge Bank)
+- Savage Orc (near Sootstep Bank)
+- Savage Plant (near Grimstone Bank)
+- Savage Rat (near Reefrun Bank)
+- Savage Skeleton (near Ridgemill Bank)
+- Savage Vampire (near Shadeshore Bank)
+- Savage Zombie (near Icelock Bank)
+
+### Raid & Gauntlet Nodes
+
+**Raid Entrances (Delve/Fortify)** (7)
+- Ancient Dungeon (`ancient`)
+- Chaos Dungeon (`chaos`)
+- Dire Dungeon (`dire`)
+- Feeble Dungeon (`feeble`)
+- Fell Dungeon (`fell`)
+- Fortress (`gauntlet`)
+- Savage Dungeon (`savage`)
+
+**Gauntlet Nodes** (10)
+- Fortress Brewing (`gauntlet`)
+- Fortress Cooking (`gauntlet`)
+- Fortress Crafting (`gauntlet`)
+- Fortress Farming (`gauntlet`)
+- Fortress Fishing (`gauntlet`)
+- Fortress Foraging (`gauntlet`)
+- Fortress Imbuing (`gauntlet`)
+- Fortress Invoking (`gauntlet`)
+- Fortress Mining (`gauntlet`)
+- Fortress Smithing (`gauntlet`)

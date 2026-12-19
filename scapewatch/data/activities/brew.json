@@ -1,0 +1,189 @@
+{
+    "_comment": "Brew processing activities. 18 activities matching Farm's 18 herbs. Intentional tier gaps/duplicates. Source: docs/04-skills-processing.md",
+    "skill": "brew",
+    "type": "processing",
+    "baseXP": 10,
+    "baseQuantity": 40,
+    "activities": [
+        {
+            "activityId": "unf_skirmish_potion",
+            "name": "(Unf) Skirmish Potion",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 10,
+            "failXP": 1,
+            "input": "skirmish_root",
+            "output": "unf_skirmish_potion"
+        },
+        {
+            "activityId": "unf_hawk_potion",
+            "name": "(Unf) Hawk Potion",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 10,
+            "failXP": 1,
+            "input": "hawk_seed",
+            "output": "unf_hawk_potion"
+        },
+        {
+            "activityId": "unf_mystic_potion",
+            "name": "(Unf) Mystic Potion",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 10,
+            "failXP": 1,
+            "input": "mystic_bud",
+            "output": "unf_mystic_potion"
+        },
+        {
+            "activityId": "unf_shell_potion",
+            "name": "(Unf) Shell Potion",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 10,
+            "failXP": 1,
+            "input": "shell_leaf",
+            "output": "unf_shell_potion"
+        },
+        {
+            "activityId": "calm_potion",
+            "name": "Calm Potion",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 20,
+            "failXP": 2,
+            "input": "calm_bloom",
+            "output": "calm_potion"
+        },
+        {
+            "activityId": "unf_swift_potion",
+            "name": "(Unf) Swift Potion",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 28,
+            "failXP": 2,
+            "input": "swift_stem",
+            "output": "unf_swift_potion"
+        },
+        {
+            "activityId": "unf_battle_potion",
+            "name": "(Unf) Battle Potion",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 40,
+            "failXP": 4,
+            "input": "battle_root",
+            "output": "unf_battle_potion"
+        },
+        {
+            "activityId": "unf_eagle_potion",
+            "name": "(Unf) Eagle Potion",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 40,
+            "failXP": 4,
+            "input": "eagle_seed",
+            "output": "unf_eagle_potion"
+        },
+        {
+            "activityId": "unf_arcane_potion",
+            "name": "(Unf) Arcane Potion",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 40,
+            "failXP": 4,
+            "input": "arcane_bud",
+            "output": "unf_arcane_potion"
+        },
+        {
+            "activityId": "unf_barrier_potion",
+            "name": "(Unf) Barrier Potion",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 40,
+            "failXP": 4,
+            "input": "barrier_leaf",
+            "output": "unf_barrier_potion"
+        },
+        {
+            "activityId": "serene_potion",
+            "name": "Serene Potion",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 56,
+            "failXP": 5,
+            "input": "serene_bloom",
+            "output": "serene_potion"
+        },
+        {
+            "activityId": "unf_fleet_potion",
+            "name": "(Unf) Fleet Potion",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 80,
+            "failXP": 8,
+            "input": "fleet_stem",
+            "output": "unf_fleet_potion"
+        },
+        {
+            "activityId": "unf_war_potion",
+            "name": "(Unf) War Potion",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 160,
+            "failXP": 16,
+            "input": "war_root",
+            "output": "unf_war_potion"
+        },
+        {
+            "activityId": "unf_condor_potion",
+            "name": "(Unf) Condor Potion",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 160,
+            "failXP": 16,
+            "input": "condor_seed",
+            "output": "unf_condor_potion"
+        },
+        {
+            "activityId": "unf_cosmic_potion",
+            "name": "(Unf) Cosmic Potion",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 160,
+            "failXP": 16,
+            "input": "cosmic_bud",
+            "output": "unf_cosmic_potion"
+        },
+        {
+            "activityId": "unf_fortress_potion",
+            "name": "(Unf) Fortress Potion",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 160,
+            "failXP": 16,
+            "input": "fortress_leaf",
+            "output": "unf_fortress_potion"
+        },
+        {
+            "activityId": "tranquil_potion",
+            "name": "Tranquil Potion",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 160,
+            "failXP": 16,
+            "input": "tranquil_bloom",
+            "output": "tranquil_potion"
+        },
+        {
+            "activityId": "unf_haste_potion",
+            "name": "(Unf) Haste Potion",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 226,
+            "failXP": 22,
+            "input": "haste_stem",
+            "output": "unf_haste_potion"
+        }
+    ]
+}

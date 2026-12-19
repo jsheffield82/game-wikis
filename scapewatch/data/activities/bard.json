@@ -1,0 +1,730 @@
+{
+    "_comment": "Bard gathering activities. 11 tiers (T0-T10). Loot: Gold(195) + Misc sub-table(30) + Nothing(12) + scroll drops(1 each). Source: docs/03-skills-gathering.md",
+    "skill": "bard",
+    "type": "gathering",
+    "baseXP": 9.32,
+    "baseQuantity": 60,
+    "activities": [
+        {
+            "activityId": "conversations",
+            "name": "Conversations",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 9,
+            "failXP": 1,
+            "scrollRange": [
+                0,
+                1
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                }
+            ]
+        },
+        {
+            "activityId": "stories",
+            "name": "Stories",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 13,
+            "failXP": 1,
+            "scrollRange": [
+                0,
+                2
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        2,
+                        5
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                }
+            ]
+        },
+        {
+            "activityId": "jokes",
+            "name": "Jokes",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 18,
+            "failXP": 1,
+            "scrollRange": [
+                0,
+                3
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        3,
+                        8
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 3
+                }
+            ]
+        },
+        {
+            "activityId": "performances",
+            "name": "Performances",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 26,
+            "failXP": 2,
+            "scrollRange": [
+                0,
+                4
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        5,
+                        12
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 3
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 4
+                }
+            ]
+        },
+        {
+            "activityId": "recitals",
+            "name": "Recitals",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 37,
+            "failXP": 3,
+            "scrollRange": [
+                0,
+                5
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        7,
+                        18
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 3
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 4
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 5
+                }
+            ]
+        },
+        {
+            "activityId": "debates",
+            "name": "Debates",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 52,
+            "failXP": 5,
+            "scrollRange": [
+                0,
+                6
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        10,
+                        25
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 3
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 4
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 5
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 6
+                }
+            ]
+        },
+        {
+            "activityId": "orations",
+            "name": "Orations",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 74,
+            "failXP": 7,
+            "scrollRange": [
+                0,
+                7
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        14,
+                        35
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 3
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 4
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 5
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 6
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 7
+                }
+            ]
+        },
+        {
+            "activityId": "sagas",
+            "name": "Sagas",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 105,
+            "failXP": 10,
+            "scrollRange": [
+                0,
+                8
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        20,
+                        50
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 3
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 4
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 5
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 6
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 7
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 8
+                }
+            ]
+        },
+        {
+            "activityId": "ballads",
+            "name": "Ballads",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 149,
+            "failXP": 14,
+            "scrollRange": [
+                0,
+                9
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        28,
+                        70
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 3
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 4
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 5
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 6
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 7
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 8
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 9
+                }
+            ]
+        },
+        {
+            "activityId": "anthems",
+            "name": "Anthems",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 210,
+            "failXP": 21,
+            "scrollRange": [
+                0,
+                10
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        40,
+                        100
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 3
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 4
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 5
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 6
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 7
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 8
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 9
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 10
+                }
+            ]
+        },
+        {
+            "activityId": "legends",
+            "name": "Legends",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 298,
+            "failXP": 29,
+            "scrollRange": [
+                0,
+                10
+            ],
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 195,
+                    "quantity": [
+                        56,
+                        140
+                    ]
+                },
+                {
+                    "itemId": "misc_subtable",
+                    "weight": 30
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 0
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 1
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 2
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 3
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 4
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 5
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 6
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 7
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 8
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 9
+                },
+                {
+                    "itemId": "scroll_drop",
+                    "weight": 1,
+                    "scrollTier": 10
+                }
+            ]
+        }
+    ]
+}

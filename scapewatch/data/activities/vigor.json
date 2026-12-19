@@ -1,0 +1,218 @@
+{
+    "_comment": "Vigor gathering activities. 11 tiers (T0-T10). Loot: Jar of Sweat (weight tier+1) or Nothing (weight 19-tier). Total weight always 20. Source: docs/03-skills-gathering.md",
+    "skill": "vigor",
+    "type": "gathering",
+    "baseXP": 8,
+    "baseQuantity": 60,
+    "activities": [
+        {
+            "activityId": "jumping_jacks",
+            "name": "Jumping Jacks",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 8,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 1
+                },
+                {
+                    "itemId": null,
+                    "weight": 19,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "squats",
+            "name": "Squats",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 11,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 2
+                },
+                {
+                    "itemId": null,
+                    "weight": 18,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "sit_ups",
+            "name": "Sit-ups",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 16,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 3
+                },
+                {
+                    "itemId": null,
+                    "weight": 17,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "pushups",
+            "name": "Pushups",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 22,
+            "failXP": 2,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 4
+                },
+                {
+                    "itemId": null,
+                    "weight": 16,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "lunges",
+            "name": "Lunges",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 32,
+            "failXP": 3,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 5
+                },
+                {
+                    "itemId": null,
+                    "weight": 15,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "burpees",
+            "name": "Burpees",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 45,
+            "failXP": 4,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 6
+                },
+                {
+                    "itemId": null,
+                    "weight": 14,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "pullups",
+            "name": "Pullups",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 64,
+            "failXP": 6,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 7
+                },
+                {
+                    "itemId": null,
+                    "weight": 13,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "box_jumps",
+            "name": "Box Jumps",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 90,
+            "failXP": 9,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 8
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "muscle_ups",
+            "name": "Muscle-ups",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 128,
+            "failXP": 12,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 9
+                },
+                {
+                    "itemId": null,
+                    "weight": 11,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "handstand_pushups",
+            "name": "Handstand Pushups",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 181,
+            "failXP": 18,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 10
+                },
+                {
+                    "itemId": null,
+                    "weight": 10,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "planche_holds",
+            "name": "Planche Holds",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 256,
+            "failXP": 25,
+            "lootTable": [
+                {
+                    "itemId": "jar_of_sweat",
+                    "weight": 11
+                },
+                {
+                    "itemId": null,
+                    "weight": 9,
+                    "_note": "Nothing"
+                }
+            ]
+        }
+    ]
+}
