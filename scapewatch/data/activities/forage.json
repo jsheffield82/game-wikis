@@ -1,0 +1,203 @@
+{
+    "_comment": "Forage gathering activities. 11 tiers (T0-T10). Source: docs/03-skills-gathering.md",
+    "skill": "forage",
+    "type": "gathering",
+    "baseXP": 8.76,
+    "baseQuantity": 60,
+    "activities": [
+        {
+            "activityId": "leather",
+            "name": "Leather",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 8,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "leather",
+                    "weight": 99
+                },
+                {
+                    "itemId": "linen",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "linen",
+            "name": "Linen",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 12,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "linen",
+                    "weight": 99
+                },
+                {
+                    "itemId": "silk",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "silk",
+            "name": "Silk",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 17,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "silk",
+                    "weight": 99
+                },
+                {
+                    "itemId": "hide",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "hide",
+            "name": "Hide",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 24,
+            "failXP": 2,
+            "lootTable": [
+                {
+                    "itemId": "hide",
+                    "weight": 99
+                },
+                {
+                    "itemId": "fur",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "fur",
+            "name": "Fur",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 35,
+            "failXP": 3,
+            "lootTable": [
+                {
+                    "itemId": "fur",
+                    "weight": 99
+                },
+                {
+                    "itemId": "scales",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "scales",
+            "name": "Scales",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 49,
+            "failXP": 4,
+            "lootTable": [
+                {
+                    "itemId": "scales",
+                    "weight": 99
+                },
+                {
+                    "itemId": "dragonhide",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "dragonhide",
+            "name": "Dragonhide",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 70,
+            "failXP": 7,
+            "lootTable": [
+                {
+                    "itemId": "dragonhide",
+                    "weight": 99
+                },
+                {
+                    "itemId": "chitin",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "chitin",
+            "name": "Chitin",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 99,
+            "failXP": 9,
+            "lootTable": [
+                {
+                    "itemId": "chitin",
+                    "weight": 99
+                },
+                {
+                    "itemId": "moonweave",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "moonweave",
+            "name": "Moonweave",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 140,
+            "failXP": 14,
+            "lootTable": [
+                {
+                    "itemId": "moonweave",
+                    "weight": 99
+                },
+                {
+                    "itemId": "starspun",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "starspun",
+            "name": "Starspun",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 198,
+            "failXP": 19,
+            "lootTable": [
+                {
+                    "itemId": "starspun",
+                    "weight": 99
+                },
+                {
+                    "itemId": "voidcloth",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "voidcloth",
+            "name": "Voidcloth",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 280,
+            "failXP": 28,
+            "lootTable": [
+                {
+                    "itemId": "voidcloth",
+                    "weight": 10
+                }
+            ]
+        }
+    ]
+}

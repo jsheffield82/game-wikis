@@ -1,0 +1,261 @@
+{
+    "_comment": "Farm gathering activities. 18 activities across 6 potion styles with intentional tier gaps/duplicates. Source: docs/03-skills-gathering.md",
+    "skill": "farm",
+    "type": "gathering",
+    "baseXP": 9.65,
+    "baseQuantity": 60,
+    "activities": [
+        {
+            "activityId": "skirmish_root",
+            "name": "Skirmish Root",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 9,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "skirmish_root",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "hawk_seed",
+            "name": "Hawk Seed",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 9,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "hawk_seed",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "mystic_bud",
+            "name": "Mystic Bud",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 9,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "mystic_bud",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "shell_leaf",
+            "name": "Shell Leaf",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 9,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "shell_leaf",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "calm_bloom",
+            "name": "Calm Bloom",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 19,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "calm_bloom",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "swift_stem",
+            "name": "Swift Stem",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 27,
+            "failXP": 2,
+            "lootTable": [
+                {
+                    "itemId": "swift_stem",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "battle_root",
+            "name": "Battle Root",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 38,
+            "failXP": 3,
+            "lootTable": [
+                {
+                    "itemId": "battle_root",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "eagle_seed",
+            "name": "Eagle Seed",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 38,
+            "failXP": 3,
+            "lootTable": [
+                {
+                    "itemId": "eagle_seed",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "arcane_bud",
+            "name": "Arcane Bud",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 38,
+            "failXP": 3,
+            "lootTable": [
+                {
+                    "itemId": "arcane_bud",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "barrier_leaf",
+            "name": "Barrier Leaf",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 38,
+            "failXP": 3,
+            "lootTable": [
+                {
+                    "itemId": "barrier_leaf",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "serene_bloom",
+            "name": "Serene Bloom",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 54,
+            "failXP": 5,
+            "lootTable": [
+                {
+                    "itemId": "serene_bloom",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "fleet_stem",
+            "name": "Fleet Stem",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 77,
+            "failXP": 7,
+            "lootTable": [
+                {
+                    "itemId": "fleet_stem",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "war_root",
+            "name": "War Root",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 154,
+            "failXP": 15,
+            "lootTable": [
+                {
+                    "itemId": "war_root",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "condor_seed",
+            "name": "Condor Seed",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 154,
+            "failXP": 15,
+            "lootTable": [
+                {
+                    "itemId": "condor_seed",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "cosmic_bud",
+            "name": "Cosmic Bud",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 154,
+            "failXP": 15,
+            "lootTable": [
+                {
+                    "itemId": "cosmic_bud",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "fortress_leaf",
+            "name": "Fortress Leaf",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 154,
+            "failXP": 15,
+            "lootTable": [
+                {
+                    "itemId": "fortress_leaf",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "tranquil_bloom",
+            "name": "Tranquil Bloom",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 154,
+            "failXP": 15,
+            "lootTable": [
+                {
+                    "itemId": "tranquil_bloom",
+                    "weight": 100
+                }
+            ]
+        },
+        {
+            "activityId": "haste_stem",
+            "name": "Haste Stem",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 218,
+            "failXP": 21,
+            "lootTable": [
+                {
+                    "itemId": "haste_stem",
+                    "weight": 100
+                }
+            ]
+        }
+    ]
+}

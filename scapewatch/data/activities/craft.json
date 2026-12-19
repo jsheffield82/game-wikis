@@ -1,0 +1,119 @@
+{
+    "_comment": "Craft processing activities. 11 tiers (T0-T10). Source: docs/04-skills-processing.md",
+    "skill": "craft",
+    "type": "processing",
+    "baseXP": 9.17,
+    "baseQuantity": 40,
+    "activities": [
+        {
+            "activityId": "leather_strips",
+            "name": "Leather Strips",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 9,
+            "failXP": 1,
+            "input": "leather",
+            "output": "leather_strips"
+        },
+        {
+            "activityId": "linen_thread",
+            "name": "Linen Thread",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 12,
+            "failXP": 1,
+            "input": "linen",
+            "output": "linen_thread"
+        },
+        {
+            "activityId": "silk_thread",
+            "name": "Silk Thread",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 18,
+            "failXP": 1,
+            "input": "silk",
+            "output": "silk_thread"
+        },
+        {
+            "activityId": "tanned_hide",
+            "name": "Tanned Hide",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 25,
+            "failXP": 2,
+            "input": "hide",
+            "output": "tanned_hide"
+        },
+        {
+            "activityId": "cured_fur",
+            "name": "Cured Fur",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 36,
+            "failXP": 3,
+            "input": "fur",
+            "output": "cured_fur"
+        },
+        {
+            "activityId": "scaled_plates",
+            "name": "Scaled Plates",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 51,
+            "failXP": 5,
+            "input": "scales",
+            "output": "scaled_plates"
+        },
+        {
+            "activityId": "dragonhide_plates",
+            "name": "Dragonhide Plates",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 73,
+            "failXP": 7,
+            "input": "dragonhide",
+            "output": "dragonhide_plates"
+        },
+        {
+            "activityId": "chitin_plates",
+            "name": "Chitin Plates",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 103,
+            "failXP": 10,
+            "input": "chitin",
+            "output": "chitin_plates"
+        },
+        {
+            "activityId": "moonweave_cloth",
+            "name": "Moonweave Cloth",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 146,
+            "failXP": 14,
+            "input": "moonweave",
+            "output": "moonweave_cloth"
+        },
+        {
+            "activityId": "starspun_cloth",
+            "name": "Starspun Cloth",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 207,
+            "failXP": 20,
+            "input": "starspun",
+            "output": "starspun_cloth"
+        },
+        {
+            "activityId": "voidcloth_weave",
+            "name": "Voidcloth Weave",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 293,
+            "failXP": 29,
+            "input": "voidcloth",
+            "output": "voidcloth_weave"
+        }
+    ]
+}

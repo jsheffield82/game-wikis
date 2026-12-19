@@ -1,0 +1,313 @@
+{
+    "_comment": "30 skill definitions. panelPosition = [column, row] (0-indexed). Canonical source: docs/01-core-data.md. Delve + Fortify are the two 'raid' category skills (leveled only inside raids: Delve from combat-raid/Dungeon damage, Fortify from skilling-raid/Fortress actions).",
+    "skills": [
+        {
+            "id": "life",
+            "name": "Life",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "all",
+            "role": "Hitpoints (max HP = Life level)",
+            "description": "Your hitpoints. Max HP equals Life level.",
+            "panelPosition": [0, 0],
+            "icon": "assets/icons/skills/life.png"
+        },
+        {
+            "id": "spirit",
+            "name": "Spirit",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "all",
+            "role": "Buff resource pool (max points = Spirit level)",
+            "description": "Combat resource that drains 2 per attack you make and 1 per damaging hit you take. While above 0 it boosts all combat stats by 20%. Kills restore +10% of max (min 3), more with Spirit Conduit alms unlocks.",
+            "panelPosition": [1, 0],
+            "icon": "assets/icons/skills/spirit.png"
+        },
+        {
+            "id": "strike",
+            "name": "Strike",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "melee",
+            "role": "Melee accuracy",
+            "description": "Melee accuracy. Higher Strike means more hits land.",
+            "panelPosition": [0, 1],
+            "icon": "assets/icons/skills/strike.png"
+        },
+        {
+            "id": "heft",
+            "name": "Heft",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "melee",
+            "role": "Melee strength",
+            "description": "Melee strength. Higher Heft means harder hits.",
+            "panelPosition": [1, 1],
+            "icon": "assets/icons/skills/heft.png"
+        },
+        {
+            "id": "sight",
+            "name": "Sight",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "range",
+            "role": "Range accuracy",
+            "description": "Range accuracy. Higher Sight means more arrows land.",
+            "panelPosition": [0, 2],
+            "icon": "assets/icons/skills/sight.png"
+        },
+        {
+            "id": "draw",
+            "name": "Draw",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "range",
+            "role": "Range strength",
+            "description": "Range strength. Higher Draw means harder arrow hits.",
+            "panelPosition": [1, 2],
+            "icon": "assets/icons/skills/draw.png"
+        },
+        {
+            "id": "focus",
+            "name": "Focus",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "magic",
+            "role": "Magic accuracy",
+            "description": "Magic accuracy. Higher Focus means more spells land.",
+            "panelPosition": [0, 3],
+            "icon": "assets/icons/skills/focus.png"
+        },
+        {
+            "id": "surge",
+            "name": "Surge",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "magic",
+            "role": "Magic strength",
+            "description": "Magic strength. Higher Surge means harder spell hits.",
+            "panelPosition": [1, 3],
+            "icon": "assets/icons/skills/surge.png"
+        },
+        {
+            "id": "dodge",
+            "name": "Dodge",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "all",
+            "role": "Evasion",
+            "description": "Evasion. Drives the defense score (D) which folds into hit chance. The higher your Dodge, the more often enemy attacks miss. No separate dodge roll.",
+            "panelPosition": [0, 4],
+            "icon": "assets/icons/skills/dodge.png"
+        },
+        {
+            "id": "defend",
+            "name": "Defend",
+            "category": "combat",
+            "rollable": false,
+            "combatStyle": "all",
+            "role": "Damage reduction",
+            "description": "Reduces damage taken when an enemy hit lands.",
+            "panelPosition": [1, 4],
+            "icon": "assets/icons/skills/defend.png"
+        },
+        {
+            "id": "fish",
+            "name": "Fish",
+            "category": "gathering",
+            "rollable": true,
+            "pairedWith": "cook",
+            "description": "Catch raw fish. Pairs with Cook.",
+            "panelPosition": [2, 0],
+            "icon": "assets/icons/skills/fish.png"
+        },
+        {
+            "id": "cook",
+            "name": "Cook",
+            "category": "processing",
+            "rollable": true,
+            "pairedWith": "fish",
+            "description": "Cook raw fish into food that heals in combat. Pairs with Fish.",
+            "panelPosition": [3, 0],
+            "icon": "assets/icons/skills/cook.png"
+        },
+        {
+            "id": "mine",
+            "name": "Mine",
+            "category": "gathering",
+            "rollable": true,
+            "pairedWith": "smith",
+            "description": "Mine ore from rocks. Pairs with Smith.",
+            "panelPosition": [2, 1],
+            "icon": "assets/icons/skills/mine.png"
+        },
+        {
+            "id": "smith",
+            "name": "Smith",
+            "category": "processing",
+            "rollable": true,
+            "pairedWith": "mine",
+            "description": "Smith ore into bars and melee equipment. Pairs with Mine.",
+            "panelPosition": [3, 1],
+            "icon": "assets/icons/skills/smith.png"
+        },
+        {
+            "id": "forage",
+            "name": "Forage",
+            "category": "gathering",
+            "rollable": true,
+            "pairedWith": "craft",
+            "description": "Forage leather from the wilds. Pairs with Craft.",
+            "panelPosition": [2, 2],
+            "icon": "assets/icons/skills/forage.png"
+        },
+        {
+            "id": "craft",
+            "name": "Craft",
+            "category": "processing",
+            "rollable": true,
+            "pairedWith": "forage",
+            "description": "Craft leather into strips and ranged equipment. Pairs with Forage.",
+            "panelPosition": [3, 2],
+            "icon": "assets/icons/skills/craft.png"
+        },
+        {
+            "id": "invoke",
+            "name": "Invoke",
+            "category": "gathering",
+            "rollable": true,
+            "pairedWith": "imbue",
+            "description": "Invoke raw essence from crystals. Pairs with Imbue.",
+            "panelPosition": [2, 3],
+            "icon": "assets/icons/skills/invoke.png"
+        },
+        {
+            "id": "imbue",
+            "name": "Imbue",
+            "category": "processing",
+            "rollable": true,
+            "pairedWith": "invoke",
+            "description": "Imbue essence into magic equipment. Pairs with Invoke.",
+            "panelPosition": [3, 3],
+            "icon": "assets/icons/skills/imbue.png"
+        },
+        {
+            "id": "farm",
+            "name": "Farm",
+            "category": "gathering",
+            "rollable": true,
+            "pairedWith": "brew",
+            "description": "Farm herbs. Pairs with Brew.",
+            "panelPosition": [2, 4],
+            "icon": "assets/icons/skills/farm.png"
+        },
+        {
+            "id": "brew",
+            "name": "Brew",
+            "category": "processing",
+            "rollable": true,
+            "pairedWith": "farm",
+            "description": "Brew herbs into combat, movement, and spirit potions. Pairs with Farm.",
+            "panelPosition": [3, 4],
+            "icon": "assets/icons/skills/brew.png"
+        },
+        {
+            "id": "plunder",
+            "name": "Plunder",
+            "category": "gathering",
+            "rollable": true,
+            "pairedWith": "barter",
+            "description": "Steal gold, with risk of damage. Pairs with Barter.",
+            "panelPosition": [2, 5],
+            "icon": "assets/icons/skills/plunder.png"
+        },
+        {
+            "id": "barter",
+            "name": "Barter",
+            "category": "processing",
+            "rollable": true,
+            "pairedWith": "plunder",
+            "description": "Spend gold at stalls and shops. Pairs with Plunder.",
+            "panelPosition": [3, 5],
+            "icon": "assets/icons/skills/barter.png"
+        },
+        {
+            "id": "bard",
+            "name": "Bard",
+            "category": "gathering",
+            "rollable": true,
+            "pairedWith": "discover",
+            "description": "Roll treasure scrolls. Pairs with Discover.",
+            "panelPosition": [2, 6],
+            "icon": "assets/icons/skills/bard.png"
+        },
+        {
+            "id": "discover",
+            "name": "Discover",
+            "category": "processing",
+            "rollable": true,
+            "pairedWith": "bard",
+            "description": "Follow scroll clues to chests. Pairs with Bard.",
+            "panelPosition": [3, 6],
+            "icon": "assets/icons/skills/discover.png"
+        },
+        {
+            "id": "vigor",
+            "name": "Vigor",
+            "category": "field",
+            "rollable": true,
+            "description": "Move speed on the map, faster skilling actions, and attack speed in combat. Earns small XP just from walking.",
+            "panelPosition": [1, 5],
+            "icon": "assets/icons/skills/vigor.png"
+        },
+        {
+            "id": "slay",
+            "name": "Slay",
+            "category": "field",
+            "rollable": false,
+            "description": "Unlocks tougher monsters. Slay Masters hand out kill tasks.",
+            "panelPosition": [0, 5],
+            "icon": "assets/icons/skills/slay.png"
+        },
+        {
+            "id": "luck",
+            "name": "Luck",
+            "category": "field",
+            "rollable": false,
+            "description": "Each rolled task has a small chance to be Lucky. Lucky tasks: 2x XP, 2x speed, 2x rewards, no failed actions. XP from lucky-task actions mirrors into Luck XP.",
+            "panelPosition": [0, 7],
+            "icon": "assets/icons/skills/luck.png"
+        },
+        {
+            "id": "alms",
+            "name": "Alms",
+            "category": "field",
+            "rollable": false,
+            "description": "Levels by donating gold and completing quests. Each level unlocks a perk.",
+            "panelPosition": [1, 7],
+            "icon": "assets/icons/skills/alms.png"
+        },
+        {
+            "id": "delve",
+            "name": "Delve",
+            "category": "raid",
+            "rollable": false,
+            "raidSkill": true,
+            "role": "Combat raiding (Dungeons)",
+            "description": "Trained by dealing damage inside Dungeons (combat raids). Each raid hit grants Delve XP equal to half the damage dealt. No other combat skill trains in a raid.",
+            "panelPosition": [0, 6],
+            "icon": "assets/icons/skills/delve.png"
+        },
+        {
+            "id": "fortify",
+            "name": "Fortify",
+            "category": "raid",
+            "rollable": false,
+            "raidSkill": true,
+            "role": "Skilling raiding (Fortress)",
+            "description": "Trained by performing skilling actions inside the Fortress (skilling raid). XP per action scales gently with the current wave, so surviving deeper pays more.",
+            "panelPosition": [1, 6],
+            "icon": "assets/icons/skills/fortify.png"
+        }
+    ]
+}

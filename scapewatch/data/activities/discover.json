@@ -1,0 +1,306 @@
+{
+    "_comment": "Discover processing activities. 11 tiers (T0-T10). No materials consumed - XP only. Loot: Jar of Dirt (weight tier+1) or Nothing (weight 19-tier), total weight 20, so (tier+1)/20 per action - matches the Vigor skill's Jar of Sweat rate. Step-completion chance is now per Discover SKILL LEVEL (2% at L1 linearly to 10% at L99, see Constants.scrollStepChance) and eligibility is activityTier + 1 (so T2 Discover can progress T0-T3 scrolls; see ScrollSystem.attemptDiscoverCompletion). Per-activity scrollChance, eligibleScrolls, and _note fields below are stale documentation, kept for reference only. Input/output fields are also unused dead data. Source: docs/04-skills-processing.md",
+    "skill": "discover",
+    "type": "processing",
+    "baseXP": 9.27,
+    "baseQuantity": 40,
+    "activities": [
+        {
+            "activityId": "rocks",
+            "name": "Rocks",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 9,
+            "failXP": 1,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.005,
+            "eligibleScrolls": [
+                0,
+                0
+            ],
+            "_note": "L10: (tier+1)/200 = 1/200 chance to complete a scroll step",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 1
+                },
+                {
+                    "itemId": null,
+                    "weight": 19,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "trails",
+            "name": "Trails",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 13,
+            "failXP": 1,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.01,
+            "eligibleScrolls": [
+                0,
+                1
+            ],
+            "_note": "L10: 2/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 2
+                },
+                {
+                    "itemId": null,
+                    "weight": 18,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "burrows",
+            "name": "Burrows",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 18,
+            "failXP": 1,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.015,
+            "eligibleScrolls": [
+                0,
+                2
+            ],
+            "_note": "L10: 3/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 3
+                },
+                {
+                    "itemId": null,
+                    "weight": 17,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "passages",
+            "name": "Passages",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 26,
+            "failXP": 2,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.02,
+            "eligibleScrolls": [
+                0,
+                3
+            ],
+            "_note": "L10: 4/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 4
+                },
+                {
+                    "itemId": null,
+                    "weight": 16,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "fossils",
+            "name": "Fossils",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 37,
+            "failXP": 3,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.025,
+            "eligibleScrolls": [
+                0,
+                4
+            ],
+            "_note": "L10: 5/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 5
+                },
+                {
+                    "itemId": null,
+                    "weight": 15,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "springs",
+            "name": "Springs",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 52,
+            "failXP": 5,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.03,
+            "eligibleScrolls": [
+                0,
+                5
+            ],
+            "_note": "L10: 6/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 6
+                },
+                {
+                    "itemId": null,
+                    "weight": 14,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "caverns",
+            "name": "Caverns",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 74,
+            "failXP": 7,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.035,
+            "eligibleScrolls": [
+                0,
+                6
+            ],
+            "_note": "L10: 7/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 7
+                },
+                {
+                    "itemId": null,
+                    "weight": 13,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "ruins",
+            "name": "Ruins",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 104,
+            "failXP": 10,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.04,
+            "eligibleScrolls": [
+                0,
+                7
+            ],
+            "_note": "L10: 8/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 8
+                },
+                {
+                    "itemId": null,
+                    "weight": 12,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "geysers",
+            "name": "Geysers",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 148,
+            "failXP": 14,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.045,
+            "eligibleScrolls": [
+                0,
+                8
+            ],
+            "_note": "L10: 9/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 9
+                },
+                {
+                    "itemId": null,
+                    "weight": 11,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "rifts",
+            "name": "Rifts",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 209,
+            "failXP": 20,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.05,
+            "eligibleScrolls": [
+                0,
+                9
+            ],
+            "_note": "L10: 10/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 10
+                },
+                {
+                    "itemId": null,
+                    "weight": 10,
+                    "_note": "Nothing"
+                }
+            ]
+        },
+        {
+            "activityId": "relics",
+            "name": "Relics",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 296,
+            "failXP": 29,
+            "input": "scrap_loot",
+            "output": "scrap_loot",
+            "scrollChance": 0.055,
+            "eligibleScrolls": [
+                0,
+                10
+            ],
+            "_note": "L10: 11/200 chance",
+            "lootTable": [
+                {
+                    "itemId": "jar_of_dirt",
+                    "weight": 11
+                },
+                {
+                    "itemId": null,
+                    "weight": 9,
+                    "_note": "Nothing"
+                }
+            ]
+        }
+    ]
+}

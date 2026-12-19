@@ -1,0 +1,824 @@
+{
+    "_comment": "Plunder gathering activities. 11 tiers (T0-T10). failDamage = tier+1 (handled in Layer 10). Loot: gold + tier-matched materials + rare gold + Scrap Coins. Source: docs/03-skills-gathering.md",
+    "skill": "plunder",
+    "type": "gathering",
+    "baseXP": 9.41,
+    "baseQuantity": 60,
+    "activities": [
+        {
+            "activityId": "highwaymen",
+            "name": "Highwaymen",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 9,
+            "failXP": 1,
+            "failDamage": 1,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        2,
+                        13
+                    ]
+                },
+                {
+                    "itemId": "raw_shrimp",
+                    "weight": 5
+                },
+                {
+                    "itemId": "copper_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "copper_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "leather",
+                    "weight": 5
+                },
+                {
+                    "itemId": "leather_strips",
+                    "weight": 3
+                },
+                {
+                    "itemId": "dim_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_dim_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "skirmish_root",
+                    "weight": 5
+                },
+                {
+                    "itemId": "unf_skirmish_potion",
+                    "weight": 3
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        250,
+                        250
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t0",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "pickpockets",
+            "name": "Pickpockets",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 13,
+            "failXP": 1,
+            "failDamage": 2,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        5,
+                        16
+                    ]
+                },
+                {
+                    "itemId": "raw_perch",
+                    "weight": 5
+                },
+                {
+                    "itemId": "tin_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "tin_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "linen",
+                    "weight": 5
+                },
+                {
+                    "itemId": "linen_thread",
+                    "weight": 3
+                },
+                {
+                    "itemId": "faint_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_faint_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 5,
+                    "_note": "No Farm herb at T1",
+                    "quantity": 2
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 3,
+                    "_note": "No Brew potion at T1",
+                    "quantity": 2
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        625,
+                        625
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t0",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "muggers",
+            "name": "Muggers",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 18,
+            "failXP": 1,
+            "failDamage": 3,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        7,
+                        22
+                    ]
+                },
+                {
+                    "itemId": "raw_crab",
+                    "weight": 5
+                },
+                {
+                    "itemId": "iron_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "iron_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "silk",
+                    "weight": 5
+                },
+                {
+                    "itemId": "silk_thread",
+                    "weight": 3
+                },
+                {
+                    "itemId": "pale_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_pale_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "calm_bloom",
+                    "weight": 5
+                },
+                {
+                    "itemId": "calm_potion",
+                    "weight": 3
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        1000,
+                        1000
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t1",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "bandits",
+            "name": "Bandits",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 26,
+            "failXP": 2,
+            "failDamage": 4,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        10,
+                        31
+                    ]
+                },
+                {
+                    "itemId": "raw_lobster",
+                    "weight": 5
+                },
+                {
+                    "itemId": "aluminum_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "aluminum_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "hide",
+                    "weight": 5
+                },
+                {
+                    "itemId": "tanned_hide",
+                    "weight": 3
+                },
+                {
+                    "itemId": "bright_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_bright_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "swift_stem",
+                    "weight": 5
+                },
+                {
+                    "itemId": "swift_potion",
+                    "weight": 3
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        1375,
+                        1375
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t1",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "smugglers",
+            "name": "Smugglers",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 37,
+            "failXP": 3,
+            "failDamage": 5,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        20,
+                        58
+                    ]
+                },
+                {
+                    "itemId": "raw_squid",
+                    "weight": 5
+                },
+                {
+                    "itemId": "mithril_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "mithril_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "fur",
+                    "weight": 5
+                },
+                {
+                    "itemId": "cured_fur",
+                    "weight": 3
+                },
+                {
+                    "itemId": "glowing_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_glowing_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "battle_root",
+                    "weight": 5
+                },
+                {
+                    "itemId": "unf_battle_potion",
+                    "weight": 3
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        1750,
+                        1750
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t2",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "enforcers",
+            "name": "Enforcers",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 53,
+            "failXP": 5,
+            "failDamage": 6,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        23,
+                        64
+                    ]
+                },
+                {
+                    "itemId": "raw_octopus",
+                    "weight": 5
+                },
+                {
+                    "itemId": "titanium_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "titanium_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "scales",
+                    "weight": 5
+                },
+                {
+                    "itemId": "scaled_plates",
+                    "weight": 3
+                },
+                {
+                    "itemId": "radiant_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_radiant_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "serene_bloom",
+                    "weight": 5
+                },
+                {
+                    "itemId": "serene_potion",
+                    "weight": 3
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        2125,
+                        2125
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t2",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "brokers",
+            "name": "Brokers",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 75,
+            "failXP": 7,
+            "failDamage": 7,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        34,
+                        94
+                    ]
+                },
+                {
+                    "itemId": "raw_manta",
+                    "weight": 5
+                },
+                {
+                    "itemId": "platinum_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "platinum_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "dragonhide",
+                    "weight": 5
+                },
+                {
+                    "itemId": "dragonhide_plates",
+                    "weight": 3
+                },
+                {
+                    "itemId": "blazing_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_blazing_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "fleet_stem",
+                    "weight": 5
+                },
+                {
+                    "itemId": "fleet_potion",
+                    "weight": 3
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        2500,
+                        2500
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t3",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "pirates",
+            "name": "Pirates",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 106,
+            "failXP": 10,
+            "failDamage": 8,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        50,
+                        139
+                    ]
+                },
+                {
+                    "itemId": "raw_stinger",
+                    "weight": 5
+                },
+                {
+                    "itemId": "iridium_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "iridium_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "chitin",
+                    "weight": 5
+                },
+                {
+                    "itemId": "chitin_plates",
+                    "weight": 3
+                },
+                {
+                    "itemId": "prismatic_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_prismatic_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 5,
+                    "_note": "No Farm herb at T7",
+                    "quantity": 2
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 3,
+                    "_note": "No Brew potion at T7",
+                    "quantity": 2
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        2875,
+                        2875
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t3",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "barons",
+            "name": "Barons",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 150,
+            "failXP": 15,
+            "failDamage": 9,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        75,
+                        208
+                    ]
+                },
+                {
+                    "itemId": "raw_jelly",
+                    "weight": 5
+                },
+                {
+                    "itemId": "tungsten_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "tungsten_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "moonweave",
+                    "weight": 5
+                },
+                {
+                    "itemId": "moonweave_cloth",
+                    "weight": 3
+                },
+                {
+                    "itemId": "astral_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_astral_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "war_root",
+                    "weight": 5
+                },
+                {
+                    "itemId": "unf_war_potion",
+                    "weight": 3
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        3250,
+                        3250
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t4",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "phantoms",
+            "name": "Phantoms",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 212,
+            "failXP": 21,
+            "failDamage": 10,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        80,
+                        221
+                    ]
+                },
+                {
+                    "itemId": "raw_shark",
+                    "weight": 5
+                },
+                {
+                    "itemId": "obsidian_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "obsidian_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "starspun",
+                    "weight": 5
+                },
+                {
+                    "itemId": "starspun_cloth",
+                    "weight": 3
+                },
+                {
+                    "itemId": "celestial_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_celestial_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "haste_stem",
+                    "weight": 5
+                },
+                {
+                    "itemId": "haste_potion",
+                    "weight": 3
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        3625,
+                        3625
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t4",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        },
+        {
+            "activityId": "syndicate_bosses",
+            "name": "Syndicate Bosses",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 301,
+            "failXP": 30,
+            "failDamage": 11,
+            "lootTable": [
+                {
+                    "itemId": "gold",
+                    "weight": 50,
+                    "quantity": [
+                        98,
+                        270
+                    ]
+                },
+                {
+                    "itemId": "raw_whale",
+                    "weight": 5
+                },
+                {
+                    "itemId": "starfallen_ore",
+                    "weight": 5
+                },
+                {
+                    "itemId": "starfallen_bar",
+                    "weight": 3
+                },
+                {
+                    "itemId": "voidcloth",
+                    "weight": 5
+                },
+                {
+                    "itemId": "voidcloth_weave",
+                    "weight": 3
+                },
+                {
+                    "itemId": "divine_essence",
+                    "weight": 5
+                },
+                {
+                    "itemId": "charged_divine_essence",
+                    "weight": 3
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 5,
+                    "_note": "No Farm herb at T10",
+                    "quantity": 2
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 3,
+                    "_note": "No Brew potion at T10",
+                    "quantity": 2
+                },
+                {
+                    "itemId": "gold",
+                    "weight": 1,
+                    "quantity": [
+                        4000,
+                        4000
+                    ]
+                },
+                {
+                    "itemId": "scrap_coins",
+                    "weight": 10,
+                    "quantity": 2
+                },
+                {
+                    "itemId": "life_soup_t5",
+                    "weight": 3,
+                    "_note": "Half-tier Life Soup (replaces the removed cooked fish slot)"
+                }
+            ]
+        }
+    ]
+}

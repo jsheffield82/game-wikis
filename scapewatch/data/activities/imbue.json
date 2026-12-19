@@ -1,0 +1,119 @@
+{
+    "_comment": "Imbue processing activities. 11 tiers (T0-T10). Source: docs/04-skills-processing.md",
+    "skill": "imbue",
+    "type": "processing",
+    "baseXP": 8.51,
+    "baseQuantity": 40,
+    "activities": [
+        {
+            "activityId": "charged_dim_essence",
+            "name": "Charged Dim Essence",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 8,
+            "failXP": 1,
+            "input": "dim_essence",
+            "output": "charged_dim_essence"
+        },
+        {
+            "activityId": "charged_faint_essence",
+            "name": "Charged Faint Essence",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 12,
+            "failXP": 1,
+            "input": "faint_essence",
+            "output": "charged_faint_essence"
+        },
+        {
+            "activityId": "charged_pale_essence",
+            "name": "Charged Pale Essence",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 17,
+            "failXP": 1,
+            "input": "pale_essence",
+            "output": "charged_pale_essence"
+        },
+        {
+            "activityId": "charged_bright_essence",
+            "name": "Charged Bright Essence",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 24,
+            "failXP": 2,
+            "input": "bright_essence",
+            "output": "charged_bright_essence"
+        },
+        {
+            "activityId": "charged_glowing_essence",
+            "name": "Charged Glowing Essence",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 34,
+            "failXP": 3,
+            "input": "glowing_essence",
+            "output": "charged_glowing_essence"
+        },
+        {
+            "activityId": "charged_radiant_essence",
+            "name": "Charged Radiant Essence",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 48,
+            "failXP": 4,
+            "input": "radiant_essence",
+            "output": "charged_radiant_essence"
+        },
+        {
+            "activityId": "charged_blazing_essence",
+            "name": "Charged Blazing Essence",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 68,
+            "failXP": 6,
+            "input": "blazing_essence",
+            "output": "charged_blazing_essence"
+        },
+        {
+            "activityId": "charged_prismatic_essence",
+            "name": "Charged Prismatic Essence",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 96,
+            "failXP": 9,
+            "input": "prismatic_essence",
+            "output": "charged_prismatic_essence"
+        },
+        {
+            "activityId": "charged_astral_essence",
+            "name": "Charged Astral Essence",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 136,
+            "failXP": 13,
+            "input": "astral_essence",
+            "output": "charged_astral_essence"
+        },
+        {
+            "activityId": "charged_celestial_essence",
+            "name": "Charged Celestial Essence",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 192,
+            "failXP": 19,
+            "input": "celestial_essence",
+            "output": "charged_celestial_essence"
+        },
+        {
+            "activityId": "charged_divine_essence",
+            "name": "Charged Divine Essence",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 272,
+            "failXP": 27,
+            "input": "divine_essence",
+            "output": "charged_divine_essence"
+        }
+    ]
+}

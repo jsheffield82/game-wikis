@@ -1,0 +1,203 @@
+{
+    "_comment": "Mine gathering activities. 11 tiers (T0-T10). Source: docs/03-skills-gathering.md",
+    "skill": "mine",
+    "type": "gathering",
+    "baseXP": 8.11,
+    "baseQuantity": 60,
+    "activities": [
+        {
+            "activityId": "copper_ore",
+            "name": "Copper Ore",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 8,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "copper_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "tin_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "tin_ore",
+            "name": "Tin Ore",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 11,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "tin_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "iron_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "iron_ore",
+            "name": "Iron Ore",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 16,
+            "failXP": 1,
+            "lootTable": [
+                {
+                    "itemId": "iron_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "aluminum_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "aluminum_ore",
+            "name": "Aluminum Ore",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 22,
+            "failXP": 2,
+            "lootTable": [
+                {
+                    "itemId": "aluminum_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "mithril_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "mithril_ore",
+            "name": "Mithril Ore",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 32,
+            "failXP": 3,
+            "lootTable": [
+                {
+                    "itemId": "mithril_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "titanium_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "titanium_ore",
+            "name": "Titanium Ore",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 45,
+            "failXP": 4,
+            "lootTable": [
+                {
+                    "itemId": "titanium_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "platinum_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "platinum_ore",
+            "name": "Platinum Ore",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 64,
+            "failXP": 6,
+            "lootTable": [
+                {
+                    "itemId": "platinum_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "iridium_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "iridium_ore",
+            "name": "Iridium Ore",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 91,
+            "failXP": 9,
+            "lootTable": [
+                {
+                    "itemId": "iridium_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "tungsten_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "tungsten_ore",
+            "name": "Tungsten Ore",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 129,
+            "failXP": 12,
+            "lootTable": [
+                {
+                    "itemId": "tungsten_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "obsidian_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "obsidian_ore",
+            "name": "Obsidian Ore",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 183,
+            "failXP": 18,
+            "lootTable": [
+                {
+                    "itemId": "obsidian_ore",
+                    "weight": 99
+                },
+                {
+                    "itemId": "starfallen_ore",
+                    "weight": 1
+                }
+            ]
+        },
+        {
+            "activityId": "starfallen_ore",
+            "name": "Starfallen Ore",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 259,
+            "failXP": 25,
+            "lootTable": [
+                {
+                    "itemId": "starfallen_ore",
+                    "weight": 10
+                }
+            ]
+        }
+    ]
+}

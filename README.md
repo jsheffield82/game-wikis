@@ -23,14 +23,26 @@ Paths mirror where each dump lived in COG-FOUNDRY
 
 ## Refreshing a dump
 
-The scraper scripts stayed with the game notes in COG-FOUNDRY
-(`personal/gaming/<game>/scrape_wiki.py`, shared helpers in
-`personal/gaming/wiki_common.py`). They write to `wiki/` next to
-themselves; COG-FOUNDRY's `.gitignore` now blocks re-committing those —
-copy or push a refreshed dump here instead.
+The scrapers live here since 2026-12-19: `<game>/scrape_wiki.py`, shared helpers in
+`wiki_common.py`, dependencies in `requirements.txt`. Each writes to `wiki/` next to itself:
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python idleon/scrape_wiki.py
+```
+
+## Other raw data (moved 2026-12-19)
+
+- `scapewatch/`: Scapewatch JSON from the game's own data endpoints, `build_md.py` and the built `scapewatch-data.md`.
+- `idle-mmo/idle-mmo-data.md`: IdleMMO wiki reference data.
+- `idleon/saved-pages/`, `unnamed-space-idle/saved-pages/`: saved wiki pages (HTML).
 
 ## Rules
 
-- Notes, trackers, and guides about the games stay in COG-FOUNDRY
-  (`personal/gaming/`). This repo is scraped third-party content only.
+- Notes, trackers, guides and save data about the games stay in
+  [neon-cog-games `played/`](https://github.com/jsheffield82/neon-cog-games/tree/main/played) (private).
+  This repo is **public**: scraped game data and scrapers only, no account or personal info.
 - One folder per game, dump under `<game>/wiki/`.

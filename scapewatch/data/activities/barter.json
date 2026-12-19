@@ -1,0 +1,217 @@
+{
+    "_comment": "Barter processing activities. 13 activities (stalls + shops + Grand Market). Gold consumption and themed item pools are Layer 10 mechanics. Uses scrap_coins as fallback. Source: docs/04-skills-processing.md",
+    "skill": "barter",
+    "type": "processing",
+    "baseXP": 9.81,
+    "baseQuantity": 40,
+    "activities": [
+        {
+            "activityId": "fish_stall",
+            "name": "Fish Stall",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 9,
+            "failXP": 1,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "fish",
+            "itemRange": [
+                0,
+                1
+            ],
+            "_note": "L10: gold from bank -> random Fish/Cook item T0-T1"
+        },
+        {
+            "activityId": "forage_stall",
+            "name": "Forage Stall",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 13,
+            "failXP": 1,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "forage",
+            "itemRange": [
+                0,
+                2
+            ],
+            "_note": "L10: gold from bank -> random Forage/Craft item T0-T2"
+        },
+        {
+            "activityId": "ore_stall",
+            "name": "Ore Stall",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 19,
+            "failXP": 1,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "mine",
+            "itemRange": [
+                0,
+                3
+            ],
+            "_note": "L10: gold from bank -> random Mine/Smith item T0-T3"
+        },
+        {
+            "activityId": "invoke_stall",
+            "name": "Invoke Stall",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 27,
+            "failXP": 2,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "invoke",
+            "itemRange": [
+                0,
+                4
+            ],
+            "_note": "L10: gold from bank -> random Invoke/Imbue item T0-T4"
+        },
+        {
+            "activityId": "general_stall",
+            "name": "General Stall",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 39,
+            "failXP": 3,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "all",
+            "itemRange": [
+                0,
+                6
+            ],
+            "_note": "L10: gold from bank -> random item from ALL pairs T0-T6"
+        },
+        {
+            "activityId": "farm_stall",
+            "name": "Farm Stall",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 39,
+            "failXP": 3,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "farm",
+            "itemRange": [
+                0,
+                5
+            ],
+            "_note": "L10: gold from bank -> random Farm/Brew item T0-T5"
+        },
+        {
+            "activityId": "fish_shop",
+            "name": "Fish Shop",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 55,
+            "failXP": 5,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "fish",
+            "itemRange": [
+                0,
+                6
+            ],
+            "_note": "L10: gold from bank -> random Fish/Cook item T0-T6"
+        },
+        {
+            "activityId": "forage_shop",
+            "name": "Forage Shop",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 78,
+            "failXP": 7,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "forage",
+            "itemRange": [
+                0,
+                7
+            ],
+            "_note": "L10: gold from bank -> random Forage/Craft item T0-T7"
+        },
+        {
+            "activityId": "ore_shop",
+            "name": "Ore Shop",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 110,
+            "failXP": 11,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "mine",
+            "itemRange": [
+                0,
+                8
+            ],
+            "_note": "L10: gold from bank -> random Mine/Smith item T0-T8"
+        },
+        {
+            "activityId": "invoke_shop",
+            "name": "Invoke Shop",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 156,
+            "failXP": 15,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "invoke",
+            "itemRange": [
+                0,
+                9
+            ],
+            "_note": "L10: gold from bank -> random Invoke/Imbue item T0-T9"
+        },
+        {
+            "activityId": "general_shop",
+            "name": "General Shop",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 221,
+            "failXP": 22,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "all",
+            "itemRange": [
+                0,
+                10
+            ],
+            "_note": "L10: gold from bank -> random item from ALL pairs T0-T10"
+        },
+        {
+            "activityId": "farm_shop",
+            "name": "Farm Shop",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 221,
+            "failXP": 22,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "farm",
+            "itemRange": [
+                0,
+                10
+            ],
+            "_note": "L10: gold from bank -> random Farm/Brew item T0-T10"
+        },
+        {
+            "activityId": "grand_market",
+            "name": "Grand Market",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 313,
+            "failXP": 31,
+            "input": "gold",
+            "output": "scrap_coins",
+            "theme": "all",
+            "itemRange": [
+                6,
+                10
+            ],
+            "_note": "L10: gold from bank -> random item from ALL pairs T6-T10"
+        }
+    ]
+}

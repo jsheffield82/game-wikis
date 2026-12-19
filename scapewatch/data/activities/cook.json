@@ -1,0 +1,119 @@
+{
+    "_comment": "Cook processing activities. 11 tiers (T0-T10). Source: docs/04-skills-processing.md",
+    "skill": "cook",
+    "type": "processing",
+    "baseXP": 8.96,
+    "baseQuantity": 40,
+    "activities": [
+        {
+            "activityId": "shrimp",
+            "name": "Shrimp",
+            "tier": 0,
+            "levelRequired": 1,
+            "successXP": 8,
+            "failXP": 1,
+            "input": "raw_shrimp",
+            "output": "shrimp"
+        },
+        {
+            "activityId": "perch",
+            "name": "Perch",
+            "tier": 1,
+            "levelRequired": 10,
+            "successXP": 12,
+            "failXP": 1,
+            "input": "raw_perch",
+            "output": "perch"
+        },
+        {
+            "activityId": "crab",
+            "name": "Crab",
+            "tier": 2,
+            "levelRequired": 20,
+            "successXP": 17,
+            "failXP": 1,
+            "input": "raw_crab",
+            "output": "crab"
+        },
+        {
+            "activityId": "lobster",
+            "name": "Lobster",
+            "tier": 3,
+            "levelRequired": 30,
+            "successXP": 25,
+            "failXP": 2,
+            "input": "raw_lobster",
+            "output": "lobster"
+        },
+        {
+            "activityId": "squid",
+            "name": "Squid",
+            "tier": 4,
+            "levelRequired": 40,
+            "successXP": 35,
+            "failXP": 3,
+            "input": "raw_squid",
+            "output": "squid"
+        },
+        {
+            "activityId": "octopus",
+            "name": "Octopus",
+            "tier": 5,
+            "levelRequired": 50,
+            "successXP": 50,
+            "failXP": 5,
+            "input": "raw_octopus",
+            "output": "octopus"
+        },
+        {
+            "activityId": "manta",
+            "name": "Manta",
+            "tier": 6,
+            "levelRequired": 60,
+            "successXP": 71,
+            "failXP": 7,
+            "input": "raw_manta",
+            "output": "manta"
+        },
+        {
+            "activityId": "stinger",
+            "name": "Stinger",
+            "tier": 7,
+            "levelRequired": 70,
+            "successXP": 101,
+            "failXP": 10,
+            "input": "raw_stinger",
+            "output": "stinger"
+        },
+        {
+            "activityId": "jelly",
+            "name": "Jelly",
+            "tier": 8,
+            "levelRequired": 80,
+            "successXP": 143,
+            "failXP": 14,
+            "input": "raw_jelly",
+            "output": "jelly"
+        },
+        {
+            "activityId": "shark",
+            "name": "Shark",
+            "tier": 9,
+            "levelRequired": 90,
+            "successXP": 202,
+            "failXP": 20,
+            "input": "raw_shark",
+            "output": "shark"
+        },
+        {
+            "activityId": "whale",
+            "name": "Whale",
+            "tier": 10,
+            "levelRequired": 99,
+            "successXP": 286,
+            "failXP": 28,
+            "input": "raw_whale",
+            "output": "whale"
+        }
+    ]
+}
